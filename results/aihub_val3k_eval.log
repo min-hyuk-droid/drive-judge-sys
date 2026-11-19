@@ -1,0 +1,68 @@
+   cardd_v8s_640_s42 0/3000
+   cardd_v8s_640_s42 100/3000
+   cardd_v8s_640_s42 200/3000
+   cardd_v8s_640_s42 300/3000
+   cardd_v8s_640_s42 400/3000
+   cardd_v8s_640_s42 500/3000
+   cardd_v8s_640_s42 600/3000
+   cardd_v8s_640_s42 700/3000
+   cardd_v8s_640_s42 800/3000
+   cardd_v8s_640_s42 900/3000
+   cardd_v8s_640_s42 1000/3000
+   cardd_v8s_640_s42 1100/3000
+   cardd_v8s_640_s42 1200/3000
+   cardd_v8s_640_s42 1300/3000
+   cardd_v8s_640_s42 1400/3000
+   cardd_v8s_640_s42 1500/3000
+   cardd_v8s_640_s42 1600/3000
+   cardd_v8s_640_s42 1700/3000
+   cardd_v8s_640_s42 1800/3000
+   cardd_v8s_640_s42 1900/3000
+   cardd_v8s_640_s42 2000/3000
+   cardd_v8s_640_s42 2100/3000
+   cardd_v8s_640_s42 2200/3000
+   cardd_v8s_640_s42 2300/3000
+   cardd_v8s_640_s42 2400/3000
+   cardd_v8s_640_s42 2500/3000
+   cardd_v8s_640_s42 2600/3000
+   cardd_v8s_640_s42 2700/3000
+   cardd_v8s_640_s42 2800/3000
+   cardd_v8s_640_s42 2900/3000
+R0-a (3000장) | scratch 58.9 (사진 2642)  dent 36.8 (사진 734)  깨짐 35.5 (사진 673) | 정답 밖 예측 0.31/장
+   cardd_aihub_pilot_last 0/3000
+   cardd_aihub_pilot_last 100/3000
+   cardd_aihub_pilot_last 200/3000
+   cardd_aihub_pilot_last 300/3000
+   cardd_aihub_pilot_last 400/3000
+   cardd_aihub_pilot_last 500/3000
+   cardd_aihub_pilot_last 600/3000
+   cardd_aihub_pilot_last 700/3000
+   cardd_aihub_pilot_last 800/3000
+   cardd_aihub_pilot_last 900/3000
+   cardd_aihub_pilot_last 1000/3000
+   cardd_aihub_pilot_last 1100/3000
+   cardd_aihub_pilot_last 1200/3000
+   cardd_aihub_pilot_last 1300/3000
+   cardd_aihub_pilot_last 1400/3000
+   cardd_aihub_pilot_last 1500/3000
+   cardd_aihub_pilot_last 1600/3000
+   cardd_aihub_pilot_last 1700/3000
+   cardd_aihub_pilot_last 1800/3000
+   cardd_aihub_pilot_last 1900/3000
+   cardd_aihub_pilot_last 2000/3000
+   cardd_aihub_pilot_last 2100/3000
+   cardd_aihub_pilot_last 2200/3000
+   cardd_aihub_pilot_last 2300/3000
+   cardd_aihub_pilot_last 2400/3000
+   cardd_aihub_pilot_last 2500/3000
+   cardd_aihub_pilot_last 2600/3000
+   cardd_aihub_pilot_last 2700/3000
+   cardd_aihub_pilot_last 2800/3000
+   cardd_aihub_pilot_last 2900/3000
+P-A (3000장) | scratch 64.2 (사진 2642)  dent 30.8 (사진 734)  깨짐 25.1 (사진 673) | 정답 밖 예측 0.23/장
+지금 모델 측정 흔들림 2σ: {'scratch': 2.0, 'dent': 3.5, '깨짐': 3.9}
+
+사진 속 유형 찾기 (R0-a → P-A, 차이 ± 짝지은 2σ)
+  scratch   58.9 →  64.2 ( +5.3 ± 1.9)   손상 IoU0.1  24.5 →  30.3 ( +5.8 ± 0.9)
+  dent      36.8 →  30.8 ( -6.0 ± 3.0)   손상 IoU0.1  26.2 →  22.5 ( -3.6 ± 2.4)
+  깨짐        35.5 →  25.1 (-10.4 ± 3.6)   손상 IoU0.1  16.4 →  14.3 ( -2.1 ± 2.3)

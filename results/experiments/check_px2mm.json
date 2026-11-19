@@ -1,0 +1,514 @@
+[
+ {
+  "name": "test_00002",
+  "found": true,
+  "cls": "dent",
+  "true": 25.08672095957136,
+  "new": 22.3,
+  "old": 27.3
+ },
+ {
+  "name": "test_00003",
+  "found": true,
+  "cls": "scratch",
+  "true": 14.070352563038748,
+  "new": 13.8,
+  "old": 22.9
+ },
+ {
+  "name": "test_00004",
+  "found": true,
+  "cls": "dent",
+  "true": 4.5830085411174455,
+  "new": 4.6,
+  "old": 4.9
+ },
+ {
+  "name": "test_00004",
+  "found": true,
+  "cls": "scratch",
+  "true": 11.71142706670322,
+  "new": 11.7,
+  "old": 12.4
+ },
+ {
+  "name": "test_00005",
+  "found": true,
+  "cls": "dent",
+  "true": 10.552871294526902,
+  "new": 11.0,
+  "old": 9.8
+ },
+ {
+  "name": "test_00013",
+  "found": true,
+  "cls": "dent",
+  "true": 18.16658726211148,
+  "new": 19.2,
+  "old": 6.9
+ },
+ {
+  "name": "test_00017",
+  "found": true,
+  "cls": "dent",
+  "true": 11.19887434587557,
+  "new": 11.5,
+  "old": 19.8
+ },
+ {
+  "name": "test_00017",
+  "found": true,
+  "cls": "scratch",
+  "true": 3.262643302329747,
+  "new": 3.2,
+  "old": 4.4
+ },
+ {
+  "name": "test_00027",
+  "found": true,
+  "cls": "scratch",
+  "true": 14.069167846682475,
+  "new": 14.0,
+  "old": 18.4
+ },
+ {
+  "name": "test_00028",
+  "found": true,
+  "cls": "scratch",
+  "true": 11.866868353878036,
+  "new": 10.6,
+  "old": 10.4
+ },
+ {
+  "name": "test_00045",
+  "found": true,
+  "cls": "dent",
+  "true": 49.232352351069046,
+  "new": 48.8,
+  "old": 34.9
+ },
+ {
+  "name": "test_00051",
+  "found": true,
+  "cls": "dent",
+  "true": 14.329041911476008,
+  "new": 14.5,
+  "old": 16.5
+ },
+ {
+  "name": "test_00063",
+  "found": true,
+  "cls": "dent",
+  "true": 10.97539300527844,
+  "new": 11.0,
+  "old": 10.2
+ },
+ {
+  "name": "test_00066",
+  "found": true,
+  "cls": "scratch",
+  "true": 24.062188532162878,
+  "new": 24.2,
+  "old": 28.8
+ },
+ {
+  "name": "test_00073",
+  "found": true,
+  "cls": "dent",
+  "true": 9.797222484055279,
+  "new": 9.4,
+  "old": 9.1
+ },
+ {
+  "name": "test_00073",
+  "found": true,
+  "cls": "scratch",
+  "true": 6.653051391419856,
+  "new": 6.4,
+  "old": 6.4
+ },
+ {
+  "name": "test_00078",
+  "found": true,
+  "cls": "dent",
+  "true": 18.037591230487457,
+  "new": 18.2,
+  "old": 20.3
+ },
+ {
+  "name": "test_00083",
+  "found": true,
+  "cls": "dent",
+  "true": 19.190426307923094,
+  "new": 18.3,
+  "old": 13.5
+ },
+ {
+  "name": "test_00083",
+  "found": true,
+  "cls": "scratch",
+  "true": 20.850372997584127,
+  "new": 20.0,
+  "old": 14.8
+ },
+ {
+  "name": "test_00084",
+  "found": true,
+  "cls": "scratch",
+  "true": 6.921905539309643,
+  "new": 6.9,
+  "old": 7.7
+ },
+ {
+  "name": "test_00091",
+  "found": true,
+  "cls": "scratch",
+  "true": 16.331063358313767,
+  "new": 12.2,
+  "old": 15.0
+ },
+ {
+  "name": "test_00098",
+  "found": true,
+  "cls": "dent",
+  "true": 6.585585976255312,
+  "new": 6.7,
+  "old": 7.6
+ },
+ {
+  "name": "test_00102",
+  "found": true,
+  "cls": "scratch",
+  "true": 25.031351428284772,
+  "new": 25.2,
+  "old": 20.8
+ },
+ {
+  "name": "test_00104",
+  "found": true,
+  "cls": "scratch",
+  "true": 41.01128375415853,
+  "new": 39.1,
+  "old": 29.5
+ },
+ {
+  "name": "test_00105",
+  "found": true,
+  "cls": "scratch",
+  "true": 17.156397348263493,
+  "new": 16.9,
+  "old": 16.9
+ },
+ {
+  "name": "test_00108",
+  "found": true,
+  "cls": "scratch",
+  "true": 7.5684198621436725,
+  "new": 7.1,
+  "old": 9.4
+ },
+ {
+  "name": "test_00113",
+  "found": true,
+  "cls": "dent",
+  "true": 11.312291453724544,
+  "new": 10.9,
+  "old": 12.6
+ },
+ {
+  "name": "test_00118",
+  "found": true,
+  "cls": "scratch",
+  "true": 2.129728596212932,
+  "new": 2.0,
+  "old": 4.0
+ },
+ {
+  "name": "test_00124",
+  "found": true,
+  "cls": "dent",
+  "true": 11.003624273259565,
+  "new": 11.0,
+  "old": 10.6
+ },
+ {
+  "name": "test_00124",
+  "found": true,
+  "cls": "scratch",
+  "true": 11.148671457112899,
+  "new": 11.1,
+  "old": 10.6
+ },
+ {
+  "name": "test_00129",
+  "found": true,
+  "cls": "dent",
+  "true": 25.507976533973714,
+  "new": 28.9,
+  "old": 32.9
+ },
+ {
+  "name": "test_00131",
+  "found": true,
+  "cls": "dent",
+  "true": 12.416385892736207,
+  "new": 11.7,
+  "old": 13.5
+ },
+ {
+  "name": "test_00138",
+  "found": true,
+  "cls": "dent",
+  "true": 12.609855532129687,
+  "new": 10.3,
+  "old": 12.5
+ },
+ {
+  "name": "test_00138",
+  "found": true,
+  "cls": "scratch",
+  "true": 11.34626602208632,
+  "new": 9.4,
+  "old": 11.2
+ },
+ {
+  "name": "test_00148",
+  "found": true,
+  "cls": "dent",
+  "true": 17.736471794690694,
+  "new": 17.7,
+  "old": 15.7
+ },
+ {
+  "name": "test_00148",
+  "found": true,
+  "cls": "scratch",
+  "true": 13.662535745031263,
+  "new": 13.6,
+  "old": 14.0
+ },
+ {
+  "name": "test_00153",
+  "found": true,
+  "cls": "dent",
+  "true": 20.468130084012344,
+  "new": 20.2,
+  "old": 23.9
+ },
+ {
+  "name": "test_00153",
+  "found": true,
+  "cls": "scratch",
+  "true": 33.96348600850099,
+  "new": 32.9,
+  "old": 35.4
+ },
+ {
+  "name": "test_00158",
+  "found": true,
+  "cls": "dent",
+  "true": 12.652424393334494,
+  "new": 12.6,
+  "old": 11.7
+ },
+ {
+  "name": "test_00158",
+  "found": true,
+  "cls": "scratch",
+  "true": 12.84909079738451,
+  "new": 12.8,
+  "old": 11.9
+ },
+ {
+  "name": "test_00162",
+  "found": true,
+  "cls": "dent",
+  "true": 47.777759721076364,
+  "new": 49.2,
+  "old": 20.6
+ },
+ {
+  "name": "test_00162",
+  "found": true,
+  "cls": "scratch",
+  "true": 15.533799178514343,
+  "new": 15.3,
+  "old": 10.5
+ },
+ {
+  "name": "test_00173",
+  "found": true,
+  "cls": "dent",
+  "true": 16.649510369794832,
+  "new": 17.1,
+  "old": 15.9
+ },
+ {
+  "name": "test_00173",
+  "found": true,
+  "cls": "scratch",
+  "true": 38.18959626843504,
+  "new": 39.0,
+  "old": 23.9
+ },
+ {
+  "name": "test_00183",
+  "found": true,
+  "cls": "dent",
+  "true": 11.302018678079731,
+  "new": 11.3,
+  "old": 13.6
+ },
+ {
+  "name": "test_00183",
+  "found": true,
+  "cls": "scratch",
+  "true": 5.50707580413684,
+  "new": 5.5,
+  "old": 8.1
+ },
+ {
+  "name": "test_00188",
+  "found": true,
+  "cls": "scratch",
+  "true": 9.143664408418527,
+  "new": 9.1,
+  "old": 9.0
+ },
+ {
+  "name": "test_00194",
+  "found": true,
+  "cls": "scratch",
+  "true": 15.154601213724835,
+  "new": 14.5,
+  "old": 13.3
+ },
+ {
+  "name": "test_00210",
+  "found": true,
+  "cls": "scratch",
+  "true": 25.971339008094247,
+  "new": 25.2,
+  "old": 24.8
+ },
+ {
+  "name": "test_00212",
+  "found": true,
+  "cls": "dent",
+  "true": 4.9183394384856145,
+  "new": 4.8,
+  "old": 5.1
+ },
+ {
+  "name": "test_00213",
+  "found": true,
+  "cls": "scratch",
+  "true": 18.60194671645831,
+  "new": 18.9,
+  "old": 16.9
+ },
+ {
+  "name": "test_00215",
+  "found": true,
+  "cls": "scratch",
+  "true": 8.534407954762877,
+  "new": 8.5,
+  "old": 11.4
+ },
+ {
+  "name": "test_00223",
+  "found": true,
+  "cls": "dent",
+  "true": 7.453563516062722,
+  "new": 7.4,
+  "old": 7.7
+ },
+ {
+  "name": "test_00223",
+  "found": true,
+  "cls": "scratch",
+  "true": 7.5645203584361465,
+  "new": 7.4,
+  "old": 9.7
+ },
+ {
+  "name": "test_00224",
+  "found": true,
+  "cls": "scratch",
+  "true": 13.430916504250707,
+  "new": 12.8,
+  "old": 14.4
+ },
+ {
+  "name": "test_00239",
+  "found": true,
+  "cls": "scratch",
+  "true": 23.51277966989226,
+  "new": 22.8,
+  "old": 18.4
+ },
+ {
+  "name": "test_00242",
+  "found": true,
+  "cls": "scratch",
+  "true": 28.963107298338503,
+  "new": 28.4,
+  "old": 34.4
+ },
+ {
+  "name": "test_00252",
+  "found": true,
+  "cls": "scratch",
+  "true": 13.546405087877593,
+  "new": 13.8,
+  "old": 13.2
+ },
+ {
+  "name": "test_00253",
+  "found": true,
+  "cls": "dent",
+  "true": 8.375921437705596,
+  "new": 8.4,
+  "old": 8.6
+ },
+ {
+  "name": "test_00255",
+  "found": true,
+  "cls": "scratch",
+  "true": 7.050119706561181,
+  "new": 6.8,
+  "old": 8.9
+ },
+ {
+  "name": "test_00257",
+  "found": true,
+  "cls": "dent",
+  "true": 25.590450503183295,
+  "new": 25.5,
+  "old": 23.1
+ },
+ {
+  "name": "test_00257",
+  "found": true,
+  "cls": "scratch",
+  "true": 9.320370196061734,
+  "new": 9.4,
+  "old": 10.3
+ },
+ {
+  "name": "test_00266",
+  "found": true,
+  "cls": "dent",
+  "true": 26.979249443520803,
+  "new": 25.8,
+  "old": 36.0
+ },
+ {
+  "name": "test_00268",
+  "found": true,
+  "cls": "scratch",
+  "true": 20.05529188761024,
+  "new": 19.9,
+  "old": 15.3
+ }
+]

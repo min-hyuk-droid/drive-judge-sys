@@ -1,0 +1,707 @@
+{
+ "TS_damage": {
+  "사진": 402143,
+  "내용기준": 402143,
+  "차": 158074
+ },
+ "VS_damage": {
+  "사진": 50445,
+  "내용기준": 50445,
+  "차": 19869
+ },
+ "TS_damage_part": {
+  "사진": 109062,
+  "내용기준": 109046,
+  "차": 73528
+ },
+ "VS_damage_part": {
+  "사진": 17248,
+  "내용기준": 17245,
+  "차": 15678
+ },
+ "TS_damage|VS_damage": {
+  "같은사진": 0,
+  "같은차": 1
+ },
+ "TS_damage|TS_damage_part": {
+  "같은사진": 0,
+  "같은차": 41644
+ },
+ "TS_damage|VS_damage_part": {
+  "같은사진": 0,
+  "같은차": 9369
+ },
+ "VS_damage|TS_damage_part": {
+  "같은사진": 0,
+  "같은차": 5127
+ },
+ "VS_damage|VS_damage_part": {
+  "같은사진": 0,
+  "같은차": 1182
+ },
+ "TS_damage_part|VS_damage_part": {
+  "같은사진": 7375,
+  "같은차": 10824
+ },
+ "샘플파일": {
+  "같음": 1200,
+  "다름": 0,
+  "없음": 0
+ },
+ "파손부품": {
+  "Scratched": [
+   [
+    "Front bumper",
+    12521
+   ],
+   [
+    "Rear bumper",
+    6780
+   ],
+   [
+    "없음",
+    4872
+   ],
+   [
+    "Front fender(R)",
+    1388
+   ],
+   [
+    "Front fender(L)",
+    1269
+   ],
+   [
+    "Trunk lid",
+    1123
+   ],
+   [
+    "Rear fender(R)",
+    1051
+   ],
+   [
+    "Rear door(R)",
+    861
+   ],
+   [
+    "Rear fender(L)",
+    815
+   ],
+   [
+    "Bonnet",
+    788
+   ],
+   [
+    "Front door(R)",
+    659
+   ],
+   [
+    "Front Wheel(R)",
+    643
+   ],
+   [
+    "Rear door(L)",
+    486
+   ],
+   [
+    "Front door(L)",
+    454
+   ],
+   [
+    "Front Wheel(L)",
+    426
+   ],
+   [
+    "Rocker panel(R)",
+    388
+   ],
+   [
+    "Rear Wheel(R)",
+    351
+   ],
+   [
+    "Head lights(R)",
+    341
+   ],
+   [
+    "Side mirror(R)",
+    308
+   ],
+   [
+    "Head lights(L)",
+    304
+   ],
+   [
+    "Rear Wheel(L)",
+    241
+   ],
+   [
+    "Rocker panel(L)",
+    191
+   ],
+   [
+    "Side mirror(L)",
+    176
+   ],
+   [
+    "Rear lamp(R)",
+    99
+   ],
+   [
+    "Rear lamp(L)",
+    79
+   ],
+   [
+    "Rear windshield",
+    12
+   ],
+   [
+    "C pillar(R)",
+    11
+   ],
+   [
+    "A pillar(L)",
+    6
+   ],
+   [
+    "C pillar(L)",
+    6
+   ],
+   [
+    "Windshield",
+    5
+   ],
+   [
+    "A pillar(R)",
+    5
+   ],
+   [
+    "Roof",
+    4
+   ],
+   [
+    "Undercarriage",
+    1
+   ]
+  ],
+  "Crushed": [
+   [
+    "Front bumper",
+    1357
+   ],
+   [
+    "Front fender(R)",
+    1155
+   ],
+   [
+    "Front fender(L)",
+    1129
+   ],
+   [
+    "없음",
+    1125
+   ],
+   [
+    "Bonnet",
+    1105
+   ],
+   [
+    "Rear bumper",
+    982
+   ],
+   [
+    "Trunk lid",
+    949
+   ],
+   [
+    "Rear fender(R)",
+    510
+   ],
+   [
+    "Rear fender(L)",
+    453
+   ],
+   [
+    "Rear door(R)",
+    398
+   ],
+   [
+    "Front door(R)",
+    295
+   ],
+   [
+    "Front door(L)",
+    231
+   ],
+   [
+    "Rear door(L)",
+    220
+   ],
+   [
+    "Rocker panel(R)",
+    171
+   ],
+   [
+    "Rocker panel(L)",
+    71
+   ],
+   [
+    "Head lights(R)",
+    66
+   ],
+   [
+    "Head lights(L)",
+    53
+   ],
+   [
+    "Front Wheel(L)",
+    30
+   ],
+   [
+    "Front Wheel(R)",
+    21
+   ],
+   [
+    "Rear lamp(R)",
+    21
+   ],
+   [
+    "Rear lamp(L)",
+    19
+   ],
+   [
+    "Side mirror(L)",
+    15
+   ],
+   [
+    "Side mirror(R)",
+    10
+   ],
+   [
+    "Rear Wheel(R)",
+    8
+   ],
+   [
+    "Rear Wheel(L)",
+    5
+   ],
+   [
+    "C pillar(R)",
+    5
+   ],
+   [
+    "A pillar(L)",
+    3
+   ],
+   [
+    "C pillar(L)",
+    3
+   ],
+   [
+    "Roof",
+    3
+   ],
+   [
+    "A pillar(R)",
+    1
+   ],
+   [
+    "Windshield",
+    1
+   ],
+   [
+    "Rear windshield",
+    1
+   ]
+  ],
+  "Separated": [
+   [
+    "Front bumper",
+    4464
+   ],
+   [
+    "Rear bumper",
+    1682
+   ],
+   [
+    "없음",
+    1116
+   ],
+   [
+    "Front fender(L)",
+    1059
+   ],
+   [
+    "Front fender(R)",
+    998
+   ],
+   [
+    "Bonnet",
+    828
+   ],
+   [
+    "Head lights(R)",
+    438
+   ],
+   [
+    "Head lights(L)",
+    435
+   ],
+   [
+    "Trunk lid",
+    395
+   ],
+   [
+    "Rear fender(R)",
+    328
+   ],
+   [
+    "Rear fender(L)",
+    289
+   ],
+   [
+    "Rear door(R)",
+    167
+   ],
+   [
+    "Rear lamp(R)",
+    133
+   ],
+   [
+    "Front door(R)",
+    133
+   ],
+   [
+    "Rear lamp(L)",
+    131
+   ],
+   [
+    "Front door(L)",
+    109
+   ],
+   [
+    "Rocker panel(R)",
+    78
+   ],
+   [
+    "Rear door(L)",
+    75
+   ],
+   [
+    "Side mirror(R)",
+    49
+   ],
+   [
+    "Side mirror(L)",
+    48
+   ],
+   [
+    "Rocker panel(L)",
+    44
+   ],
+   [
+    "Front Wheel(R)",
+    36
+   ],
+   [
+    "Front Wheel(L)",
+    28
+   ],
+   [
+    "Rear Wheel(R)",
+    14
+   ],
+   [
+    "C pillar(R)",
+    4
+   ],
+   [
+    "Rear Wheel(L)",
+    3
+   ],
+   [
+    "A pillar(L)",
+    3
+   ],
+   [
+    "A pillar(R)",
+    2
+   ],
+   [
+    "Windshield",
+    2
+   ],
+   [
+    "Undercarriage",
+    1
+   ],
+   [
+    "Roof",
+    1
+   ],
+   [
+    "C pillar(L)",
+    1
+   ],
+   [
+    "Rear windshield",
+    1
+   ]
+  ],
+  "Breakage": [
+   [
+    "Front bumper",
+    3057
+   ],
+   [
+    "Rear bumper",
+    1623
+   ],
+   [
+    "없음",
+    668
+   ],
+   [
+    "Head lights(L)",
+    500
+   ],
+   [
+    "Head lights(R)",
+    494
+   ],
+   [
+    "Front Wheel(R)",
+    323
+   ],
+   [
+    "Rear lamp(R)",
+    294
+   ],
+   [
+    "Rear lamp(L)",
+    292
+   ],
+   [
+    "Side mirror(R)",
+    210
+   ],
+   [
+    "Side mirror(L)",
+    209
+   ],
+   [
+    "Front fender(R)",
+    181
+   ],
+   [
+    "Front fender(L)",
+    174
+   ],
+   [
+    "Trunk lid",
+    158
+   ],
+   [
+    "Front Wheel(L)",
+    145
+   ],
+   [
+    "Bonnet",
+    131
+   ],
+   [
+    "Front door(R)",
+    82
+   ],
+   [
+    "Front door(L)",
+    78
+   ],
+   [
+    "Rear fender(R)",
+    78
+   ],
+   [
+    "Rear fender(L)",
+    61
+   ],
+   [
+    "Rear Wheel(R)",
+    60
+   ],
+   [
+    "Rear windshield",
+    51
+   ],
+   [
+    "Rear door(R)",
+    46
+   ],
+   [
+    "Rear Wheel(L)",
+    44
+   ],
+   [
+    "Rocker panel(R)",
+    37
+   ],
+   [
+    "Rocker panel(L)",
+    24
+   ],
+   [
+    "Windshield",
+    22
+   ],
+   [
+    "Rear door(L)",
+    17
+   ],
+   [
+    "Roof",
+    3
+   ],
+   [
+    "C pillar(R)",
+    2
+   ],
+   [
+    "A pillar(R)",
+    1
+   ],
+   [
+    "A pillar(L)",
+    1
+   ]
+  ]
+ },
+ "부품이름": [
+  [
+   "Front bumper",
+   7310
+  ],
+  [
+   "Rear bumper",
+   4639
+  ],
+  [
+   "Front fender(R)",
+   1930
+  ],
+  [
+   "Front fender(L)",
+   1875
+  ],
+  [
+   "Trunk lid",
+   1444
+  ],
+  [
+   "Bonnet",
+   1434
+  ],
+  [
+   "Rear fender(R)",
+   1352
+  ],
+  [
+   "Rear fender(L)",
+   1065
+  ],
+  [
+   "Rear door(R)",
+   1057
+  ],
+  [
+   "Head lights(R)",
+   978
+  ],
+  [
+   "Head lights(L)",
+   957
+  ],
+  [
+   "Front door(R)",
+   824
+  ],
+  [
+   "Rear door(L)",
+   631
+  ],
+  [
+   "Front door(L)",
+   613
+  ],
+  [
+   "Rocker panel(R)",
+   605
+  ],
+  [
+   "Rear lamp(L)",
+   450
+  ],
+  [
+   "Front Wheel(R)",
+   441
+  ],
+  [
+   "Rear lamp(R)",
+   417
+  ],
+  [
+   "Side mirror(R)",
+   373
+  ],
+  [
+   "Side mirror(L)",
+   339
+  ],
+  [
+   "Rocker panel(L)",
+   302
+  ],
+  [
+   "Front Wheel(L)",
+   284
+  ],
+  [
+   "Rear Wheel(R)",
+   191
+  ],
+  [
+   "Rear Wheel(L)",
+   133
+  ],
+  [
+   "Rear windshield",
+   57
+  ],
+  [
+   "Windshield",
+   30
+  ],
+  [
+   "C pillar(R)",
+   16
+  ],
+  [
+   "A pillar(L)",
+   15
+  ],
+  [
+   "A pillar(R)",
+   12
+  ],
+  [
+   "C pillar(L)",
+   12
+  ],
+  [
+   "Undercarriage",
+   10
+  ],
+  [
+   "Roof",
+   9
+  ]
+ ]
+}

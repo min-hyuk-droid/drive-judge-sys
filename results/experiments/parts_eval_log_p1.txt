@@ -1,0 +1,14 @@
+  100/810
+  200/810
+  300/810
+  400/810
+  500/810
+  600/810
+  700/810
+  800/810
+parts_v8s_640_s42_zoom · val · dent·scratch 정답 1229개
+부품 특정률 47.7%  (부품 하나가 손상의 50% 이상을 덮음)
+부품 잘림률 85.2%  (특정된 부품이 사진 가장자리에 닿음 — 부품 일부만 보임)
+유형별 (정답 · 특정 · 잘림): dent 501/239/193 · scratch 728/347/306
+특정된 부품: trunk 175, front_bumper 161, back_bumper 135, hood 58, front_right_door 18, tailgate 16, back_right_door 10, back_glass 3, wheel 2, front_right_light 2, front_left_door 2, front_glass 2, back_left_door 1, back_right_light 1
+육안 확인 그림: results\figures\parts_check_parts_v8s_640_s42_zoom (빨간 선 = 정답 손상)

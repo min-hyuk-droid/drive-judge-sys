@@ -1,0 +1,120 @@
+고정 문턱값 {'R0-a': {'scratch': 0.25, 'dent': 0.25, '깨짐': 0.25}, 'C1': {'scratch': 0.238, 'dent': 0.099, '깨짐': 0.063}, 'C3': {'scratch': 0.204, 'dent': 0.135, '깨짐': 0.119}}
+   cardd_v8s_640_s42 0/3000
+   cardd_v8s_640_s42 100/3000
+   cardd_v8s_640_s42 200/3000
+   cardd_v8s_640_s42 300/3000
+   cardd_v8s_640_s42 400/3000
+   cardd_v8s_640_s42 500/3000
+   cardd_v8s_640_s42 600/3000
+   cardd_v8s_640_s42 700/3000
+   cardd_v8s_640_s42 800/3000
+   cardd_v8s_640_s42 900/3000
+   cardd_v8s_640_s42 1000/3000
+   cardd_v8s_640_s42 1100/3000
+   cardd_v8s_640_s42 1200/3000
+   cardd_v8s_640_s42 1300/3000
+   cardd_v8s_640_s42 1400/3000
+   cardd_v8s_640_s42 1500/3000
+   cardd_v8s_640_s42 1600/3000
+   cardd_v8s_640_s42 1700/3000
+   cardd_v8s_640_s42 1800/3000
+   cardd_v8s_640_s42 1900/3000
+   cardd_v8s_640_s42 2000/3000
+   cardd_v8s_640_s42 2100/3000
+   cardd_v8s_640_s42 2200/3000
+   cardd_v8s_640_s42 2300/3000
+   cardd_v8s_640_s42 2400/3000
+   cardd_v8s_640_s42 2500/3000
+   cardd_v8s_640_s42 2600/3000
+   cardd_v8s_640_s42 2700/3000
+   cardd_v8s_640_s42 2800/3000
+   cardd_v8s_640_s42 2900/3000
+읽음 R0-a
+   cardd_s1_c1_last 0/3000
+   cardd_s1_c1_last 100/3000
+   cardd_s1_c1_last 200/3000
+   cardd_s1_c1_last 300/3000
+   cardd_s1_c1_last 400/3000
+   cardd_s1_c1_last 500/3000
+   cardd_s1_c1_last 600/3000
+   cardd_s1_c1_last 700/3000
+   cardd_s1_c1_last 800/3000
+   cardd_s1_c1_last 900/3000
+   cardd_s1_c1_last 1000/3000
+   cardd_s1_c1_last 1100/3000
+   cardd_s1_c1_last 1200/3000
+   cardd_s1_c1_last 1300/3000
+   cardd_s1_c1_last 1400/3000
+   cardd_s1_c1_last 1500/3000
+   cardd_s1_c1_last 1600/3000
+   cardd_s1_c1_last 1700/3000
+   cardd_s1_c1_last 1800/3000
+   cardd_s1_c1_last 1900/3000
+   cardd_s1_c1_last 2000/3000
+   cardd_s1_c1_last 2100/3000
+   cardd_s1_c1_last 2200/3000
+   cardd_s1_c1_last 2300/3000
+   cardd_s1_c1_last 2400/3000
+   cardd_s1_c1_last 2500/3000
+   cardd_s1_c1_last 2600/3000
+   cardd_s1_c1_last 2700/3000
+   cardd_s1_c1_last 2800/3000
+   cardd_s1_c1_last 2900/3000
+읽음 C1
+   cardd_s1_c3_last 0/3000
+   cardd_s1_c3_last 100/3000
+   cardd_s1_c3_last 200/3000
+   cardd_s1_c3_last 300/3000
+   cardd_s1_c3_last 400/3000
+   cardd_s1_c3_last 500/3000
+   cardd_s1_c3_last 600/3000
+   cardd_s1_c3_last 700/3000
+   cardd_s1_c3_last 800/3000
+   cardd_s1_c3_last 900/3000
+   cardd_s1_c3_last 1000/3000
+   cardd_s1_c3_last 1100/3000
+   cardd_s1_c3_last 1200/3000
+   cardd_s1_c3_last 1300/3000
+   cardd_s1_c3_last 1400/3000
+   cardd_s1_c3_last 1500/3000
+   cardd_s1_c3_last 1600/3000
+   cardd_s1_c3_last 1700/3000
+   cardd_s1_c3_last 1800/3000
+   cardd_s1_c3_last 1900/3000
+   cardd_s1_c3_last 2000/3000
+   cardd_s1_c3_last 2100/3000
+   cardd_s1_c3_last 2200/3000
+   cardd_s1_c3_last 2300/3000
+   cardd_s1_c3_last 2400/3000
+   cardd_s1_c3_last 2500/3000
+   cardd_s1_c3_last 2600/3000
+   cardd_s1_c3_last 2700/3000
+   cardd_s1_c3_last 2800/3000
+   cardd_s1_c3_last 2900/3000
+읽음 C3
+
+사진 3000장, 유형이 있는 사진 %: scratch 87.7  dent 24.8  깨짐 22.1
+
+== R0-a  (문턱값 {'scratch': 0.25, 'dent': 0.25, '깨짐': 0.25})
+  묶음      AP (R0-a 대비 ±2σ)       찾기 (R0-a 대비 ±2σ)      오경보% (R0-a 대비 ±2σ)
+  scratch   94.1 ( +0.0 ±0.0)       59.0 ( +0.0 ±0.0)       27.6 ( +0.0 ±0.0)
+  dent      50.0 ( +0.0 ±0.0)       34.8 ( +0.0 ±0.0)        8.0 ( +0.0 ±0.0)
+  깨짐        38.8 ( +0.0 ±0.0)       32.4 ( +0.0 ±0.0)       12.8 ( +0.0 ±0.0)
+  정답 밖 0.33/장 | IoU0.1 손상 찾기 scratch 24.4 dent 25.5 깨짐 15.6 | CarDD val 찾기 scratch 89.1 dent 83.5 깨짐 92.6 | CarDD 정답 밖 0.24/장
+
+== C1  (문턱값 {'scratch': 0.238, 'dent': 0.099, '깨짐': 0.063})
+  묶음      AP (R0-a 대비 ±2σ)       찾기 (R0-a 대비 ±2σ)      오경보% (R0-a 대비 ±2σ)
+  scratch   97.0 ( +3.0 ±0.9)       74.9 (+15.9 ±2.0)       21.6 ( -5.9 ±5.6)
+  dent      60.6 (+10.6 ±3.2)       47.6 (+12.8 ±3.4)        8.3 ( +0.3 ±1.4)
+  깨짐        56.2 (+17.3 ±3.9)       57.8 (+25.3 ±4.7)       13.5 ( +0.7 ±1.7)
+  정답 밖 0.23/장 | IoU0.1 손상 찾기 scratch 40.7 dent 36.2 깨짐 38.5 | CarDD val 찾기 scratch 88.9 dent 87.2 깨짐 94.0 | CarDD 정답 밖 0.40/장
+
+== C3  (문턱값 {'scratch': 0.204, 'dent': 0.135, '깨짐': 0.119})
+  묶음      AP (R0-a 대비 ±2σ)       찾기 (R0-a 대비 ±2σ)      오경보% (R0-a 대비 ±2σ)
+  scratch   96.8 ( +2.8 ±0.8)       76.8 (+17.8 ±2.1)       25.9 ( -1.6 ±5.7)
+  dent      61.3 (+11.3 ±3.3)       47.0 (+12.2 ±3.6)        8.3 ( +0.3 ±1.4)
+  깨짐        59.5 (+20.6 ±4.2)       61.2 (+28.8 ±4.5)       14.1 ( +1.3 ±1.8)
+  정답 밖 0.24/장 | IoU0.1 손상 찾기 scratch 42.6 dent 35.8 깨짐 40.0 | CarDD val 찾기 scratch 91.2 dent 85.8 깨짐 94.6 | CarDD 정답 밖 0.33/장
+C3 − C1  scratch AP -0.2 ±0.5
+C3 − C1  dent AP +0.7 ±2.3
+C3 − C1  깨짐 AP +3.3 ±3.2

@@ -1,0 +1,16 @@
+   cardd_v8s_640_s42 0/400
+   cardd_v8s_640_s42 100/400
+   cardd_v8s_640_s42 200/400
+   cardd_v8s_640_s42 300/400
+   cardd_v8s_640_s42 0/810
+   cardd_v8s_640_s42 100/810
+   cardd_v8s_640_s42 200/810
+   cardd_v8s_640_s42 300/810
+   cardd_v8s_640_s42 400/810
+   cardd_v8s_640_s42 500/810
+   cardd_v8s_640_s42 600/810
+   cardd_v8s_640_s42 700/810
+   cardd_v8s_640_s42 800/810
+R0-a | AI Hub 검사 400 | scratch 50.1  dent 22.7  깨짐 35.8 | 정답 밖 예측 0.38/장
+R0-a | CarDD val | scratch 89.1  dent 83.5  깨짐 92.6 | 정답 밖 예측 0.24/장
+P-A 가중치(models/cardd_aihub_pilot_last.pt) 가 아직 없음 — R0-a 만 잼

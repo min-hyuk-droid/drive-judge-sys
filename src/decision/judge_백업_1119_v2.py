@@ -1,0 +1,256 @@
+# -*- coding: utf-8 -*-
+"""운행 판정 모듈 — 사진 한 장 (+ 운전자 답) → 운행 가능 / 점검 권장 / 수리 필요 / 판정 불가
+
+기준 문서  docs/analysis/판정규칙_정의서_초안.txt (11/19 결정 반영). 숫자는 정답 200장을 보기 전에 정함.
+원칙      같은 부위라도 '크기' 로 판정이 갈림 (11/19 결정). 단 유리 · 사이드미러 · 타이어 · 램프는 조금이라도 손상되면 수리 필요.
+          안전 쪽: '운행 가능' 은 모든 손상이 경미하고 · 부위를 알고 · 확신 문턱값(decide.TH_REVIEW)을 넘는 손상이 있을 때만.
+          '수리 필요' 는 확신 문턱값을 넘는 손상으로만. 확신 낮은 심한 손상은 '점검 권장 + 확인 필요' (운행 가능으로는 안 내림).
+          여러 손상이면 가장 심한 판정. 손상을 못 찾으면 판정 불가(다시 찍기).
+크기      3단계: 작음 ≤ 6cm (실무 기준선, 카드 크기) / 중간 / 매우 큼 > 22cm (축구공 지름 약 22cm — 사용자 기준 '축구공만 한')
+          카드 축척이 있으면 최대 길이 cm (decide.length_cm, ±50%). 없으면 운전자 답 size = small / medium / large.
+          램프는 크기와 상관없이 손상이 있으면 수리 필요 (11/19, 법 기준).
+부위      부위 모델 + 램프 보완 규칙 + 묶음 대체 (부위모델_사전등록.txt).
+입력      judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=None, answers=None)
+          dp = [{"cls", "conf", "mask"(RLE)}], parts = [(부위, 신뢰도, HxW bool)]
+          answers: loose · light · door · noise · lamp_damage · paint = True/False/None, size = "small"/"medium"/"large"/None
+출력      dict (웹에 그대로 보냄)
+"""
+import os, sys
+import numpy as np
+from pycocotools import mask as mu
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, ".."))
+from decide import TH_REVIEW, TYPE_KO, length_cm, CARD_MIN_FRAC  # noqa: E402
+
+LEVELS = ["운행 가능", "점검 권장", "수리 필요"]
+UNDECIDED = "판정 불가"
+PART_KO = {"front_bumper": "앞범퍼", "rear_bumper": "뒷범퍼", "front_fender": "앞휀더", "rear_fender": "뒷휀더",
+           "front_door": "앞문", "rear_door": "뒷문", "bonnet": "본넷", "trunk_lid": "트렁크", "rocker_panel": "사이드 하단(락커패널)",
+           "head_lamp": "헤드램프", "rear_lamp": "리어램프", "side_mirror": "사이드미러", "front_wheel": "앞바퀴", "rear_wheel": "뒷바퀴"}
+GROUP = {"front_bumper": "범퍼", "rear_bumper": "범퍼", "front_fender": "패널", "rear_fender": "패널", "front_door": "패널",
+         "rear_door": "패널", "bonnet": "패널", "trunk_lid": "패널", "rocker_panel": "패널",
+         "head_lamp": "램프", "rear_lamp": "램프", "side_mirror": "미러", "front_wheel": "휠", "rear_wheel": "휠"}
+PART_CONF, LAMP_CONF, LAMP_FRAC = 0.25, 0.10, 0.10
+SMALL_CM, HUGE_CM = 6.0, 22.0       # 작음 ≤ 6cm (decide.SIZE_LIMIT_CM dent) · 매우 큼 > 22cm (축구공)
+SCRATCH_LONG_CM = 30.0              # 긴 긁힘 (decide.SIZE_LIMIT_CM scratch, 실무 기준선)
+LAMP_BIG_FRAC = 0.25                # (11/19 이후 판정에 안 씀 — 램프는 크기 무관 수리 필요. 출력 lamp_frac 참고용)
+MANY = 3                            # 확신 넘는 찌그러짐 · 긁힘이 3개 이상이면 '여러 개' → 점검 권장 (정하고 씀)
+MULTI_FRAC = 0.20                   # 한 찌그러짐이 패널 2개 이상을 각각 20% 넘게 덮으면 최소 점검 권장
+SIZES = ["small", "medium", "large"]
+SIZE_KO = {"small": "작음", "medium": "중간", "large": "매우 큼"}
+
+LAW = {"lamp": "자동차관리법 시행규칙 별표15 18) 라) 등화장치는 손상이 없어야 함",
+       "mirror": "별표15 후사경: 좌·우 및 뒤쪽 상황을 확인할 수 있어야 함",
+       "tire": "별표15 타이어: 공기압이 적정해야 함",
+       "sharp": "별표15 12) 라) 차체에 예리하게 각지거나 돌출된 부분이 없어야 함",
+       "deform": "별표15 12) 가) 차체 변형이 없어야 함",
+       "glass": "유리 파손 기준 문서 미확인 — 시야 안전을 위해 수리 필요로 둠"}
+ASKS = {"loose": ("범퍼나 부품이 덜렁거리거나 차체와 틈이 벌어졌나요?", "예 → 수리 필요"),
+        "light": ("라이트 · 방향지시등 · 브레이크등이 켜지지 않나요?", "예 → 수리 필요"),
+        "lamp_damage": ("라이트 덮개에 금 · 깨짐 · 긁힘이 있나요? (작아도 해당)", "예 → 수리 필요 (법 기준: 등화장치는 손상이 없어야 함)"),
+        "door": ("문이 잘 안 열리거나 안 닫히나요?", "예 → 수리 필요"),
+        "size": ("가장 큰 손상의 크기는 어느 정도인가요? (신용카드보다 작음 / 신용카드 ~ 축구공 / 축구공보다 큼)", "크기로 판정"),
+        "noise": ("주행 중 덜컹거리거나 바람 소리가 나나요?", "예 → 점검 권장 이상"),
+        "paint": ("페인트가 벗겨져 다른 색(흰색 · 회색 바탕, 금속, 녹)이 보이나요?", "예 → 녹 방지 안내 (판정은 그대로)")}
+PAINT_NOTE = "페인트가 벗겨진 곳은 녹이 생길 수 있어요. 운행에는 지장 없지만 터치업 도색으로 막아 두는 걸 권해요."
+LIMIT = "외관 사진으로만 본 판정입니다. 프레임 · 하체 · 엔진 · 센서 내부는 보지 못하니, 사고 직후라면 정비소 점검을 권합니다."
+
+
+def _dec(m, h, w):
+    return mu.decode(m).astype(bool) if isinstance(m, dict) else np.asarray(m, bool)
+
+
+def part_of(dm, parts):
+    """손상 마스크 → (부위, 겹친 패널 목록, 램프 면적 대비 손상 비율). 램프 보완 규칙 먼저."""
+    area = max(int(dm.sum()), 1)
+    ov = [(n, cf, float((pm & dm).sum()) / area, pm) for n, cf, pm in parts]
+    lam = [(n, c, pm) for n, cf, c, pm in ov if GROUP[n] == "램프" and cf >= LAMP_CONF and c > LAMP_FRAC]
+    lamp_frac = None
+    if lam:
+        part, _, pm = max(lam, key=lambda t: t[1])
+        lamp_frac = float((pm & dm).sum()) / max(int(pm.sum()), 1)
+    else:
+        ok = [(n, c) for n, cf, c, _ in ov if cf >= PART_CONF and c > 0]
+        part = max(ok, key=lambda t: t[1])[0] if ok else None
+        if part is None:    # 묶음 대체: 0.10 이상 후보가 모두 같은 묶음이면 그 묶음 (검증 3% 못 정함 1.06 → 0.72%, 묶음 +0.25)
+            lo = [(n, c) for n, cf, c, _ in ov if cf >= LAMP_CONF and c > 0]
+            if lo and len({GROUP[n] for n, _ in lo}) == 1:
+                part = max(lo, key=lambda t: t[1])[0]
+    panels = sorted({n for n, cf, c, _ in ov if cf >= PART_CONF and c > MULTI_FRAC and GROUP[n] in ("패널", "범퍼")})
+    return part, panels, lamp_frac
+
+
+def size_of(cm, answer):
+    if cm:
+        return "small" if cm <= SMALL_CM else "large" if cm > HUGE_CM else "medium"
+    return answer if answer in SIZES else None
+
+
+def damage_level(cls, part, panels, size, lamp_big):
+    """손상 하나 → (판정, 이유, 근거). size ∈ small/medium/large/None, lamp_big ∈ True/False/None."""
+    g = GROUP.get(part)
+    where = PART_KO.get(part, "")
+    if cls == "glass shatter":
+        return "수리 필요", "유리 파손", LAW["glass"]
+    if cls == "tire flat":
+        return "수리 필요", "타이어 손상", LAW["tire"]
+    if g == "미러" and cls in ("crack", "dent"):
+        return "수리 필요", "사이드미러 파손", LAW["mirror"]
+    if cls == "lamp broken" or g == "램프":
+        # 11/19 결정: 법 기준(별표15 18) 라) '손상이 없어야') 그대로 — 램프는 크기 · 종류와 상관없이 손상이 있으면 수리 필요
+        return "수리 필요", "램프 손상 (%s)" % (TYPE_KO.get(cls, cls) if cls != "lamp broken" else "깨짐"), LAW["lamp"]
+    if cls == "crack":
+        if g == "패널":
+            return "수리 필요", "철판이 찢어짐 (날카로운 부분 가능)", LAW["sharp"]
+        if g == "휠":
+            return "수리 필요", "휠 균열 (공기 빠짐 위험)", LAW["tire"]
+        if size == "large":
+            return "수리 필요", "범퍼 크게 깨짐" if g == "범퍼" else "크게 깨짐", LAW["sharp"]
+        return "점검 권장", "범퍼 깨짐 · 금" if g == "범퍼" else "깨짐 (부위 불명확)", None
+    if cls == "dent":
+        if g == "휠":
+            return "점검 권장", "휠 찌그러짐", None
+        if g is None:
+            return "점검 권장", "찌그러짐 (부위를 못 정함)", None
+        if size == "large":
+            return "수리 필요", "매우 큰 찌그러짐 (%s)" % where, LAW["deform"]
+        if len(panels) >= 2:
+            return "점검 권장", "여러 부위(%s)에 걸친 찌그러짐" % " · ".join(PART_KO[p] for p in panels), None
+        if size == "medium":
+            return "점검 권장", "큰 찌그러짐 (%s)" % where, None
+        if size == "small":
+            return "운행 가능", "작은 찌그러짐 (%s)" % where, None
+        return "점검 권장", "찌그러짐 크기를 모름 (%s)" % where, None
+    if cls == "scratch":
+        if g is None:
+            return "점검 권장", "긁힘 (부위를 못 정함)", None
+        if size == "large":
+            return "점검 권장", "아주 넓은 긁힘 (%s)" % where, None
+        return "운행 가능", "긁힘 (%s)" % where, None
+    return "점검 권장", "알 수 없는 손상", None
+
+
+def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=None, answers=None):
+    answers = dict(answers or {})
+    if card_width_frac is not None and card_width_frac < CARD_MIN_FRAC:
+        px2mm = mm_per_px = None
+    scaled = px2mm is not None or bool(mm_per_px)
+    out = {"level": None, "items": [], "asks": [], "notes": [], "limit": LIMIT, "retake": False}
+    if not dp:
+        out.update(level=UNDECIDED, retake=True,
+                   summary="손상을 찾지 못했어요. 손상이 없다는 뜻은 아니에요. 손상 부위가 화면 가운데에 크게 보이게 다시 찍어 주세요.")
+        out["asks"] = [{"id": "loose", "q": ASKS["loose"][0], "effect": ASKS["loose"][1]}]
+        return out
+    lv_idx, need = 0, {"loose", "noise"}
+    any_certain = False
+    for p in dp:
+        dm = _dec(p["mask"], height, width)
+        part, panels, lamp_frac = part_of(dm, parts)
+        g = GROUP.get(part)
+        cm = length_cm(p["mask"], px2mm, mm_per_px) if scaled else None
+        size = size_of(cm, answers.get("size"))
+        is_lamp = p["cls"] == "lamp broken" or g == "램프"
+        if not is_lamp and p["cls"] in ("dent", "crack", "scratch") and size is None and g not in ("미러", "휠"):
+            need.add("size")
+        lvl, why, law = damage_level(p["cls"], part, panels, size, None)
+        certain = bool(p["conf"] >= TH_REVIEW.get(p["cls"], 0.6))
+        confirmed = is_lamp and answers.get("lamp_damage") is True   # 운전자가 직접 확인해 준 경우는 모델 확신과 상관없이 따름
+        if lvl == "수리 필요" and not certain and not confirmed:
+            # 확신 낮은 예측 하나로 '수리 필요' 를 내지 않음 (과잉 경보). '점검 권장' 아래로는 안 내림 → 위험 오류(수리 필요 → 운행 가능) 안 생김.
+            lvl, why, law = "점검 권장", why + " 가능성 (확신 낮음, 확인 필요)", None
+            if is_lamp and answers.get("lamp_damage") is None:
+                need.add("lamp_damage")     # 운전자 확인으로 수리 필요까지 올라갈 수 있게
+        any_certain |= certain
+        if g in ("램프", "범퍼") or p["cls"] == "lamp broken":
+            need.add("light")
+        if part in ("front_door", "rear_door"):
+            need.add("door")
+        if p["cls"] in ("scratch", "dent"):
+            need.add("paint")
+        out["items"].append({"type": p["cls"], "type_ko": TYPE_KO.get(p["cls"], p["cls"]), "conf": round(float(p["conf"]), 3),
+                             "certain": certain, "part": part, "part_ko": PART_KO.get(part, "부위 모름"), "panels": panels,
+                             "length_cm": round(cm, 1) if cm else None, "size": size, "size_ko": SIZE_KO.get(size),
+                             "lamp_frac": round(lamp_frac, 2) if lamp_frac is not None else None,
+                             "level": lvl, "why": why, "law": law})
+        lv_idx = max(lv_idx, LEVELS.index(lvl))
+    reasons = [it["why"] for it in out["items"] if LEVELS.index(it["level"]) == lv_idx]
+    # 여러 개: 확신 넘는 찌그러짐 · 긁힘이 MANY 개 이상이면 최소 점검 권장
+    n_many = sum(1 for it in out["items"] if it["certain"] and it["type"] in ("dent", "scratch"))
+    if n_many >= MANY and lv_idx < 1:
+        lv_idx = 1; reasons = ["찌그러짐 · 긁힘이 여러 개 (%d개)" % n_many]
+    # 긴 긁힘 (축척 있을 때만)
+    long_sc = [it for it in out["items"] if it["type"] == "scratch" and it["length_cm"] and it["length_cm"] > SCRATCH_LONG_CM]
+    if long_sc and lv_idx < 1:
+        lv_idx = 1; reasons = ["긴 긁힘 (%.0fcm, 30cm 넘음)" % max(it["length_cm"] for it in long_sc)]
+    if lv_idx == 0 and not any_certain:
+        lv_idx = 1; reasons = ["손상을 확실하게 알아보지 못함 (확신 낮음)"]
+    for k, lvl in (("loose", 2), ("light", 2), ("door", 2), ("noise", 1)):
+        if answers.get(k) is True and lvl > lv_idx:
+            lv_idx = lvl; reasons = ["운전자 답: " + ASKS[k][0]]
+        elif answers.get(k) is True and lvl == lv_idx:
+            reasons.append("운전자 답: " + ASKS[k][0])
+    if answers.get("paint") is True:
+        out["notes"].append(PAINT_NOTE)
+    out["level"] = LEVELS[lv_idx]
+    out["reasons"] = list(dict.fromkeys(reasons))
+    out["laws"] = sorted({it["law"] for it in out["items"] if it["law"] and LEVELS.index(it["level"]) == lv_idx})
+    order = ["loose", "light", "lamp_damage", "door", "size", "noise", "paint"]
+    out["asks"] = [{"id": k, "q": ASKS[k][0], "effect": ASKS[k][1]} for k in order
+                   if k in need and answers.get(k) is None and not (lv_idx == 2 and k in ("noise", "size", "paint"))]
+    out["summary"] = {"운행 가능": "외관상 운행에 지장이 없어 보여요.",
+                      "점검 권장": "당장 위험해 보이진 않지만 정비소에서 확인을 권해요.",
+                      "수리 필요": "안전과 관련된 손상이 보여요. 운행 전에 수리를 권해요."}[out["level"]]
+    return out
+
+
+# ── 사진 → 판정 (웹 · 확인용) ───────────────────────────────────────────────────────────────────
+_part_model = None
+PART_WEIGHTS = "aihubpart_v8s_640_last"
+
+
+def part_preds(img):
+    global _part_model
+    import cv2
+    from ultralytics import YOLO
+    from paths import MODELS
+    if _part_model is None:
+        _part_model = YOLO(os.path.join(MODELS, PART_WEIGHTS + ".pt"))
+    H, W = img.shape[:2]
+    r = _part_model.predict(img, imgsz=640, conf=LAMP_CONF, verbose=False, device="cpu")[0]
+    out = []
+    if r.masks is not None:
+        for c, cf, xy in zip(r.boxes.cls.cpu().numpy().astype(int), r.boxes.conf.cpu().numpy(), r.masks.xy):
+            if len(xy) >= 3:
+                m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(xy).astype(np.int32)], 1)
+                out.append((_part_model.names[c], float(cf), m.astype(bool)))
+    return out
+
+
+def run(path, answers=None, card=True, mm_per_px=None):
+    import run_photo as rp
+    img = rp.imread(path)
+    preds = rp.ensemble(rp.member_preds(img))
+    if rp.REFINE:
+        preds = rp.refine_small(img, preds)
+    dp = rp.to_decide_preds(img, preds)
+    px2mm = frac = corners = None
+    if card and mm_per_px is None:
+        px2mm, frac, corners = rp.find_card(img)
+        if corners is not None:
+            dp = rp.drop_on_card(img, dp, corners)
+    res = judge(dp, part_preds(img), img.shape[1], img.shape[0], px2mm=px2mm, mm_per_px=mm_per_px, card_width_frac=frac, answers=answers)
+    return img, dp, res
+
+
+if __name__ == "__main__":
+    import json, argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("photo"); ap.add_argument("--no-card", action="store_true")
+    for k in ASKS:
+        ap.add_argument("--" + k.replace("_", "-"), choices=SIZES if k == "size" else ["yes", "no"])
+    a = ap.parse_args()
+    ans = {k: (getattr(a, k) if k == "size" else None if getattr(a, k) is None else getattr(a, k) == "yes") for k in ASKS}
+    sys.stdout.reconfigure(encoding="utf-8")
+    _, _, res = run(a.photo, ans, card=not a.no_card)
+    print(json.dumps(res, ensure_ascii=False, indent=1, default=float))

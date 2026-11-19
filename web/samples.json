@@ -1,0 +1,47 @@
+[
+ {
+  "id": "j004",
+  "label": "램프 손상",
+  "path": "data/judge_gt2/images/j004.jpg"
+ },
+ {
+  "id": "j007",
+  "label": "유리 파손",
+  "path": "data/judge_gt2/images/j007.jpg"
+ },
+ {
+  "id": "j026",
+  "label": "타이어",
+  "path": "data/judge_gt2/images/j026.jpg"
+ },
+ {
+  "id": "j032",
+  "label": "헤드램프 근접",
+  "path": "data/judge_gt2/images/j032.jpg"
+ },
+ {
+  "id": "j072",
+  "label": "찌그러짐 A",
+  "path": "data/judge_gt2/images/j072.jpg"
+ },
+ {
+  "id": "j009",
+  "label": "범퍼 금",
+  "path": "data/judge_gt2/images/j009.jpg"
+ },
+ {
+  "id": "j011",
+  "label": "긁힘",
+  "path": "data/judge_gt2/images/j011.jpg"
+ },
+ {
+  "id": "j015",
+  "label": "찌그러짐 B",
+  "path": "data/judge_gt2/images/j015.jpg"
+ },
+ {
+  "id": "j046",
+  "label": "먼 사진",
+  "path": "data/judge_gt2/images/j046.jpg"
+ }
+]

@@ -1,0 +1,35 @@
+# ── 재배포 금지 자료 ─────────────────────────────────────────
+# CarDD 데이터셋: 비상업적 연구·교육 목적으로만 사용 가능.
+# 이미지 저작권은 Flickr / Shutterstock 원저작자에게 있다. 공개 저장소에 올리지 않는다.
+data/
+
+# 논문 PDF와 추출 그림: IEEE 저작권
+paper/
+
+# 결과 그림: CarDD 사진 위에 그린 것이라 원본 사진이 포함된다
+results/figures/
+
+*.pptx
+~$*
+
+# ── 크기 · 라이선스 ──────────────────────────────────────────
+# 모델 가중치: 119MB (깃허브 100MB 한도 초과), 제3자 공개본
+models/
+*.pt
+*.pth
+
+# ── 도구 산출물 ──────────────────────────────────────────────
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+runs/
+
+# ── 11/19 추가 ──
+*.docx
+docs/notion_backup/
+results/*cache*.json
+node_modules/
+*.jpg
+*.jpeg
+*.png
+*.webp
