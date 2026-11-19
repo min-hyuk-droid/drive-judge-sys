@@ -13,7 +13,7 @@ from paths import DATA, CACHE, RESULTS_EXP  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 SETS = {"judge_gt": "judge_gt_성민혁_2차.csv", "judge_gt2": "judge_gt2_성민혁_새100.csv"}
-MODS = {"v3": "judge_백업_1119_v3", "v4": "judge"}
+MODS = {"v2": "judge_백업_1119_v2", "v3": "judge_백업_1119_v3", "v4": "judge"}
 LV = ["운행 가능", "점검 권장", "수리 필요"]
 
 
@@ -22,7 +22,8 @@ def answers_from_tags(tags):
     has = lambda w: any(w in x for x in t)
     size = "large" if has("매우 큼") else "medium" if has("찌그러짐 중간") else "small" if has("찌그러짐 작음") else None
     return {"size": size, "loose": has("이격") or None, "lamp_damage": has("램프 손상") or None, "paint": has("도장 벗겨짐") or None,
-            "sharp": has("날카롭게") or None, "tire": has("타이어 손상") or None}
+            "sharp": has("날카롭게") or None}
+    # 'tire' 는 만들지 않음 (11/19 사용자 확인: '타이어 손상' 체크를 타이어 · 휠 긁힘에도 썼음 → 옆면 찢어짐 답으로 바꾸면 틀림)
 
 
 def stats(gt, pred, ids):
@@ -55,6 +56,7 @@ for SET, csvname in SETS.items():
     out = {}
     for cond in ("사진만", "운전자답"):
         a, b = preds[("v3", cond)], preds[("v4", cond)]
+        out.setdefault("v2_" + cond, stats(gt, preds[("v2", cond)], ids))
         changed = [i for i in ids if a[i] != b[i]]
         out[cond] = {"v3": stats(gt, a, ids), "v4": stats(gt, b, ids),
                      "바뀐사진": [{"id": i, "정답": gt[i], "v3": a[i], "v4": b[i]} for i in changed],
@@ -63,6 +65,8 @@ for SET, csvname in SETS.items():
 json.dump(res, open(os.path.join(RESULTS_EXP, "judge_compare_v3_v4.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for SET, out in res.items():
     for cond, o in out.items():
+        if cond.startswith("v2_"):
+            print("==", SET, cond, o); continue
         print("==", SET, cond); print("  v3", o["v3"]); print("  v4", o["v4"]); print("  바뀐 방향", o["바뀐방향"])
         for c in o["바뀐사진"]:
             print("   ", c)
