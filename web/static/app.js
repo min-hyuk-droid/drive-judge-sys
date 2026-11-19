@@ -227,7 +227,11 @@ function renderResult() {
   show("result");
 
   // 동작 연결
-  for (const id of ["save", "save-main"]) $(id)?.addEventListener("click", () => window.print());
+  for (const id of ["save", "save-main"]) $(id)?.addEventListener("click", () => {
+    const t = document.title; document.title = "두올낫_판정결과";   // PDF 저장 시 기본 파일 이름
+    window.addEventListener("afterprint", () => { document.title = t; }, { once: true });
+    window.print();
+  });
   $("re-ask")?.addEventListener("click", renderAsk);
   $("again")?.addEventListener("click", reset);
   $("retake")?.addEventListener("click", reset);

@@ -140,7 +140,10 @@ table.detail td { padding: 10px 6px; border-bottom: 1px solid var(--line2); colo
   .side { position: static; }
   .gnb-in { gap: 20px; } .tabs { gap: 8px; }
 }
+/* 인쇄(결과 저장): 여백을 0 으로 두면 브라우저가 넣는 머리글 · 바닥글(날짜 · 제목 · 주소 · 쪽 번호)이 들어갈 자리가 없어 사라짐 */
+@page { size: A4; margin: 0; }
 @media print {
+  body { padding: 14mm 12mm; }
   .gnb, .photo-bar, .btn, .sub-links, .link, #samples-wrap, .more-btn { display: none !important; }
   .wrap { grid-template-columns: 1fr 300px; padding: 0; gap: 24px; } .side { position: static; } .card { box-shadow: none; }
   #detail-box { display: block !important; }
