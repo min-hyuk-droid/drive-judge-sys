@@ -30,7 +30,7 @@ h1, h2, p { margin: 0; }
 .tabs .arrow { font-style: normal; font-size: 14px; color: #c4c4c4; }
 .tabs span { display: flex; align-items: center; height: 100%; font-size: 15px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .tabs span.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--sky); }
-.gnb-note { margin-left: auto; font-size: 13px; color: var(--muted); }
+
 
 /* 본문 + 오른쪽 카드 */
 .wrap { max-width: 1200px; margin: 0 auto; padding: 36px 20px 96px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
@@ -138,7 +138,7 @@ table.detail td { padding: 10px 6px; border-bottom: 1px solid var(--line2); colo
 @media (max-width: 960px) {
   .wrap { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
   .side { position: static; }
-  .gnb-in { gap: 20px; } .gnb-note { display: none; } .tabs { gap: 8px; }
+  .gnb-in { gap: 20px; } .tabs { gap: 8px; }
 }
 @media print {
   .gnb, .photo-bar, .btn, .sub-links, .link, #samples-wrap, .more-btn { display: none !important; }
