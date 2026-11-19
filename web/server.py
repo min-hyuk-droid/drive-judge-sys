@@ -21,7 +21,7 @@ import run_photo as rp  # noqa: E402
 import judge as J  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
-STATIC = os.path.join(HERE, "static")
+STATIC = os.environ.get("STATIC_DIR") or os.path.join(HERE, "static")   # STATIC_DIR: 다른 화면 버전을 띄워 비교할 때
 SAMPLES = os.path.join(HERE, "samples.json")
 PORT = int(os.environ.get("PORT", 8000))
 LOCK = threading.Lock()                 # 모델은 한 번에 한 장씩

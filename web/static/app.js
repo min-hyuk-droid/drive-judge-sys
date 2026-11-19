@@ -167,6 +167,7 @@ function renderResult() {
   const cnt = { "수리 필요": 0, "점검 권장": 0, "운행 가능": 0 };
   items.forEach((it) => { cnt[it.level] = (cnt[it.level] || 0) + 1; });
   let c = `<p class="card-label">운행 판정</p><p class="verdict ${cls}">${esc(r.level)}</p><p class="sub">${esc(r.summary)}</p>`;
+  if (r.warning) c += `<div class="warn">${esc(r.warning)}</div>`;   // 확실한 손상이 없을 때 (11/19)
   if (items.length) {
     c += `<div class="box" style="margin-top:18px">` + ["수리 필요", "점검 권장", "운행 가능"].map((lv) =>
       `<div class="count-row"><span>${lv}</span><b class="${cnt[lv] ? LV[lv] : "zero"}">${cnt[lv]}곳</b></div>`).join("") + `</div>`;

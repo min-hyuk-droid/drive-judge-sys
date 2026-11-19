@@ -1,0 +1,4695 @@
+{
+ "사고사진": {
+  "사진": 310,
+  "지금 판정": {
+   "점검 권장": 169,
+   "수리 필요": 62,
+   "운행 가능": 68,
+   "판정 불가": 11
+  },
+  "(가) 차량 없음 (최고 신뢰도 < 0.25)": 164,
+  "(가) 차량 없음 (최고 신뢰도 < 0.50)": 222,
+  "(나) 확실한 손상 없음": 82,
+  "(가+나) 차량 없음(<0.25) 이고 확실한 손상 없음": 55,
+  "(가) 0.25 로 거절되는 사진의 정답": {
+   "수리 필요": 49,
+   "운행 가능": 89,
+   "점검 권장": 20,
+   "판정 불가": 2
+  },
+  "(가) 0.50 로 거절되는 사진의 정답": {
+   "점검 권장": 29,
+   "수리 필요": 72,
+   "운행 가능": 113,
+   "판정 불가": 2
+  },
+  "(나) 로 바뀌는 사진의 정답 · 지금 판정": {
+   "운행 가능 / 지금 운행 가능": 16,
+   "판정 불가 / 지금 운행 가능": 1,
+   "수리 필요 / 지금 점검 권장": 19,
+   "운행 가능 / 지금 점검 권장": 26,
+   "점검 권장 / 지금 점검 권장": 4,
+   "점검 권장 / 지금 운행 가능": 1,
+   "수리 필요 / 지금 운행 가능": 1
+  },
+  "(가+나) 로 거절되는 사진의 정답 · 지금 판정": {
+   "운행 가능 / 지금 운행 가능": 9,
+   "판정 불가 / 지금 운행 가능": 1,
+   "수리 필요 / 지금 점검 권장": 11,
+   "운행 가능 / 지금 점검 권장": 18,
+   "점검 권장 / 지금 점검 권장": 3,
+   "점검 권장 / 지금 운행 가능": 1,
+   "수리 필요 / 지금 운행 가능": 1
+  }
+ },
+ "멀쩡한차": {
+  "사진": 10,
+  "지금 판정": {
+   "점검 권장": 2,
+   "판정 불가": 8
+  },
+  "(가) 차량 없음 (최고 신뢰도 < 0.25)": 0,
+  "(가) 차량 없음 (최고 신뢰도 < 0.50)": 0,
+  "(나) 확실한 손상 없음": 10,
+  "(가+나) 차량 없음(<0.25) 이고 확실한 손상 없음": 0
+ },
+ "차아님": {
+  "사진": 10,
+  "지금 판정": {
+   "점검 권장": 9,
+   "판정 불가": 1
+  },
+  "(가) 차량 없음 (최고 신뢰도 < 0.25)": 7,
+  "(가) 차량 없음 (최고 신뢰도 < 0.50)": 7,
+  "(나) 확실한 손상 없음": 9,
+  "(가+나) 차량 없음(<0.25) 이고 확실한 손상 없음": 6
+ },
+ "사고사진_전체": [
+  {
+   "id": "judge_gt/j001",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.605,
+   "veh": {
+    "car": 0.39686915278434753,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j002",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.783,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j003",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.88,
+   "veh": {
+    "car": 0.7634215950965881,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j004",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.645,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j005",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.608,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j006",
+   "gt": "점검 권장",
+   "level": "수리 필요",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.727,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j007",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.341,
+   "veh": {
+    "car": 0.5983257293701172,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j008",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.597,
+   "veh": {
+    "car": 0.8123273253440857,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j009",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.695,
+   "veh": {
+    "car": 0.2957715094089508,
+    "motorcycle": 0.0,
+    "bus": 0.5810477137565613,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j010",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.901,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.5799111723899841,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j011",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.62,
+   "veh": {
+    "car": 0.21598462760448456,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j012",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.466,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j013",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.914,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.7647209763526917
+   }
+  },
+  {
+   "id": "judge_gt/j014",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.764,
+   "veh": {
+    "car": 0.7109498381614685,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.29995256662368774
+   }
+  },
+  {
+   "id": "judge_gt/j015",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.739,
+   "veh": {
+    "car": 0.06392216682434082,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.2205798625946045
+   }
+  },
+  {
+   "id": "judge_gt/j016",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.283,
+   "veh": {
+    "car": 0.3125752806663513,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.05890877544879913
+   }
+  },
+  {
+   "id": "judge_gt/j017",
+   "gt": "판정 불가",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.368,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j018",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.748,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j019",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.731,
+   "veh": {
+    "car": 0.6969524621963501,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j020",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.616,
+   "veh": {
+    "car": 0.30013224482536316,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j021",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.732,
+   "veh": {
+    "car": 0.9212648868560791,
+    "motorcycle": 0.586426854133606,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j022",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.602,
+   "veh": {
+    "car": 0.3961888551712036,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.08948832005262375
+   }
+  },
+  {
+   "id": "judge_gt/j023",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": false,
+   "max_conf": 0.314,
+   "veh": {
+    "car": 0.6487354636192322,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j024",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.509,
+   "veh": {
+    "car": 0.11290448158979416,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j025",
+   "gt": "판정 불가",
+   "level": "점검 권장",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.799,
+   "veh": {
+    "car": 0.9213547706604004,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j026",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.234,
+   "veh": {
+    "car": 0.8273340463638306,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j027",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.368,
+   "veh": {
+    "car": 0.6857234239578247,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j028",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.246,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j029",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.497,
+   "veh": {
+    "car": 0.09001219272613525,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j030",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.754,
+   "veh": {
+    "car": 0.05705153942108154,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.4483729600906372
+   }
+  },
+  {
+   "id": "judge_gt/j031",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.903,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j032",
+   "gt": "수리 필요",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.895,
+   "veh": {
+    "car": 0.08159094303846359,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j033",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.749,
+   "veh": {
+    "car": 0.14839395880699158,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j034",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 10,
+   "certain": true,
+   "max_conf": 0.846,
+   "veh": {
+    "car": 0.3418585956096649,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.19146662950515747
+   }
+  },
+  {
+   "id": "judge_gt/j035",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.475,
+   "veh": {
+    "car": 0.43843013048171997,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j036",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": false,
+   "max_conf": 0.455,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.19114743173122406
+   }
+  },
+  {
+   "id": "judge_gt/j037",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.745,
+   "veh": {
+    "car": 0.1346885859966278,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j038",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.457,
+   "veh": {
+    "car": 0.1951497346162796,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.4839480221271515
+   }
+  },
+  {
+   "id": "judge_gt/j039",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.695,
+   "veh": {
+    "car": 0.5213086009025574,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j040",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.787,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.12386509776115417
+   }
+  },
+  {
+   "id": "judge_gt/j041",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.869,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j042",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": false,
+   "max_conf": 0.392,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j043",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 9,
+   "certain": true,
+   "max_conf": 0.691,
+   "veh": {
+    "car": 0.40023714303970337,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j044",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": false,
+   "max_conf": 0.289,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.742547333240509
+   }
+  },
+  {
+   "id": "judge_gt/j045",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.864,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j046",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.596,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.4433080852031708,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j047",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.674,
+   "veh": {
+    "car": 0.2994033694267273,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j048",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.945,
+   "veh": {
+    "car": 0.09760866314172745,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.15522773563861847
+   }
+  },
+  {
+   "id": "judge_gt/j049",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.761,
+   "veh": {
+    "car": 0.3898720145225525,
+    "motorcycle": 0.2705095708370209,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j050",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.912,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j051",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.869,
+   "veh": {
+    "car": 0.5581111311912537,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j052",
+   "gt": "점검 권장",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.909,
+   "veh": {
+    "car": 0.12666739523410797,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j053",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.781,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j054",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.333,
+   "veh": {
+    "car": 0.08884626626968384,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j055",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.068,
+   "veh": {
+    "car": 0.17683230340480804,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j056",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.918,
+   "veh": {
+    "car": 0.26285800337791443,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.35664424300193787
+   }
+  },
+  {
+   "id": "judge_gt/j057",
+   "gt": "점검 권장",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.74,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j058",
+   "gt": "수리 필요",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.4403479993343353,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j059",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.893,
+   "veh": {
+    "car": 0.8763715028762817,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j060",
+   "gt": "운행 가능",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.839,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j061",
+   "gt": "운행 가능",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.1937776505947113,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j062",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.861,
+   "veh": {
+    "car": 0.0941680371761322,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.13705720007419586
+   }
+  },
+  {
+   "id": "judge_gt/j063",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 1.0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j064",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": false,
+   "max_conf": 0.621,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j065",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.76,
+   "veh": {
+    "car": 0.08636685460805893,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.8144445419311523
+   }
+  },
+  {
+   "id": "judge_gt/j066",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 11,
+   "certain": true,
+   "max_conf": 0.742,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j067",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.656,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j068",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.421,
+   "veh": {
+    "car": 0.6863468289375305,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.578622579574585
+   }
+  },
+  {
+   "id": "judge_gt/j069",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.893,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.5774660706520081
+   }
+  },
+  {
+   "id": "judge_gt/j070",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.79,
+   "veh": {
+    "car": 0.5920791625976562,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j071",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.906,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.185468390583992,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j072",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.444,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j073",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.807,
+   "veh": {
+    "car": 0.050113122910261154,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j074",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.389,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j075",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.25,
+   "veh": {
+    "car": 0.2729068398475647,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j076",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.519,
+   "veh": {
+    "car": 0.8424717783927917,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j077",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.544,
+   "veh": {
+    "car": 0.8419132232666016,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j078",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": false,
+   "max_conf": 0.243,
+   "veh": {
+    "car": 0.738198459148407,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j079",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.493,
+   "veh": {
+    "car": 0.5211929678916931,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.08338630944490433
+   }
+  },
+  {
+   "id": "judge_gt/j080",
+   "gt": "점검 권장",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j081",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.688,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j082",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.695,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j083",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.677,
+   "veh": {
+    "car": 0.8762723803520203,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j084",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.869,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j085",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.685,
+   "veh": {
+    "car": 0.22495070099830627,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.3225301504135132
+   }
+  },
+  {
+   "id": "judge_gt/j086",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.419,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j087",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.712,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j088",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.334,
+   "veh": {
+    "car": 0.5287375450134277,
+    "motorcycle": 0.0,
+    "bus": 0.19349315762519836,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j089",
+   "gt": "운행 가능",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.1289004236459732,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j090",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.477,
+   "veh": {
+    "car": 0.33018240332603455,
+    "motorcycle": 0.15634506940841675,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j091",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.729,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j092",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.86,
+   "veh": {
+    "car": 0.7704187035560608,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j093",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.843,
+   "veh": {
+    "car": 0.26987284421920776,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.36088576912879944
+   }
+  },
+  {
+   "id": "judge_gt/j094",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 9,
+   "certain": true,
+   "max_conf": 0.813,
+   "veh": {
+    "car": 0.4555583596229553,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j095",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.543,
+   "veh": {
+    "car": 0.2637820541858673,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j096",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": false,
+   "max_conf": 0.42,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.2451930046081543,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j097",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.398,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j098",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.664,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j099",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": false,
+   "max_conf": 0.446,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.29921016097068787
+   }
+  },
+  {
+   "id": "judge_gt/j100",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.622,
+   "veh": {
+    "car": 0.5646637678146362,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.40213459730148315
+   }
+  },
+  {
+   "id": "judge_gt/j101",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.905,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j102",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.754,
+   "veh": {
+    "car": 0.05228564888238907,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j103",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.337,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j104",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.807,
+   "veh": {
+    "car": 0.8210217952728271,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j105",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.495,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j106",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.902,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.8545122742652893
+   }
+  },
+  {
+   "id": "judge_gt/j107",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 10,
+   "certain": true,
+   "max_conf": 0.681,
+   "veh": {
+    "car": 0.6345669627189636,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j108",
+   "gt": "운행 가능",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j109",
+   "gt": "점검 권장",
+   "level": "운행 가능",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.743,
+   "veh": {
+    "car": 0.334417462348938,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j110",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": false,
+   "max_conf": 0.461,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j111",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.572,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j112",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.843,
+   "veh": {
+    "car": 0.8049768209457397,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j113",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.39,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j114",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.813,
+   "veh": {
+    "car": 0.7930637001991272,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j115",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.631,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j116",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.294,
+   "veh": {
+    "car": 0.9069949984550476,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j117",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.874,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.05889386683702469
+   }
+  },
+  {
+   "id": "judge_gt/j118",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.589,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j119",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.848,
+   "veh": {
+    "car": 0.8563272953033447,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j120",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.676,
+   "veh": {
+    "car": 0.9345484972000122,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j121",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.857,
+   "veh": {
+    "car": 0.8244122266769409,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j122",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.788,
+   "veh": {
+    "car": 0.736223042011261,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j123",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.814,
+   "veh": {
+    "car": 0.3865223526954651,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j124",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.316,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j125",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.748,
+   "veh": {
+    "car": 0.328571081161499,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.1089944988489151
+   }
+  },
+  {
+   "id": "judge_gt/j126",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.775,
+   "veh": {
+    "car": 0.5545939207077026,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j127",
+   "gt": "운행 가능",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.635,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j128",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.801,
+   "veh": {
+    "car": 0.49360838532447815,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.5432831048965454
+   }
+  },
+  {
+   "id": "judge_gt/j129",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.693,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j130",
+   "gt": "운행 가능",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j131",
+   "gt": "운행 가능",
+   "level": "수리 필요",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.944,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j132",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.901,
+   "veh": {
+    "car": 0.6044443249702454,
+    "motorcycle": 0.30988043546676636,
+    "bus": 0.0,
+    "truck": 0.4825262427330017
+   }
+  },
+  {
+   "id": "judge_gt/j133",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.775,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j134",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 1.0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j135",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.644,
+   "veh": {
+    "car": 0.1160108894109726,
+    "motorcycle": 0.06837271898984909,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j136",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.42,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j137",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": false,
+   "max_conf": 0.497,
+   "veh": {
+    "car": 0.39600202441215515,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j138",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.275,
+   "veh": {
+    "car": 0.06249929964542389,
+    "motorcycle": 0.3598147928714752,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j139",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.493,
+   "veh": {
+    "car": 0.0529903881251812,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j140",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.206,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j141",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.459,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j142",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.695,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j143",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.505,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j144",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.697,
+   "veh": {
+    "car": 0.09579849243164062,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j145",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.582,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j146",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.916,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.45258769392967224
+   }
+  },
+  {
+   "id": "judge_gt/j147",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": false,
+   "max_conf": 0.353,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j148",
+   "gt": "판정 불가",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.594,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j149",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.893,
+   "veh": {
+    "car": 0.1376505047082901,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.138273224234581
+   }
+  },
+  {
+   "id": "judge_gt/j150",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.641,
+   "veh": {
+    "car": 0.38047993183135986,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.479817658662796
+   }
+  },
+  {
+   "id": "judge_gt/j151",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 11,
+   "certain": true,
+   "max_conf": 0.857,
+   "veh": {
+    "car": 0.4340217709541321,
+    "motorcycle": 0.7497652173042297,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j152",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.78,
+   "veh": {
+    "car": 0.41470393538475037,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j153",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.71,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j154",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 11,
+   "certain": true,
+   "max_conf": 0.859,
+   "veh": {
+    "car": 0.7071079015731812,
+    "motorcycle": 0.5412684082984924,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j155",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 8,
+   "certain": true,
+   "max_conf": 0.508,
+   "veh": {
+    "car": 0.4232894480228424,
+    "motorcycle": 0.1172516867518425,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j156",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.513,
+   "veh": {
+    "car": 0.846818208694458,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j157",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": false,
+   "max_conf": 0.4,
+   "veh": {
+    "car": 0.7680723071098328,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j158",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.892,
+   "veh": {
+    "car": 0.07627013325691223,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j159",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 8,
+   "certain": true,
+   "max_conf": 0.793,
+   "veh": {
+    "car": 0.8669626116752625,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j160",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.594,
+   "veh": {
+    "car": 0.7965825200080872,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j161",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.84,
+   "veh": {
+    "car": 0.7967615723609924,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j162",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.874,
+   "veh": {
+    "car": 0.2045954465866089,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j163",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.87,
+   "veh": {
+    "car": 0.31862717866897583,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.39906445145606995
+   }
+  },
+  {
+   "id": "judge_gt/j164",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.59,
+   "veh": {
+    "car": 0.19537487626075745,
+    "motorcycle": 0.0,
+    "bus": 0.18983720242977142,
+    "truck": 0.23588146269321442
+   }
+  },
+  {
+   "id": "judge_gt/j165",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 10,
+   "certain": true,
+   "max_conf": 0.977,
+   "veh": {
+    "car": 0.15832902491092682,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j166",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 1.0,
+   "veh": {
+    "car": 0.43920111656188965,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j167",
+   "gt": "운행 가능",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.7360313534736633,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j168",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.734,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j169",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.641,
+   "veh": {
+    "car": 0.7264869809150696,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j170",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.836,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.1774577796459198,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j171",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.567,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.3129485845565796,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j172",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.695,
+   "veh": {
+    "car": 0.646937370300293,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j173",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.595,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j174",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.732,
+   "veh": {
+    "car": 0.19536280632019043,
+    "motorcycle": 0.08255327492952347,
+    "bus": 0.0,
+    "truck": 0.206296905875206
+   }
+  },
+  {
+   "id": "judge_gt/j175",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.727,
+   "veh": {
+    "car": 0.13261999189853668,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j176",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.808,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.38191965222358704
+   }
+  },
+  {
+   "id": "judge_gt/j177",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.916,
+   "veh": {
+    "car": 0.594916045665741,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j178",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.894,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j179",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.746,
+   "veh": {
+    "car": 0.5648707747459412,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j180",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.751,
+   "veh": {
+    "car": 0.895988941192627,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j181",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.899,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j182",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.53,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j183",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.888,
+   "veh": {
+    "car": 0.5420407652854919,
+    "motorcycle": 0.15174905955791473,
+    "bus": 0.0,
+    "truck": 0.6827805042266846
+   }
+  },
+  {
+   "id": "judge_gt/j184",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.819,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j185",
+   "gt": "점검 권장",
+   "level": "운행 가능",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.869,
+   "veh": {
+    "car": 0.3804972469806671,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.3225497603416443
+   }
+  },
+  {
+   "id": "judge_gt/j186",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.385,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j187",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.557,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j188",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.692,
+   "veh": {
+    "car": 0.824876606464386,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j189",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.548,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.5906422138214111
+   }
+  },
+  {
+   "id": "judge_gt/j190",
+   "gt": "점검 권장",
+   "level": "수리 필요",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.683,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j191",
+   "gt": "운행 가능",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.13095887005329132,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j192",
+   "gt": "점검 권장",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.805,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j193",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.22,
+   "veh": {
+    "car": 0.24748766422271729,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j194",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.704,
+   "veh": {
+    "car": 0.6949328184127808,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j195",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.769,
+   "veh": {
+    "car": 0.46721068024635315,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j196",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.69,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.6999483108520508,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j197",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.848,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j198",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": false,
+   "max_conf": 0.544,
+   "veh": {
+    "car": 0.14190678298473358,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j199",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.617,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt/j200",
+   "gt": "점검 권장",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.366,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j001",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.7,
+   "veh": {
+    "car": 0.2123507708311081,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j002",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.588,
+   "veh": {
+    "car": 0.5649190545082092,
+    "motorcycle": 0.0,
+    "bus": 0.35215523838996887,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j003",
+   "gt": "점검 권장",
+   "level": "수리 필요",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.738,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j004",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 10,
+   "certain": true,
+   "max_conf": 0.972,
+   "veh": {
+    "car": 0.8556273579597473,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j005",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.582,
+   "veh": {
+    "car": 0.3847915828227997,
+    "motorcycle": 0.0,
+    "bus": 0.29788723587989807,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j006",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.855,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.09583781659603119
+   }
+  },
+  {
+   "id": "judge_gt2/j007",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.836,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j008",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.65,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j009",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.436,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j010",
+   "gt": "점검 권장",
+   "level": "수리 필요",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.651,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j011",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.391,
+   "veh": {
+    "car": 0.2963719964027405,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.4636562466621399
+   }
+  },
+  {
+   "id": "judge_gt2/j012",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.663,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j013",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.877,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j014",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.36,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j015",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.773,
+   "veh": {
+    "car": 0.41429659724235535,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j016",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.859,
+   "veh": {
+    "car": 0.7113590836524963,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j017",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.78,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j018",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": false,
+   "max_conf": 0.332,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j019",
+   "gt": "점검 권장",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j020",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 8,
+   "certain": true,
+   "max_conf": 0.564,
+   "veh": {
+    "car": 0.3527372479438782,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.051814932376146317
+   }
+  },
+  {
+   "id": "judge_gt2/j021",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.828,
+   "veh": {
+    "car": 0.7846141457557678,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.07854928821325302
+   }
+  },
+  {
+   "id": "judge_gt2/j022",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.621,
+   "veh": {
+    "car": 0.3035513162612915,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j023",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": false,
+   "max_conf": 0.414,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j024",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.701,
+   "veh": {
+    "car": 0.8030896782875061,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j025",
+   "gt": "수리 필요",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.504,
+   "veh": {
+    "car": 0.08368579298257828,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j026",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.934,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.5340546369552612
+   }
+  },
+  {
+   "id": "judge_gt2/j027",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.87,
+   "veh": {
+    "car": 0.4743141829967499,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j028",
+   "gt": "운행 가능",
+   "level": "수리 필요",
+   "n_dmg": 9,
+   "certain": true,
+   "max_conf": 0.737,
+   "veh": {
+    "car": 0.24463298916816711,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j029",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.599,
+   "veh": {
+    "car": 0.5369954109191895,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j030",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.526,
+   "veh": {
+    "car": 0.07084093242883682,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j031",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 10,
+   "certain": true,
+   "max_conf": 0.784,
+   "veh": {
+    "car": 0.3909905254840851,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j032",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.692,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j033",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.786,
+   "veh": {
+    "car": 0.3890259563922882,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j034",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 12,
+   "certain": true,
+   "max_conf": 0.713,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.8131250739097595
+   }
+  },
+  {
+   "id": "judge_gt2/j035",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.896,
+   "veh": {
+    "car": 0.7492698431015015,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.21764713525772095
+   }
+  },
+  {
+   "id": "judge_gt2/j036",
+   "gt": "운행 가능",
+   "level": "수리 필요",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.898,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j037",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.344,
+   "veh": {
+    "car": 0.059544939547777176,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.2909310758113861
+   }
+  },
+  {
+   "id": "judge_gt2/j038",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.556,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j039",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 12,
+   "certain": true,
+   "max_conf": 0.919,
+   "veh": {
+    "car": 0.9019590616226196,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j040",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.804,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j041",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.805,
+   "veh": {
+    "car": 0.46701934933662415,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.5863444805145264
+   }
+  },
+  {
+   "id": "judge_gt2/j042",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.746,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j043",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.634,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j044",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.762,
+   "veh": {
+    "car": 0.5085500478744507,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.30897727608680725
+   }
+  },
+  {
+   "id": "judge_gt2/j045",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.718,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.16061371564865112,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j046",
+   "gt": "운행 가능",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j047",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.737,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.3302064538002014
+   }
+  },
+  {
+   "id": "judge_gt2/j048",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.576,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j049",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.89,
+   "veh": {
+    "car": 0.28252509236335754,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j050",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.721,
+   "veh": {
+    "car": 0.6981214880943298,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.38777706027030945
+   }
+  },
+  {
+   "id": "judge_gt2/j051",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": false,
+   "max_conf": 0.431,
+   "veh": {
+    "car": 0.4726903736591339,
+    "motorcycle": 0.43639618158340454,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j052",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.31,
+   "veh": {
+    "car": 0.606925368309021,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j053",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 14,
+   "certain": false,
+   "max_conf": 0.58,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j054",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.474,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j055",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.932,
+   "veh": {
+    "car": 0.41144871711730957,
+    "motorcycle": 0.67418372631073,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j056",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 8,
+   "certain": false,
+   "max_conf": 0.418,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j057",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.753,
+   "veh": {
+    "car": 0.7534631490707397,
+    "motorcycle": 0.0,
+    "bus": 0.0971938967704773,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j058",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.261,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j059",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.848,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j060",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.935,
+   "veh": {
+    "car": 0.35114941000938416,
+    "motorcycle": 0.0,
+    "bus": 0.26777318120002747,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j061",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.784,
+   "veh": {
+    "car": 0.10948777198791504,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j062",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.359,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j063",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.802,
+   "veh": {
+    "car": 0.7427620887756348,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j064",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 8,
+   "certain": true,
+   "max_conf": 0.501,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j065",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 7,
+   "certain": true,
+   "max_conf": 0.916,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j066",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.564,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j067",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.381,
+   "veh": {
+    "car": 0.6309574246406555,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.48457613587379456
+   }
+  },
+  {
+   "id": "judge_gt2/j068",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.507,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.1954357624053955
+   }
+  },
+  {
+   "id": "judge_gt2/j069",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.463,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j070",
+   "gt": "점검 권장",
+   "level": "운행 가능",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.726,
+   "veh": {
+    "car": 0.3640974164009094,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.29322004318237305
+   }
+  },
+  {
+   "id": "judge_gt2/j071",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 1.0,
+   "veh": {
+    "car": 0.16400744020938873,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j072",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.156,
+   "veh": {
+    "car": 0.2954047620296478,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j073",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.885,
+   "veh": {
+    "car": 0.6284739971160889,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.46532535552978516
+   }
+  },
+  {
+   "id": "judge_gt2/j074",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.656,
+   "veh": {
+    "car": 0.05654660984873772,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j075",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 10,
+   "certain": true,
+   "max_conf": 0.781,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j076",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.926,
+   "veh": {
+    "car": 0.08035320788621902,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.5193963050842285
+   }
+  },
+  {
+   "id": "judge_gt2/j077",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.447,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j078",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 1.0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j079",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.369,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.11066234111785889
+   }
+  },
+  {
+   "id": "judge_gt2/j080",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.919,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.193658709526062
+   }
+  },
+  {
+   "id": "judge_gt2/j081",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.445,
+   "veh": {
+    "car": 0.19666199386119843,
+    "motorcycle": 0.05034191533923149,
+    "bus": 0.0,
+    "truck": 0.18030771613121033
+   }
+  },
+  {
+   "id": "judge_gt2/j082",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 8,
+   "certain": true,
+   "max_conf": 0.826,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j083",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.75,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j084",
+   "gt": "수리 필요",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.237,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j085",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.898,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.16211384534835815,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j086",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.329,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.06865996867418289,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j087",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.101,
+   "veh": {
+    "car": 0.8032141327857971,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.423282265663147
+   }
+  },
+  {
+   "id": "judge_gt2/j088",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": false,
+   "max_conf": 0.388,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j089",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.641,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.47281351685523987
+   }
+  },
+  {
+   "id": "judge_gt2/j090",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.595,
+   "veh": {
+    "car": 0.06748577952384949,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j091",
+   "gt": "수리 필요",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.531,
+   "veh": {
+    "car": 0.2634129226207733,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j092",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.805,
+   "veh": {
+    "car": 0.585034966468811,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j093",
+   "gt": "수리 필요",
+   "level": "수리 필요",
+   "n_dmg": 21,
+   "certain": true,
+   "max_conf": 0.764,
+   "veh": {
+    "car": 0.8644535541534424,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j094",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 5,
+   "certain": true,
+   "max_conf": 0.819,
+   "veh": {
+    "car": 0.8528527021408081,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j095",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 1.0,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.27269721031188965
+   }
+  },
+  {
+   "id": "judge_gt2/j096",
+   "gt": "점검 권장",
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.708,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j097",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.355,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j098",
+   "gt": "운행 가능",
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.673,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j099",
+   "gt": "운행 가능",
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.554,
+   "veh": {
+    "car": 0.4478342831134796,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "judge_gt2/j100",
+   "gt": "운행 가능",
+   "level": "판정 불가",
+   "n_dmg": 0,
+   "certain": false,
+   "max_conf": 0,
+   "veh": {
+    "car": 0.4385397732257843,
+    "motorcycle": 0.10741817951202393,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "test_upload_10/test01.jpg",
+   "gt": null,
+   "level": "수리 필요",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.905,
+   "veh": {
+    "car": 0.745098352432251,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "test_upload_10/test02.jpg",
+   "gt": null,
+   "level": "수리 필요",
+   "n_dmg": 4,
+   "certain": true,
+   "max_conf": 0.902,
+   "veh": {
+    "car": 0.22280755639076233,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.5119708776473999
+   }
+  },
+  {
+   "id": "test_upload_10/test03.jpg",
+   "gt": null,
+   "level": "수리 필요",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.947,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.8101924657821655
+   }
+  },
+  {
+   "id": "test_upload_10/test04.jpg",
+   "gt": null,
+   "level": "점검 권장",
+   "n_dmg": 6,
+   "certain": true,
+   "max_conf": 0.773,
+   "veh": {
+    "car": 0.30691540241241455,
+    "motorcycle": 0.3201141655445099,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "test_upload_10/test05.jpg",
+   "gt": null,
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": true,
+   "max_conf": 0.674,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.8680636882781982
+   }
+  },
+  {
+   "id": "test_upload_10/test06.jpg",
+   "gt": null,
+   "level": "운행 가능",
+   "n_dmg": 1,
+   "certain": true,
+   "max_conf": 0.983,
+   "veh": {
+    "car": 0.4721429944038391,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "test_upload_10/test07.jpg",
+   "gt": null,
+   "level": "운행 가능",
+   "n_dmg": 2,
+   "certain": true,
+   "max_conf": 0.575,
+   "veh": {
+    "car": 0.07444382458925247,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "test_upload_10/test08.jpg",
+   "gt": null,
+   "level": "점검 권장",
+   "n_dmg": 3,
+   "certain": false,
+   "max_conf": 0.433,
+   "veh": {
+    "car": 0.07630417495965958,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.2198142111301422
+   }
+  },
+  {
+   "id": "test_upload_10/test09.jpg",
+   "gt": null,
+   "level": "점검 권장",
+   "n_dmg": 2,
+   "certain": false,
+   "max_conf": 0.531,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  },
+  {
+   "id": "test_upload_10/test10.jpg",
+   "gt": null,
+   "level": "점검 권장",
+   "n_dmg": 1,
+   "certain": false,
+   "max_conf": 0.115,
+   "veh": {
+    "car": 0.0,
+    "motorcycle": 0.0,
+    "bus": 0.0,
+    "truck": 0.0
+   }
+  }
+ ],
+ "상세_사고사진_아닌것": {
+  "멀쩡한차": [
+   {
+    "id": "normal_car/normal_car_01.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 1,
+    "certain": false,
+    "max_conf": 0.401,
+    "veh": {
+     "car": 0.9322179555892944,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "normal_car/normal_car_02.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.7505404353141785,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.4482220411300659
+    }
+   },
+   {
+    "id": "normal_car/normal_car_03.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.9230549335479736,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "normal_car/normal_car_04.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 6,
+    "certain": false,
+    "max_conf": 0.448,
+    "veh": {
+     "car": 0.8250278830528259,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "normal_car/normal_car_05.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.7918955087661743,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "normal_car/normal_car_06.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.7629579305648804,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "normal_car/normal_car_07.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.9064180254936218,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "normal_car/normal_car_08.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.9387974739074707,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.11166355758905411
+    }
+   },
+   {
+    "id": "normal_car/normal_car_09.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.6562610268592834,
+     "motorcycle": 0.501723051071167,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "normal_car/normal_car_10.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.9693858027458191,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   }
+  ],
+  "차아님": [
+   {
+    "id": "non_car/non_car_01.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 1,
+    "certain": false,
+    "max_conf": 0.118,
+    "veh": {
+     "car": 0.5203360915184021,
+     "motorcycle": 0.7847341299057007,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_02.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 4,
+    "certain": false,
+    "max_conf": 0.283,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.5193830132484436,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_03.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 2,
+    "certain": false,
+    "max_conf": 0.585,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.10372894257307053,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_04.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 2,
+    "certain": false,
+    "max_conf": 0.163,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.9166730642318726,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_05.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 2,
+    "certain": false,
+    "max_conf": 0.176,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_06.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 2,
+    "certain": true,
+    "max_conf": 0.623,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_07.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 1,
+    "certain": false,
+    "max_conf": 0.239,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_08.jpg",
+    "gt": null,
+    "level": "판정 불가",
+    "n_dmg": 0,
+    "certain": false,
+    "max_conf": 0,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_09.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 1,
+    "certain": false,
+    "max_conf": 0.059,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   },
+   {
+    "id": "non_car/non_car_10.jpg",
+    "gt": null,
+    "level": "점검 권장",
+    "n_dmg": 2,
+    "certain": false,
+    "max_conf": 0.521,
+    "veh": {
+     "car": 0.0,
+     "motorcycle": 0.0,
+     "bus": 0.0,
+     "truck": 0.0
+    }
+   }
+  ]
+ }
+}

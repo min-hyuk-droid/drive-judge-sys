@@ -162,3 +162,6 @@ table.detail td { padding: 10px 6px; border-bottom: 1px solid var(--line2); colo
 .block h2 small a.map-out:hover { text-decoration: underline; }
 #shop-sec { scroll-margin-top: 80px; }
 @media print { #shop-sec { display: none !important; } }
+
+/* 확실한 손상이 없을 때 경고 (11/19) */
+.warn { margin-top: 14px; padding: 12px 14px; border: 1px solid #f1c27d; background: var(--check-bg); border-radius: var(--r-sm); font-size: 13px; color: #8a4b00; line-height: 1.55; }

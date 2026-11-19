@@ -74,7 +74,8 @@ ASKS = {"loose": ("범퍼나 부품이 덜렁거리거나 차체와 틈이 벌�
         "size": ("가장 큰 손상의 크기는 어느 정도인가요? (신용카드보다 작음 / 신용카드 ~ 축구공 / 축구공보다 큼)", "크기로 판정"),
         "noise": ("주행 중 덜컹거리거나 바람 소리가 나나요?", "예 → 점검 권장 이상"),
 }
-UNSURE_NOTE = "손상을 확실하게 알아보지 못했어요. 가벼운 손상으로 보이지만, 손상 부위를 가까이서 다시 찍으면 더 정확해요."
+WARN_UNSURE = ("확실한 손상을 찾지 못했어요. 차량 손상 사진이 아니거나 너무 멀리서 찍은 사진이면 결과가 맞지 않을 수 있어요. "
+               "손상 부위를 가까이서 다시 찍어 보세요.")
 LIMIT = ("외관 사진으로만 본 판정입니다. 프레임 · 하체 · 엔진 · 센서 내부는 보지 못하니, 사고 직후라면 정비소 점검을 권합니다. "
          "법령 기준은 참고용으로 적용한 것이며, 실제 자동차검사 · 단속 판정과 다를 수 있습니다.")
 
@@ -216,9 +217,10 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     long_sc = [it for it in out["items"] if it["type"] == "scratch" and it["length_cm"] and it["length_cm"] > SCRATCH_LONG_CM]
     if long_sc and lv_idx < 1:
         lv_idx = 1; reasons = ["긴 긁힘 (%.0fcm, 30cm 넘음)" % max(it["length_cm"] for it in long_sc)]
-    if lv_idx == 0 and not any_certain:
-        # 11/19 v3: 가벼운 손상만 있고 확신이 낮으면 운행 가능 + 안내 (예전: 점검 권장). 심한 손상은 위에서 이미 점검 권장 이상.
-        out["notes"].append(UNSURE_NOTE)
+    # 11/19: 확실한 손상이 하나도 없으면 판정은 그대로 두고 경고만 붙임 (차 사고가 아닌 사진 · 멀쩡한 차 대비).
+    #        거절 방식은 진짜 사고 사진을 너무 많이 걸러서 안 씀 — results/experiments/input_gate_eval.json
+    #        (예전 v3 의 '가벼운 손상만 · 확신 낮음' 안내도 이 경고로 합침)
+    out["warning"] = WARN_UNSURE if not any_certain else None
     for k, lvl in (("loose", 2), ("light", 2), ("lamp_damage", 2), ("sharp", 2), ("plate", 2), ("tire", 2), ("hood", 2),
                    ("door", 2), ("noise", 1)):
         if answers.get(k) is True and lvl > lv_idx:
