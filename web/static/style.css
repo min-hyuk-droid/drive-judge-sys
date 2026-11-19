@@ -26,7 +26,8 @@ h1, h2, p { margin: 0; }
 .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--sky); color: #fff; font-style: normal; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; letter-spacing: -0.5px; }
 .logo b { font-size: 21px; font-weight: 800; color: var(--ink); letter-spacing: -1px; }
 .logo span { font-size: 13px; color: var(--muted); }
-.tabs { display: flex; gap: 32px; height: 100%; }
+.tabs { display: flex; align-items: center; gap: 14px; height: 100%; }
+.tabs .arrow { font-style: normal; font-size: 14px; color: #c4c4c4; }
 .tabs span { display: flex; align-items: center; height: 100%; font-size: 15px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .tabs span.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--sky); }
 .gnb-note { margin-left: auto; font-size: 13px; color: var(--muted); }
@@ -137,7 +138,7 @@ table.detail td { padding: 10px 6px; border-bottom: 1px solid var(--line2); colo
 @media (max-width: 960px) {
   .wrap { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
   .side { position: static; }
-  .gnb-in { gap: 20px; } .gnb-note { display: none; } .tabs { gap: 16px; }
+  .gnb-in { gap: 20px; } .gnb-note { display: none; } .tabs { gap: 8px; }
 }
 @media print {
   .gnb, .photo-bar, .btn, .sub-links, .link, #samples-wrap, .more-btn { display: none !important; }

@@ -25,6 +25,7 @@ const MAP_URL = (q) => "https://map.kakao.com/link/search/" + encodeURIComponent
 const SHOW_N = 5;
 
 let state = blank();
+let showParts = false;   // 부위 인식 영역 표시 (AI 분석 자세히 안에서 켬)
 function blank() { return { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0 }; }
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -35,6 +36,7 @@ function show(view) {
   $("left-result").hidden = view !== "result";
 }
 function setHead(title) {
+  document.querySelector(".head").hidden = !title;   // 11/19: 질문 · 분석 단계에서는 왼쪽 큰 제목을 숨김 (오른쪽 카드와 겹침)
   // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 뺌. 분석 시간은 'AI 분석 자세히' 에만 표시
   $("page-title").textContent = title;
 }
@@ -54,7 +56,7 @@ function readFile(file) {
 async function startWith(dataUrl) {
   $("img").src = dataUrl;
   $("drop-wrap").hidden = true; $("photo").hidden = false; $("overlay").innerHTML = "";
-  setHead("사진을 분석하고 있어요", ["사진 1장"]);
+  setHead(null);
   show("loading");
   try {
     const j = await post("/api/analyze", { image: dataUrl });
@@ -102,7 +104,7 @@ function drawOverlay() {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const items = result.items || [], r = Math.max(W, H) / 48;
   let html = "";
-  if ($("show-part").checked) {
+  if (showParts) {
     for (const p of shapes.parts) for (const poly of p.polys) html += `<polygon class="part" points="${poly.join(" ")}"><title>${esc(p.name_ko)}</title></polygon>`;
   }
   if ($("show-dmg").checked) {
@@ -120,12 +122,11 @@ function drawOverlay() {
 }
 function highlight(i, on) { document.querySelectorAll(`#overlay .dmg[data-i="${i}"]`).forEach((p) => p.classList.toggle("hl", on)); }
 $("show-dmg").addEventListener("change", drawOverlay);
-$("show-part").addEventListener("change", drawOverlay);
 
 // ── 2. 확인 질문 ─────────────────────────────────────────────────
 function renderAsk() {
   const n = (state.result.items || []).length;
-  setHead("몇 가지만 확인할게요", ["사진 1장", `손상 ${n}곳 찾음`, `분석 ${state.seconds}초`]);
+  setHead(null);
   $("ask-form").innerHTML = state.result.asks.map((a) => {
     const opts = a.id === "size" ? OPTS.size : OPTS.yesno;
     const cur = state.answers[a.id] === undefined || state.answers[a.id] === null ? "null" : String(state.answers[a.id]);
@@ -192,7 +193,7 @@ function renderResult() {
     const row = (i) => {
       const it = items[i], k = LV[it.level];
       return `<li class="row" data-i="${i}"><span class="num ${k}">${i + 1}</span>
-        <div><p class="name">${esc(it.part_ko)} ${esc(it.type_ko)}</p><p class="why">${esc(it.why)}</p>${it.law ? `<p class="law">${esc(it.law)}</p>` : ""}</div>
+        <div><p class="name">${it.part_ko ? esc(it.part_ko) + " " : ""}${esc(it.type_ko)}</p><p class="why">${esc(it.why)}</p>${it.law ? `<p class="law">${esc(it.law)}</p>` : ""}</div>
         <span class="val ${k}">${esc(it.level)}</span></li>`;
     };
     L += `<section class="block"><h2>손상 상태<small>심한 순 · 번호는 사진 표시와 같아요</small></h2><ul class="rows">${order.slice(0, SHOW_N).map(row).join("")}</ul>`;
@@ -213,8 +214,9 @@ function renderResult() {
       <button class="btn btn-line" id="detail-btn">분석 내용 펼치기</button>
       <div id="detail-box" hidden>
         <table class="detail"><tr><th>번호</th><th>손상</th><th>부위</th><th>확신도</th><th>크기</th><th>판정</th></tr>
-        ${items.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.type_ko)}</td><td>${esc(it.part_ko)}</td>
+        ${items.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.type_ko)}</td><td>${esc(it.part_ko || "-")}</td>
           <td>${it.conf.toFixed(2)} ${it.certain ? "" : "(낮음)"}</td><td>${esc(it.size_ko || "모름")}</td><td>${esc(it.level)}</td></tr>`).join("")}</table>
+        <button class="btn btn-line" id="part-btn" style="margin-top:14px">${showParts ? "부위 인식 영역 사진에서 숨기기" : "부위 인식 영역 사진에 표시"}</button>
         <p class="detail-note">부위 인식: ${state.shapes.parts.map((p) => esc(p.name_ko) + " " + p.conf.toFixed(2)).join(", ") || "없음"}</p>
         <p class="detail-note">분석 시간: ${state.seconds}초 (CPU)</p>
         <p class="detail-note">운전자 답: ${answered.map(([k, v]) => esc(ANS_KO[k] || k) + " " + esc(VAL_KO[v] || v)).join(", ") || "없음"}</p>
@@ -230,6 +232,7 @@ function renderResult() {
   $("again")?.addEventListener("click", reset);
   $("retake")?.addEventListener("click", reset);
   $("more-btn")?.addEventListener("click", (e) => { $("more-rows").hidden = false; e.target.remove(); });
+  $("part-btn")?.addEventListener("click", (e) => { showParts = !showParts; drawOverlay(); e.target.textContent = showParts ? "부위 인식 영역 사진에서 숨기기" : "부위 인식 영역 사진에 표시"; });
   $("detail-btn")?.addEventListener("click", (e) => { const b = $("detail-box"); b.hidden = !b.hidden; e.target.textContent = b.hidden ? "분석 내용 펼치기" : "분석 내용 접기"; });
   document.querySelectorAll("#left-result .row").forEach((el) => {
     el.addEventListener("mouseenter", () => highlight(el.dataset.i, true));
@@ -239,7 +242,7 @@ function renderResult() {
 
 // ── 처음으로 ─────────────────────────────────────────────────────
 function reset() {
-  state = blank();
+  state = blank(); showParts = false;
   $("photo").hidden = true; $("drop-wrap").hidden = false; $("img").removeAttribute("src"); $("overlay").innerHTML = "";
   $("left-result").innerHTML = "";
   setHead("사진 한 장으로 계속 타도 되는지 알려 드려요", ["손상 찾기", "부위 인식", "자동차 검사 기준 판정"]);

@@ -16,7 +16,7 @@
 부위      부위 모델 + 램프 보완 규칙 + 묶음 대체 (부위모델_사전등록.txt).
 입력      judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=None, answers=None)
           dp = [{"cls", "conf", "mask"(RLE)}], parts = [(부위, 신뢰도, HxW bool)]
-          answers: loose · light · lamp_damage · sharp · plate · tire · hood · door · noise · paint = True/False/None, size = "small"/"medium"/"large"/None
+          answers: loose · light · lamp_damage · sharp · plate · tire · hood · door · noise = True/False/None (paint 는 11/19 뺌), size = "small"/"medium"/"large"/None
 출력      dict (웹에 그대로 보냄)
 """
 import os, sys
@@ -73,9 +73,8 @@ ASKS = {"loose": ("범퍼나 부품이 덜렁거리거나 차체와 틈이 벌�
         "door": ("문이 잘 안 열리거나 안 닫히나요?", "예 → 수리 필요"),
         "size": ("가장 큰 손상의 크기는 어느 정도인가요? (신용카드보다 작음 / 신용카드 ~ 축구공 / 축구공보다 큼)", "크기로 판정"),
         "noise": ("주행 중 덜컹거리거나 바람 소리가 나나요?", "예 → 점검 권장 이상"),
-        "paint": ("페인트가 벗겨져 다른 색(흰색 · 회색 바탕, 금속, 녹)이 보이나요?", "예 → 녹 방지 안내 (판정은 그대로)")}
+}
 UNSURE_NOTE = "손상을 확실하게 알아보지 못했어요. 가벼운 손상으로 보이지만, 손상 부위를 가까이서 다시 찍으면 더 정확해요."
-PAINT_NOTE = "페인트가 벗겨진 곳은 녹이 생길 수 있어요. 운행에는 지장 없지만 터치업 도색으로 막아 두는 걸 권해요."
 LIMIT = ("외관 사진으로만 본 판정입니다. 프레임 · 하체 · 엔진 · 센서 내부는 보지 못하니, 사고 직후라면 정비소 점검을 권합니다. "
          "법령 기준은 참고용으로 적용한 것이며, 실제 자동차검사 · 단속 판정과 다를 수 있습니다.")
 
@@ -113,7 +112,8 @@ def size_of(cm, answer):
 def damage_level(cls, part, panels, size, lamp_big):
     """손상 하나 → (판정, 이유, 근거). size ∈ small/medium/large/None, lamp_big ∈ True/False/None."""
     g = GROUP.get(part)
-    where = PART_KO.get(part, "부위 모름")
+    where = PART_KO.get(part, "")
+    w = " (%s)" % where if where else ""     # 11/19: 부위를 모르면 '부위 모름' 을 화면에 쓰지 않음
     if cls == "glass shatter":
         return "수리 필요", "유리 파손", LAW["glass"]
     if cls == "tire flat":
@@ -130,26 +130,26 @@ def damage_level(cls, part, panels, size, lamp_big):
             return "수리 필요", "휠 균열 (공기 빠짐 위험)", LAW["wheel"]
         if size == "large":
             return "수리 필요", "범퍼 크게 깨짐" if g == "범퍼" else "크게 깨짐", LAW["sharp"]
-        return "점검 권장", "범퍼 깨짐 · 금" if g == "범퍼" else "깨짐 (부위 불명확)", None
+        return "점검 권장", "범퍼 깨짐 · 금" if g == "범퍼" else "깨짐 · 금", None
     if cls == "dent":
         if g == "휠":
             # 11/19 v4: 자동차규칙 제12조 ② (주행장치 각부 손상 금지) — 점검 권장 → 수리 필요
             return "수리 필요", "휠 · 타이어 찌그러짐", LAW["wheel"]
         # 11/19 v3: 부위를 몰라도 크기로 판정 (램프 위인지는 램프 질문으로 확인)
         if size == "large":
-            return "수리 필요", "매우 큰 찌그러짐 (%s)" % where, LAW["deform"]
+            return "수리 필요", "매우 큰 찌그러짐" + w, LAW["deform"]
         if len(panels) >= 2:
             return "점검 권장", "여러 부위(%s)에 걸친 찌그러짐" % " · ".join(PART_KO[p] for p in panels), None
         if size == "medium":
-            return "점검 권장", "큰 찌그러짐 (%s)" % where, None
+            return "점검 권장", "큰 찌그러짐" + w, None
         if size == "small":
-            return "운행 가능", "작은 찌그러짐 (%s)" % where, None
-        return "점검 권장", "찌그러짐 크기를 모름 (%s)" % where, None
+            return "운행 가능", "작은 찌그러짐" + w, None
+        return "점검 권장", "찌그러짐 크기를 모름" + w, None
     if cls == "scratch":
         # 11/19 v3: 부위를 몰라도 긁힘은 운행 가능 (램프 위인지는 램프 질문으로 확인)
         if size == "large":
-            return "점검 권장", "아주 넓은 긁힘 (%s)" % where, None
-        return "운행 가능", "긁힘 (%s)" % where, None
+            return "점검 권장", "아주 넓은 긁힘" + w, None
+        return "운행 가능", "긁힘" + w, None
     return "점검 권장", "알 수 없는 손상", None
 
 
@@ -198,11 +198,11 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
         if part == "bonnet" and p["cls"] in ("dent", "crack"):
             need.add("hood")                # 자동차규칙 제21조
         if p["cls"] in ("scratch", "dent"):
-            need.add("paint")
+            # 11/19: 페인트(도장 벗겨짐) 질문 뺌 — 사진으로 녹 · 벗겨짐을 못 알아보고, 판정을 바꾸지 않으며, 안내 문구 근거가 없음
             if part is None and answers.get("lamp_damage") is None:
                 need.add("lamp_damage")     # 부위를 모르면 램프 위 손상인지 운전자에게 확인
         out["items"].append({"type": p["cls"], "type_ko": TYPE_KO.get(p["cls"], p["cls"]), "conf": round(float(p["conf"]), 3),
-                             "certain": certain, "part": part, "part_ko": PART_KO.get(part, "부위 모름"), "panels": panels,
+                             "certain": certain, "part": part, "part_ko": PART_KO.get(part, ""), "panels": panels,
                              "length_cm": round(cm, 1) if cm else None, "size": size, "size_ko": SIZE_KO.get(size),
                              "lamp_frac": round(lamp_frac, 2) if lamp_frac is not None else None,
                              "level": lvl, "why": why, "law": law})
@@ -225,8 +225,6 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
             lv_idx = lvl; reasons = ["운전자 답: " + ASKS[k][0]]
         elif answers.get(k) is True and lvl == lv_idx:
             reasons.append("운전자 답: " + ASKS[k][0])
-    if answers.get("paint") is True:
-        out["notes"].append(PAINT_NOTE)
     out["level"] = LEVELS[lv_idx]
     out["reasons"] = list(dict.fromkeys(reasons))
     laws = {it["law"] for it in out["items"] if it["law"] and LEVELS.index(it["level"]) == lv_idx}
@@ -234,7 +232,7 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
         laws |= {ANSWER_LAW[k] for k in ANSWER_LAW if answers.get(k) is True}
     out["laws"] = sorted(laws)
     out["basis"] = BASIS if lv_idx == 2 else []
-    order = ["loose", "light", "lamp_damage", "sharp", "plate", "tire", "hood", "door", "size", "noise", "paint"]
+    order = ["loose", "light", "lamp_damage", "sharp", "plate", "tire", "hood", "door", "size", "noise"]
     # 수리 필요면 크기 · 소리 · 도장 질문은 판정을 못 바꾸므로 뺌. 11/19 v4: '소리' 는 법령 근거가 없고 점검 권장까지만 올리므로 운행 가능일 때만 물음
     # 11/19 v4: 이미 수리 필요면 어떤 답도 판정을 바꾸지 못하므로 질문 없이 바로 결과
     skip = set(ASKS) if lv_idx == 2 else ({"noise"} if lv_idx >= 1 else set())

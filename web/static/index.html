@@ -11,9 +11,11 @@
 <header class="gnb">
   <div class="gnb-in">
     <a class="logo" href="/"><i>DN</i><b>두올낫</b></a>
-    <nav class="tabs" id="steps">
+    <nav class="tabs" id="steps" aria-label="진행 단계">
       <span data-step="1" class="on">사진 올리기</span>
+      <i class="arrow" aria-hidden="true">→</i>
       <span data-step="2">확인 질문</span>
+      <i class="arrow" aria-hidden="true">→</i>
       <span data-step="3">판정 결과</span>
     </nav>
     <span class="gnb-note">올린 사진은 저장하지 않아요</span>
@@ -44,8 +46,7 @@
         <svg id="overlay" preserveAspectRatio="none"></svg>
       </div>
       <div class="photo-bar">
-        <label class="check"><input type="checkbox" id="show-dmg" checked> 손상 위치</label>
-        <label class="check"><input type="checkbox" id="show-part"> 부위 인식 영역</label>
+        <label class="check"><input type="checkbox" id="show-dmg" checked> 손상 위치 표시</label>
         <button class="link" id="reset">다른 사진 판정하기</button>
       </div>
     </section>
