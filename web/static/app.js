@@ -1,6 +1,7 @@
-// 운행 판정 웹 — 화면 동작 (서버 API: /api/analyze, /api/judge, /api/samples)
+// 두올낫(Do or Not) — 화면 동작 (서버 API: /api/analyze, /api/judge, /api/samples)
 const $ = (id) => document.getElementById(id);
-const LV_CLASS = { "운행 가능": "ok", "점검 권장": "check", "수리 필요": "repair", "판정 불가": "undecided" };
+const LV = { "운행 가능": "ok", "점검 권장": "check", "수리 필요": "repair", "판정 불가": "undecided" };
+const RANK = { "수리 필요": 0, "점검 권장": 1, "운행 가능": 2 };
 const NEXT = {
   "수리 필요": ["운행을 미루고 정비소에 수리를 맡기세요.",
                 "차를 옮겨야 하면 가입한 보험사의 긴급출동(견인) 서비스를 이용할 수 있어요.",
@@ -16,17 +17,26 @@ const OPTS = {
   yesno: [["true", "예"], ["false", "아니오"], ["null", "모르겠음"]],
   size: [["small", "신용카드보다 작음"], ["medium", "신용카드 ~ 축구공"], ["large", "축구공보다 큼"], ["null", "모르겠음"]],
 };
-// 지도 검색 링크 — 카카오맵 link/search 형식, 2026-11-19 브라우저로 열어 '자동차 정비소' 검색 결과가 뜨는 것 확인
+const ANS_KO = { loose: "덜렁거림", light: "라이트 이상", lamp_damage: "램프 손상", door: "문 이상", size: "크기", noise: "소리", paint: "도장 벗겨짐" };
+const VAL_KO = { true: "예", false: "아니오", small: "작음", medium: "중간", large: "매우 큼" };
+// 카카오맵 link/search 형식 — 2026-11-19 브라우저로 열어 '자동차 정비소' 검색 결과가 뜨는 것 확인
 const MAP_URL = (q) => "https://map.kakao.com/link/search/" + encodeURIComponent(q);
+const SHOW_N = 5;
 
-let state = { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0 };
+let state = blank();
+function blank() { return { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0 }; }
 
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function show(view) {
   for (const v of ["idle", "loading", "ask", "result", "error"]) $("view-" + v).hidden = v !== view;
-  const step = { idle: 1, loading: 1, ask: 2, result: 3, error: 1 }[view];
+  const step = { idle: 1, loading: state.id ? 2 : 1, ask: 2, result: 3, error: 1 }[view];
   document.querySelectorAll("#steps span").forEach((s) => s.classList.toggle("on", +s.dataset.step === step));
+  $("left-result").hidden = view !== "result";
 }
-function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function setHead(title) {
+  // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 뺌. 분석 시간은 'AI 분석 자세히' 에만 표시
+  $("page-title").textContent = title;
+}
 function fail(msg) { $("error-msg").textContent = msg; show("error"); }
 
 async function post(url, body) {
@@ -42,8 +52,8 @@ function readFile(file) {
 }
 async function startWith(dataUrl) {
   $("img").src = dataUrl;
-  $("drop").hidden = true; $("photo").hidden = false;
-  $("overlay").innerHTML = "";
+  $("drop-wrap").hidden = true; $("photo").hidden = false; $("overlay").innerHTML = "";
+  setHead("사진을 분석하고 있어요", ["사진 1장"]);
   show("loading");
   try {
     const j = await post("/api/analyze", { image: dataUrl });
@@ -87,22 +97,22 @@ function center(polys) {
 }
 function drawOverlay() {
   const svg = $("overlay"), { width: W, height: H, shapes, result } = state;
+  if (!shapes) return;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const items = result.items || [];
-  const r = Math.max(W, H) / 45;
+  const items = result.items || [], r = Math.max(W, H) / 48;
   let html = "";
   if ($("show-part").checked) {
-    for (const p of shapes.parts) for (const poly of p.polys) html += `<polygon class="part" points="${poly.join(" ")}"><title>${esc(p.name_ko)} ${p.conf}</title></polygon>`;
+    for (const p of shapes.parts) for (const poly of p.polys) html += `<polygon class="part" points="${poly.join(" ")}"><title>${esc(p.name_ko)}</title></polygon>`;
   }
   if ($("show-dmg").checked) {
     shapes.damages.forEach((polys, i) => {
-      const cls = LV_CLASS[items[i]?.level] || "check";
-      for (const poly of polys) html += `<polygon class="dmg ${cls}" data-i="${i}" points="${poly.join(" ")}"></polygon>`;
+      const c = LV[items[i]?.level] || "check";
+      for (const poly of polys) html += `<polygon class="dmg ${c}" data-i="${i}" points="${poly.join(" ")}"></polygon>`;
     });
     shapes.damages.forEach((polys, i) => {
-      const c = center(polys); if (!c) return;
-      const cls = LV_CLASS[items[i]?.level] || "check";
-      html += `<g class="tag" data-i="${i}"><circle cx="${c[0]}" cy="${c[1]}" r="${r}" style="fill:var(--${cls})"></circle><text x="${c[0]}" y="${c[1]}" font-size="${r * 1.1}">${i + 1}</text></g>`;
+      const p = center(polys); if (!p) return;
+      const c = LV[items[i]?.level] || "check";
+      html += `<g class="tag"><circle cx="${p[0]}" cy="${p[1]}" r="${r}" style="fill:var(--${c})"></circle><text x="${p[0]}" y="${p[1]}" font-size="${r * 1.05}">${i + 1}</text></g>`;
     });
   }
   svg.innerHTML = html;
@@ -113,12 +123,13 @@ $("show-part").addEventListener("change", drawOverlay);
 
 // ── 2. 확인 질문 ─────────────────────────────────────────────────
 function renderAsk() {
-  const asks = state.result.asks;
-  $("ask-form").innerHTML = asks.map((a) => {
+  const n = (state.result.items || []).length;
+  setHead("몇 가지만 확인할게요", ["사진 1장", `손상 ${n}곳 찾음`, `분석 ${state.seconds}초`]);
+  $("ask-form").innerHTML = state.result.asks.map((a) => {
     const opts = a.id === "size" ? OPTS.size : OPTS.yesno;
-    const cur = state.answers[a.id] === undefined ? "null" : String(state.answers[a.id]);
-    return `<div class="q"><p>${esc(a.q)}</p><div class="opts">${opts.map(([v, t]) =>
-      `<label><input type="radio" name="${a.id}" value="${v}" ${v === cur ? "checked" : ""}><span>${t}</span></label>`).join("")}</div></div>`;
+    const cur = state.answers[a.id] === undefined || state.answers[a.id] === null ? "null" : String(state.answers[a.id]);
+    return `<div class="q"><p class="q-t">${esc(a.q)}</p><div class="opts ${opts.length === 4 ? "four" : ""}">${opts.map(([v, t]) =>
+      `<label><input type="radio" name="${a.id}" value="${v}" ${v === cur ? "checked" : ""}>${t}</label>`).join("")}</div></div>`;
   }).join("");
   show("ask");
 }
@@ -143,46 +154,76 @@ $("ask-skip").addEventListener("click", (e) => { e.preventDefault(); renderResul
 
 // ── 3. 결과 ──────────────────────────────────────────────────────
 function renderResult() {
-  const r = state.result, cls = LV_CLASS[r.level] || "undecided";
-  const items = r.items || [];
+  const r = state.result, cls = LV[r.level] || "undecided", items = r.items || [];
   const answered = Object.entries(state.answers).filter(([, v]) => v !== null && v !== undefined);
-  let h = `<div class="verdict ${cls}"><p class="lv">${esc(r.level)}</p><p>${esc(r.summary)}</p></div>`;
-  if (r.reasons?.length && r.level !== "판정 불가") h += `<p class="muted">판정 이유: ${r.reasons.map(esc).join(" · ")}</p>`;
+  setHead(r.level === "판정 불가" ? "손상을 찾지 못했어요" : "판정 결과",
+          ["사진 1장", `손상 ${items.length}곳 찾음`, answered.length ? `질문 ${answered.length}개 답함` : "사진만으로 판정", `분석 ${state.seconds}초`]);
+
+  // 오른쪽 카드
+  const cnt = { "수리 필요": 0, "점검 권장": 0, "운행 가능": 0 };
+  items.forEach((it) => { cnt[it.level] = (cnt[it.level] || 0) + 1; });
+  let c = `<p class="card-label">운행 판정</p><p class="verdict ${cls}">${esc(r.level)}</p><p class="sub">${esc(r.summary)}</p>`;
   if (items.length) {
-    // 심한 판정 → 확신 높은 순으로 정렬, 처음 SHOW_N 개만 펼침 (번호는 사진 표시와 같게 유지)
-    const RANK = { "수리 필요": 0, "점검 권장": 1, "운행 가능": 2 };
-    const order = items.map((it, i) => i).sort((a, b) => (RANK[items[a].level] - RANK[items[b].level]) || (items[b].conf - items[a].conf));
-    const SHOW_N = 5;
-    const li = (i) => {
-      const it = items[i], c = LV_CLASS[it.level];
-      return `<li class="item" data-i="${i}"><div class="head"><span><span class="num ${c}">${i + 1}</span>${esc(it.part_ko)} · ${esc(it.type_ko)}</span>
-        <span class="chip ${c}">${esc(it.level)}</span></div><div class="why">${esc(it.why)}</div>${it.law ? `<div class="law">근거: ${esc(it.law)}</div>` : ""}</li>`;
-    };
-    h += `<div class="sec">찾은 손상 ${items.length}곳 (심한 순, 번호는 사진 표시와 같음)</div><ul class="items">` + order.slice(0, SHOW_N).map(li).join("") + `</ul>`;
-    if (order.length > SHOW_N) h += `<details class="more"><summary>나머지 ${order.length - SHOW_N}곳 보기</summary><ul class="items">${order.slice(SHOW_N).map(li).join("")}</ul></details>`;
+    c += `<div class="box" style="margin-top:18px">` + ["수리 필요", "점검 권장", "운행 가능"].map((lv) =>
+      `<div class="count-row"><span>${lv}</span><b class="${cnt[lv] ? LV[lv] : "zero"}">${cnt[lv]}곳</b></div>`).join("") + `</div>`;
   }
-  for (const n of r.notes || []) h += `<div class="note">${esc(n)}</div>`;
-  h += `<div class="sec">다음에 할 일</div><ul class="next">${(NEXT[r.level] || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
-  h += `<div class="row">`;
-  if (r.level === "수리 필요" || r.level === "점검 권장") h += `<a class="btn primary" href="${MAP_URL("자동차 정비소")}" target="_blank" rel="noopener">근처 정비소 찾기</a>`;
-  h += `<button class="btn" id="save">결과 저장 (PDF)</button>`;
-  if (state.result.asks?.length && r.level !== "판정 불가") h += `<button class="btn ghost" id="re-ask">질문 다시 답하기</button>`;
-  h += `</div>`;
-  if (r.asks?.length && r.level !== "판정 불가" && !answered.length) h += `<p class="fine">확인 질문에 답하면 판정이 더 정확해져요.</p>`;
-  h += `<p class="fine">${esc(r.limit || "")}</p>`;
-  h += `<details><summary>AI 분석 자세히 보기</summary>
-    <table class="detail"><tr><th>#</th><th>손상</th><th>확신도</th><th>부위</th><th>크기</th><th>판정</th></tr>
-    ${items.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.type_ko)}</td><td>${it.conf.toFixed(2)} ${it.certain ? "(확실)" : "(낮음)"}</td>
-      <td>${esc(it.part_ko)}</td><td>${esc(it.size_ko || "모름")}</td><td>${esc(it.level)}</td></tr>`).join("")}</table>
-    <p class="fine">부위 인식: ${state.shapes.parts.map((p) => esc(p.name_ko) + " " + p.conf.toFixed(2)).join(", ") || "없음"}
-    · 운전자 답: ${answered.map(([k, v]) => esc(k) + "=" + esc(v)).join(", ") || "없음"} · 분석 ${state.seconds}초</p>
-    <p class="fine">손상 찾기: 검출기 2개 앙상블 + 작은 손상 보정 · 부위: 부위 분할 모델 · 판정: 자동차관리법 시행규칙 별표15 기반 규칙 (판정 모듈 v3)</p>
-  </details>`;
-  $("view-result").innerHTML = h;
+  for (const n of r.notes || []) c += `<div class="note">${esc(n)}</div>`;
+  if (r.level === "수리 필요" || r.level === "점검 권장") {
+    c += `<a class="btn btn-primary btn-block" href="${MAP_URL("자동차 정비소")}" target="_blank" rel="noopener">근처 정비소 찾기</a>`;
+  } else if (r.level === "판정 불가") {
+    c += `<button class="btn btn-primary btn-block" id="retake">다른 사진 올리기</button>`;
+  } else {
+    c += `<button class="btn btn-line btn-block" id="save-main">결과 저장</button>`;
+  }
+  const subs = [];
+  if (r.level !== "운행 가능") subs.push(`<button id="save">결과 저장</button>`);
+  if (r.asks?.length && r.level !== "판정 불가") subs.push(`<button id="re-ask">${answered.length ? "답 바꾸기" : "질문에 답하기"}</button>`);
+  if (r.level !== "판정 불가") subs.push(`<button id="again">다른 사진</button>`);
+  if (subs.length) c += `<div class="sub-links">${subs.join("")}</div>`;
+  if (r.asks?.length && !answered.length && r.level !== "판정 불가") c += `<p class="fine">확인 질문에 답하면 판정이 더 정확해져요.</p>`;
+  c += `<p class="fine">${esc(r.limit || "")}</p>`;
+  $("view-result").innerHTML = c;
+
+  // 왼쪽 구역
+  let L = "";
+  if (items.length) {
+    const order = items.map((_, i) => i).sort((a, b) => (RANK[items[a].level] - RANK[items[b].level]) || (items[b].conf - items[a].conf));
+    const row = (i) => {
+      const it = items[i], k = LV[it.level];
+      return `<li class="row" data-i="${i}"><span class="num ${k}">${i + 1}</span>
+        <div><p class="name">${esc(it.part_ko)} ${esc(it.type_ko)}</p><p class="why">${esc(it.why)}</p>${it.law ? `<p class="law">${esc(it.law)}</p>` : ""}</div>
+        <span class="val ${k}">${esc(it.level)}</span></li>`;
+    };
+    L += `<section class="block"><h2>손상 상태<small>심한 순 · 번호는 사진 표시와 같아요</small></h2><ul class="rows">${order.slice(0, SHOW_N).map(row).join("")}</ul>`;
+    if (order.length > SHOW_N) L += `<ul class="rows" id="more-rows" hidden>${order.slice(SHOW_N).map(row).join("")}</ul>
+      <button class="btn btn-line more-btn" id="more-btn">나머지 ${order.length - SHOW_N}곳 더 보기</button>`;
+    L += `</section>`;
+  }
+  L += `<section class="block"><h2>다음에 할 일</h2><div class="graybox"><ul>${(NEXT[r.level] || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>`;
+  if (items.length) {
+    L += `<section class="block"><h2>AI 분석 자세히</h2>
+      <button class="btn btn-line" id="detail-btn">분석 내용 펼치기</button>
+      <div id="detail-box" hidden>
+        <table class="detail"><tr><th>번호</th><th>손상</th><th>부위</th><th>확신도</th><th>크기</th><th>판정</th></tr>
+        ${items.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.type_ko)}</td><td>${esc(it.part_ko)}</td>
+          <td>${it.conf.toFixed(2)} ${it.certain ? "" : "(낮음)"}</td><td>${esc(it.size_ko || "모름")}</td><td>${esc(it.level)}</td></tr>`).join("")}</table>
+        <p class="detail-note">부위 인식: ${state.shapes.parts.map((p) => esc(p.name_ko) + " " + p.conf.toFixed(2)).join(", ") || "없음"}</p>
+        <p class="detail-note">분석 시간: ${state.seconds}초 (CPU)</p>
+        <p class="detail-note">운전자 답: ${answered.map(([k, v]) => esc(ANS_KO[k] || k) + " " + esc(VAL_KO[v] || v)).join(", ") || "없음"}</p>
+        <p class="detail-note">손상 찾기: 검출기 2개 앙상블 + 작은 손상 보정 · 부위: 부위 분할 모델 · 판정: 자동차관리법 시행규칙 [별표 15] 기반 규칙 (판정 모듈 v3)</p>
+      </div></section>`;
+  }
+  $("left-result").innerHTML = L;
   show("result");
-  $("save").addEventListener("click", () => window.print());
+
+  // 동작 연결
+  for (const id of ["save", "save-main"]) $(id)?.addEventListener("click", () => window.print());
   $("re-ask")?.addEventListener("click", renderAsk);
-  document.querySelectorAll("#view-result .item").forEach((el) => {
+  $("again")?.addEventListener("click", reset);
+  $("retake")?.addEventListener("click", reset);
+  $("more-btn")?.addEventListener("click", (e) => { $("more-rows").hidden = false; e.target.remove(); });
+  $("detail-btn")?.addEventListener("click", (e) => { const b = $("detail-box"); b.hidden = !b.hidden; e.target.textContent = b.hidden ? "분석 내용 펼치기" : "분석 내용 접기"; });
+  document.querySelectorAll("#left-result .row").forEach((el) => {
     el.addEventListener("mouseenter", () => highlight(el.dataset.i, true));
     el.addEventListener("mouseleave", () => highlight(el.dataset.i, false));
   });
@@ -190,9 +231,12 @@ function renderResult() {
 
 // ── 처음으로 ─────────────────────────────────────────────────────
 function reset() {
-  state = { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0 };
-  $("photo").hidden = true; $("drop").hidden = false; $("img").removeAttribute("src"); $("overlay").innerHTML = "";
+  state = blank();
+  $("photo").hidden = true; $("drop-wrap").hidden = false; $("img").removeAttribute("src"); $("overlay").innerHTML = "";
+  $("left-result").innerHTML = "";
+  setHead("사진 한 장으로 계속 타도 되는지 알려 드려요", ["손상 찾기", "부위 인식", "자동차 검사 기준 판정"]);
   show("idle");
+  window.scrollTo({ top: 0 });
 }
 $("reset").addEventListener("click", reset);
 $("error-reset").addEventListener("click", reset);

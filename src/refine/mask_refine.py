@@ -202,7 +202,8 @@ def build_real(cache_name="cache_train_640_cardd_v8s_640_s42"):
 
 
 # ── 3. 모델 ───────────────────────────────────────────────────
-def make_model():
+def make_model(pretrained=True):
+    """pretrained=False: ImageNet 가중치를 내려받지 않음 (판정 때는 바로 refine_m1b.pt 로 덮어쓰므로 필요 없음, 11/19 웹용)."""
     import torch, torch.nn as nn, torch.nn.functional as F, torchvision
 
     def cbr(i, o):
@@ -219,7 +220,7 @@ def make_model():
         """입력: RGB(3) + 대략적 마스크(1) + 유형 원-핫(6). ResNet18(ImageNet) 인코더 + U-Net 디코더."""
         def __init__(self):
             super().__init__()
-            r = torchvision.models.resnet18(weights=torchvision.models.ResNet18_Weights.IMAGENET1K_V1)
+            r = torchvision.models.resnet18(weights=torchvision.models.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None)
             self.conv1, self.bn1, self.relu, self.pool = r.conv1, r.bn1, r.relu, r.maxpool
             self.extra = nn.Conv2d(7, 64, 7, 2, 3, bias=False); nn.init.zeros_(self.extra.weight)   # 처음엔 RGB 만
             self.l1, self.l2, self.l3, self.l4 = r.layer1, r.layer2, r.layer3, r.layer4

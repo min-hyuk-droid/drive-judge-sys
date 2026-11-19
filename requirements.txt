@@ -1,0 +1,9 @@
+# 두올낫 웹 실행에 필요한 패키지 — 2026-11-19 성민혁 PC (Windows, Python 3.13.7, CPU) 에서 동작 확인한 버전
+# 설치:  pip install -r requirements.txt
+# 다른 파이썬 버전이라 설치가 안 되면 == 를 >= 로 바꿔서 다시 시도
+ultralytics==8.4.155
+torch==2.14.0
+torchvision==0.29.0
+opencv-python==5.0.0.93
+pycocotools==2.0.11
+numpy==2.5.1

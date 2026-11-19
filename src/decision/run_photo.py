@@ -86,7 +86,7 @@ def refine_small(img, preds):
     import torch
     import mask_refine as mr
     if _refiner is None:
-        _refiner = mr.make_model(); _refiner.load_state_dict(torch.load(os.path.join(MODELS, "refine_m1b.pt"), map_location="cpu")); _refiner.eval()
+        _refiner = mr.make_model(pretrained=False); _refiner.load_state_dict(torch.load(os.path.join(MODELS, "refine_m1b.pt"), map_location="cpu")); _refiner.eval()
     H, W = img.shape[:2]; new = []
     for cls, conf, box, poly in preds:
         if len(poly) < 6:

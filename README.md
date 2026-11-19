@@ -1,4 +1,4 @@
-# 차량 외관 손상 탐지 및 손상 정도 평가 시스템 (drive-judge-sys)
+# 두올낫 (Do or Not) — 차량 외관 손상 탐지 및 손상 정도 평가 시스템 (drive-judge-sys)
 
 차량 손상 사진 한 장으로 **운행 가능 / 점검 권장 / 수리 필요**를 판정하는 시스템.
 손상 탐지(검출기) → 부위 인식(부위 모델) → 손상 정도 평가(자동차관리법 시행규칙 별표15 기반 규칙 + 크기 + 운전자 질문) 순서로 동작한다.
@@ -19,7 +19,8 @@
 ## 웹 실행
 
 ```
-python -I web/server.py      # "준비 완료" 가 뜨면 크롬에서 http://localhost:8000
+pip install -r requirements.txt   # 처음 한 번 (Python 3.13 · CPU 에서 확인한 버전)
+python -I web/server.py           # "준비 완료" 가 뜨면 크롬에서 http://localhost:8000
 ```
 
 가중치 4개를 `models/` 에 넣어야 한다 (가중치는 공개하지 않음): `cardd_s4_last.pt` · `cardd_s4b_last.pt` · `refine_m1b.pt` · `aihubpart_v8s_640_last.pt`.
@@ -31,7 +32,6 @@ python -I web/server.py      # "준비 완료" 가 뜨면 크롬에서 http://lo
    ```
    git clone https://github.com/min-hyuk-droid/drive-judge-sys.git
    ```
-2. 가중치 · 예시 사진을 드라이브에서 받아 위 경로에 넣고 웹 실행으로 확인
 3. 작업할 때마다 — **main 에 바로 올리지 않는다**
    ```
    git checkout main && git pull                 # 최신본 받기
