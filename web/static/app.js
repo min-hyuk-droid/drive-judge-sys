@@ -22,6 +22,8 @@ const ANS_KO = { loose: "덜렁거림", light: "라이트 이상", lamp_damage: 
 const VAL_KO = { true: "예", false: "아니오", small: "작음", medium: "중간", large: "매우 큼" };
 // 카카오맵 link/search 형식 — 2026-11-19 브라우저로 열어 '자동차 정비소' 검색 결과가 뜨는 것 확인
 const MAP_URL = (q) => "https://map.kakao.com/link/search/" + encodeURIComponent(q);
+// 페이지 안 지도: 구글지도 공유용 주소(output=embed, 키 불필요). 11/19 확인 — 카카오맵은 페이지 안에서 검색 결과가 안 나오고, 네이버지도는 X-Frame-Options: DENY
+const EMBED_URL = (q) => "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed";
 const SHOW_N = 5;
 
 let state = blank();
@@ -171,7 +173,7 @@ function renderResult() {
   }
   for (const n of r.notes || []) c += `<div class="note">${esc(n)}</div>`;
   if (r.level === "수리 필요" || r.level === "점검 권장") {
-    c += `<a class="btn btn-primary btn-block" href="${MAP_URL("자동차 정비소")}" target="_blank" rel="noopener">근처 정비소 찾기</a>`;
+    c += `<button class="btn btn-primary btn-block" id="shop-btn">근처 정비소 찾기</button>`;
   } else if (r.level === "판정 불가") {
     c += `<button class="btn btn-primary btn-block" id="retake">다른 사진 올리기</button>`;
   } else {
@@ -200,6 +202,10 @@ function renderResult() {
     if (order.length > SHOW_N) L += `<ul class="rows" id="more-rows" hidden>${order.slice(SHOW_N).map(row).join("")}</ul>
       <button class="btn btn-line more-btn" id="more-btn">나머지 ${order.length - SHOW_N}곳 더 보기</button>`;
     L += `</section>`;
+  }
+  if (r.level === "수리 필요" || r.level === "점검 권장") {
+    L += `<section class="block" id="shop-sec" hidden><h2>근처 정비소<small><a class="map-out" href="${MAP_URL("자동차 정비소")}" target="_blank" rel="noopener">카카오맵에서 크게 보기 ↗</a></small></h2>
+      <div class="map-box" id="map-box"></div></section>`;
   }
   L += `<section class="block"><h2>다음에 할 일</h2><div class="graybox"><ul>${(NEXT[r.level] || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>`;
   // 법적 근거 — 판정을 정한 손상의 조문 + 수리 필요일 때 운행 금지 조문 (docs/analysis/법령근거_정리.txt)
@@ -236,6 +242,11 @@ function renderResult() {
   $("again")?.addEventListener("click", reset);
   $("retake")?.addEventListener("click", reset);
   $("more-btn")?.addEventListener("click", (e) => { $("more-rows").hidden = false; e.target.remove(); });
+  $("shop-btn")?.addEventListener("click", () => {
+    const sec = $("shop-sec"); sec.hidden = false;
+    if (!$("map-box").firstChild) $("map-box").innerHTML = `<iframe title="근처 자동차 정비소 지도" src="${EMBED_URL("자동차 정비소")}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("part-btn")?.addEventListener("click", (e) => { showParts = !showParts; drawOverlay(); e.target.textContent = showParts ? "부위 인식 영역 사진에서 숨기기" : "부위 인식 영역 사진에 표시"; });
   $("detail-btn")?.addEventListener("click", (e) => { const b = $("detail-box"); b.hidden = !b.hidden; e.target.textContent = b.hidden ? "분석 내용 펼치기" : "분석 내용 접기"; });
   document.querySelectorAll("#left-result .row").forEach((el) => {
