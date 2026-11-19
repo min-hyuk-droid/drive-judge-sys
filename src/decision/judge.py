@@ -2,6 +2,8 @@
 """운행 판정 모듈 — 사진 한 장 (+ 운전자 답) → 운행 가능 / 점검 권장 / 수리 필요 / 판정 불가
 
 기준 문서  docs/analysis/판정규칙_정의서_초안.txt (11/19 결정 반영). 숫자는 정답 200장을 보기 전에 정함.
+변경      v4 (11/19, 법령 대조): 휠 찌그러짐 → 수리 필요 (자동차규칙 제12조②). 법령 근거 질문 추가 — 날카로움(제19조⑥) · 번호판(자동차관리법 제10조) ·
+          타이어 옆면(제12조②) · 본넷 걸쇠(제21조). '소리' 질문은 운행 가능일 때만. v3 = judge_백업_1119_v3.py
 변경      v3 (11/19, 정답 200장 평가 후): 부위 모르는 긁힘 · 찌그러짐도 크기로 판정 + 램프 질문, 확신 낮은 가벼운 손상만이면 운행 가능 + 안내.
           → 200장은 이 변경을 고르는 데 쓰였으므로 v3 성능은 새 100장(data/judge_gt2)으로 잼. v2 = judge_백업_1119_v2.py
 원칙      같은 부위라도 '크기' 로 판정이 갈림 (11/19 결정). 단 유리 · 사이드미러 · 타이어 · 램프는 조금이라도 손상되면 수리 필요.
@@ -14,7 +16,7 @@
 부위      부위 모델 + 램프 보완 규칙 + 묶음 대체 (부위모델_사전등록.txt).
 입력      judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=None, answers=None)
           dp = [{"cls", "conf", "mask"(RLE)}], parts = [(부위, 신뢰도, HxW bool)]
-          answers: loose · light · door · noise · lamp_damage · paint = True/False/None, size = "small"/"medium"/"large"/None
+          answers: loose · light · lamp_damage · sharp · plate · tire · hood · door · noise · paint = True/False/None, size = "small"/"medium"/"large"/None
 출력      dict (웹에 그대로 보냄)
 """
 import os, sys
@@ -42,22 +44,40 @@ MULTI_FRAC = 0.20                   # 한 찌그러짐이 패널 2개 이상을 
 SIZES = ["small", "medium", "large"]
 SIZE_KO = {"small": "작음", "medium": "중간", "large": "매우 큼"}
 
-LAW = {"lamp": "자동차관리법 시행규칙 별표15 18) 라) 등화장치는 손상이 없어야 함",
-       "mirror": "별표15 후사경: 좌·우 및 뒤쪽 상황을 확인할 수 있어야 함",
-       "tire": "별표15 타이어: 공기압이 적정해야 함",
-       "sharp": "별표15 12) 라) 차체에 예리하게 각지거나 돌출된 부분이 없어야 함",
-       "deform": "별표15 12) 가) 차체 변형이 없어야 함",
-       "glass": "유리 파손 기준 문서 미확인 — 시야 안전을 위해 수리 필요로 둠"}
+# 근거 조문 — docs/analysis/법령근거_정리.txt (2026-11-19 국가법령정보센터 원문 확인). 자동차규칙 = 자동차 및 자동차부품의 성능과 기준에 관한 규칙
+LAW = {"lamp": "자동차관리법 시행규칙 [별표 15] 18) 라): 등화장치는 정위치에 견고히 부착되어 작동에 이상이 없고, 손상이 없어야 함",
+       "mirror": "자동차규칙 제50조 · [별표 15] 후사경: 좌·우 및 뒤쪽 상황을 확인할 수 있어야 함",
+       "tire": "자동차규칙 제12조 ②: 타이어 및 주행장치는 갈라지거나 금이 가는 등의 손상이 없어야 함",
+       "wheel": "자동차규칙 제12조 ②: 타이어 및 주행장치 각부는 갈라지거나 금이 가는 등의 손상이 없어야 함",
+       "sharp": "자동차규칙 제19조 ⑥: 차체 외형은 예리하게 각이 지거나 돌출되어 위험을 줄 우려가 없어야 함",
+       "loose": "자동차규칙 제19조 ① 1호: 차체는 진동·충격 등으로 이완되지 않도록 견고하게 붙어 있어야 함",
+       "deform": "자동차관리법 시행규칙 [별표 15] 12) 가): 차체 및 차대의 변형이 없어야 함",
+       "glass": "자동차규칙 제94조 ①: 운전자의 전방·후방 시계범위를 확보하는 구조여야 함 (유리 금·파손을 직접 정한 조문은 없음)"}
+# 운행 금지의 근거 — '수리 필요' 일 때 화면에 함께 보여 줌
+BASIS = ["자동차관리법 제29조 ①: 자동차안전기준에 적합하지 아니하면 운행하지 못함 (위반 시 제84조 ④ 100만원 이하 과태료)",
+         "도로교통법 제40조: 정비불량차를 운전하거나 운전하게 해서는 안 됨 (위반 시 제153조 ① 6개월 이하 징역 또는 200만원 이하 벌금 · 구류)"]
+# 11/19 v4 — 법령 대조로 추가한 근거 (docs/analysis/법령근거_정리.txt 4절)
+LAW.update({
+    "plate": "자동차관리법 제10조 ③④⑤: 등록번호판이 떨어지거나 알아보기 어렵게 된 경우 다시 부착해야 하며, 그런 자동차는 운행하지 못함",
+    "hood": "자동차규칙 제21조: 자동차의 후드에는 견고한 후드걸쇠장치를 설치해야 함",
+    "door": "자동차규칙 제29조 ④: 승강구 잠금장치는 잠긴 상태에서 바깥쪽 문걸쇠로 열리지 않아야 함"})
+ANSWER_LAW = {"loose": LAW["loose"], "light": LAW["lamp"], "lamp_damage": LAW["lamp"], "sharp": LAW["sharp"],
+              "plate": LAW["plate"], "tire": LAW["tire"], "hood": LAW["hood"], "door": LAW["door"]}
 ASKS = {"loose": ("범퍼나 부품이 덜렁거리거나 차체와 틈이 벌어졌나요?", "예 → 수리 필요"),
         "light": ("라이트 · 방향지시등 · 브레이크등이 켜지지 않나요?", "예 → 수리 필요"),
         "lamp_damage": ("라이트 덮개에 금 · 깨짐 · 긁힘이 있나요? (작아도 해당)", "예 → 수리 필요 (법 기준: 등화장치는 손상이 없어야 함)"),
+        "sharp": ("깨진 부분이 날카롭거나 바깥으로 튀어나와 있나요?", "예 → 수리 필요 (법 기준: 차체에 예리하게 돌출된 부분이 없어야 함)"),
+        "plate": ("번호판이 떨어졌거나 글자를 알아보기 어렵게 손상됐나요?", "예 → 수리 필요 (법 기준: 알아보기 곤란한 번호판으로 운행 금지)"),
+        "tire": ("타이어 옆면이 찢어지거나 부풀어 오른 곳이 있나요?", "예 → 수리 필요 (법 기준: 타이어에 갈라지거나 금이 간 손상이 없어야 함)"),
+        "hood": ("본넷(보닛)이 제대로 닫히지 않거나 들떠 있나요?", "예 → 수리 필요 (법 기준: 견고한 후드걸쇠장치)"),
         "door": ("문이 잘 안 열리거나 안 닫히나요?", "예 → 수리 필요"),
         "size": ("가장 큰 손상의 크기는 어느 정도인가요? (신용카드보다 작음 / 신용카드 ~ 축구공 / 축구공보다 큼)", "크기로 판정"),
         "noise": ("주행 중 덜컹거리거나 바람 소리가 나나요?", "예 → 점검 권장 이상"),
         "paint": ("페인트가 벗겨져 다른 색(흰색 · 회색 바탕, 금속, 녹)이 보이나요?", "예 → 녹 방지 안내 (판정은 그대로)")}
 UNSURE_NOTE = "손상을 확실하게 알아보지 못했어요. 가벼운 손상으로 보이지만, 손상 부위를 가까이서 다시 찍으면 더 정확해요."
 PAINT_NOTE = "페인트가 벗겨진 곳은 녹이 생길 수 있어요. 운행에는 지장 없지만 터치업 도색으로 막아 두는 걸 권해요."
-LIMIT = "외관 사진으로만 본 판정입니다. 프레임 · 하체 · 엔진 · 센서 내부는 보지 못하니, 사고 직후라면 정비소 점검을 권합니다."
+LIMIT = ("외관 사진으로만 본 판정입니다. 프레임 · 하체 · 엔진 · 센서 내부는 보지 못하니, 사고 직후라면 정비소 점검을 권합니다. "
+         "법령 기준은 참고용으로 적용한 것이며, 실제 자동차검사 · 단속 판정과 다를 수 있습니다.")
 
 
 def _dec(m, h, w):
@@ -107,13 +127,14 @@ def damage_level(cls, part, panels, size, lamp_big):
         if g == "패널":
             return "수리 필요", "철판이 찢어짐 (날카로운 부분 가능)", LAW["sharp"]
         if g == "휠":
-            return "수리 필요", "휠 균열 (공기 빠짐 위험)", LAW["tire"]
+            return "수리 필요", "휠 균열 (공기 빠짐 위험)", LAW["wheel"]
         if size == "large":
             return "수리 필요", "범퍼 크게 깨짐" if g == "범퍼" else "크게 깨짐", LAW["sharp"]
         return "점검 권장", "범퍼 깨짐 · 금" if g == "범퍼" else "깨짐 (부위 불명확)", None
     if cls == "dent":
         if g == "휠":
-            return "점검 권장", "휠 찌그러짐", None
+            # 11/19 v4: 자동차규칙 제12조 ② (주행장치 각부 손상 금지) — 점검 권장 → 수리 필요
+            return "수리 필요", "휠 · 타이어 찌그러짐", LAW["wheel"]
         # 11/19 v3: 부위를 몰라도 크기로 판정 (램프 위인지는 램프 질문으로 확인)
         if size == "large":
             return "수리 필요", "매우 큰 찌그러짐 (%s)" % where, LAW["deform"]
@@ -167,6 +188,15 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
             need.add("light")
         if part in ("front_door", "rear_door"):
             need.add("door")
+        # 11/19 v4 — 법령 근거가 있는 질문 (사진으로 못 보는 것)
+        if p["cls"] == "crack" and lvl != "수리 필요":
+            need.add("sharp")               # 자동차규칙 제19조 ⑥
+        if g == "범퍼":
+            need.add("plate")               # 자동차관리법 제10조
+        if g == "휠" or p["cls"] == "tire flat":
+            need.add("tire")                # 자동차규칙 제12조 ②
+        if part == "bonnet" and p["cls"] in ("dent", "crack"):
+            need.add("hood")                # 자동차규칙 제21조
         if p["cls"] in ("scratch", "dent"):
             need.add("paint")
             if part is None and answers.get("lamp_damage") is None:
@@ -189,7 +219,8 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     if lv_idx == 0 and not any_certain:
         # 11/19 v3: 가벼운 손상만 있고 확신이 낮으면 운행 가능 + 안내 (예전: 점검 권장). 심한 손상은 위에서 이미 점검 권장 이상.
         out["notes"].append(UNSURE_NOTE)
-    for k, lvl in (("loose", 2), ("light", 2), ("lamp_damage", 2), ("door", 2), ("noise", 1)):
+    for k, lvl in (("loose", 2), ("light", 2), ("lamp_damage", 2), ("sharp", 2), ("plate", 2), ("tire", 2), ("hood", 2),
+                   ("door", 2), ("noise", 1)):
         if answers.get(k) is True and lvl > lv_idx:
             lv_idx = lvl; reasons = ["운전자 답: " + ASKS[k][0]]
         elif answers.get(k) is True and lvl == lv_idx:
@@ -198,10 +229,17 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
         out["notes"].append(PAINT_NOTE)
     out["level"] = LEVELS[lv_idx]
     out["reasons"] = list(dict.fromkeys(reasons))
-    out["laws"] = sorted({it["law"] for it in out["items"] if it["law"] and LEVELS.index(it["level"]) == lv_idx})
-    order = ["loose", "light", "lamp_damage", "door", "size", "noise", "paint"]
+    laws = {it["law"] for it in out["items"] if it["law"] and LEVELS.index(it["level"]) == lv_idx}
+    if lv_idx == 2:
+        laws |= {ANSWER_LAW[k] for k in ANSWER_LAW if answers.get(k) is True}
+    out["laws"] = sorted(laws)
+    out["basis"] = BASIS if lv_idx == 2 else []
+    order = ["loose", "light", "lamp_damage", "sharp", "plate", "tire", "hood", "door", "size", "noise", "paint"]
+    # 수리 필요면 크기 · 소리 · 도장 질문은 판정을 못 바꾸므로 뺌. 11/19 v4: '소리' 는 법령 근거가 없고 점검 권장까지만 올리므로 운행 가능일 때만 물음
+    # 11/19 v4: 이미 수리 필요면 어떤 답도 판정을 바꾸지 못하므로 질문 없이 바로 결과
+    skip = set(ASKS) if lv_idx == 2 else ({"noise"} if lv_idx >= 1 else set())
     out["asks"] = [{"id": k, "q": ASKS[k][0], "effect": ASKS[k][1]} for k in order
-                   if k in need and answers.get(k) is None and not (lv_idx == 2 and k in ("noise", "size", "paint"))]
+                   if k in need and answers.get(k) is None and k not in skip]
     out["summary"] = {"운행 가능": "외관상 운행에 지장이 없어 보여요.",
                       "점검 권장": "당장 위험해 보이진 않지만 정비소에서 확인을 권해요.",
                       "수리 필요": "안전과 관련된 손상이 보여요. 운행 전에 수리를 권해요."}[out["level"]]

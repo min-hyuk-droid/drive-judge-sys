@@ -17,7 +17,8 @@ const OPTS = {
   yesno: [["true", "예"], ["false", "아니오"], ["null", "모르겠음"]],
   size: [["small", "신용카드보다 작음"], ["medium", "신용카드 ~ 축구공"], ["large", "축구공보다 큼"], ["null", "모르겠음"]],
 };
-const ANS_KO = { loose: "덜렁거림", light: "라이트 이상", lamp_damage: "램프 손상", door: "문 이상", size: "크기", noise: "소리", paint: "도장 벗겨짐" };
+const ANS_KO = { loose: "덜렁거림", light: "라이트 이상", lamp_damage: "램프 손상", sharp: "날카로운 파손", plate: "번호판 손상",
+                 tire: "타이어 옆면 손상", hood: "본넷 걸림 이상", door: "문 이상", size: "크기", noise: "소리", paint: "도장 벗겨짐" };
 const VAL_KO = { true: "예", false: "아니오", small: "작음", medium: "중간", large: "매우 큼" };
 // 카카오맵 link/search 형식 — 2026-11-19 브라우저로 열어 '자동차 정비소' 검색 결과가 뜨는 것 확인
 const MAP_URL = (q) => "https://map.kakao.com/link/search/" + encodeURIComponent(q);
@@ -200,6 +201,13 @@ function renderResult() {
     L += `</section>`;
   }
   L += `<section class="block"><h2>다음에 할 일</h2><div class="graybox"><ul>${(NEXT[r.level] || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>`;
+  // 법적 근거 — 판정을 정한 손상의 조문 + 수리 필요일 때 운행 금지 조문 (docs/analysis/법령근거_정리.txt)
+  if ((r.laws || []).length || (r.basis || []).length) {
+    L += `<section class="block"><h2>법적 근거<small>국가법령정보센터 원문 기준 · 참고용</small></h2><ul class="rows">`
+      + (r.laws || []).map((t) => `<li class="law-row"><span class="law-tag">기준</span><p>${esc(t)}</p></li>`).join("")
+      + (r.basis || []).map((t) => `<li class="law-row"><span class="law-tag strong">운행</span><p>${esc(t)}</p></li>`).join("")
+      + `</ul></section>`;
+  }
   if (items.length) {
     L += `<section class="block"><h2>AI 분석 자세히</h2>
       <button class="btn btn-line" id="detail-btn">분석 내용 펼치기</button>
