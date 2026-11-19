@@ -43,6 +43,9 @@ MANY = 3                            # 확신 넘는 찌그러짐 · 긁힘이 3�
 MULTI_FRAC = 0.20                   # 한 찌그러짐이 패널 2개 이상을 각각 20% 넘게 덮으면 최소 점검 권장
 SIZES = ["small", "medium", "large"]
 SIZE_KO = {"small": "작음", "medium": "중간", "large": "매우 큼"}
+# 사진상 크기 (문구 전용): 찌그러짐 면적이 사진의 3% 미만 작은 · 12% 이상 큰. 정답 300장의 사용자 크기 체크와 54% 일치 (11/19) → 판정에는 안 씀
+PHOTO_SMALL, PHOTO_LARGE = 0.03, 0.12
+SIZE_PHOTO_KO = {"small": "작은", "medium": "중간", "large": "큰"}
 
 # 근거 조문 — docs/analysis/법령근거_정리.txt (2026-11-19 국가법령정보센터 원문 확인). 자동차규칙 = 자동차 및 자동차부품의 성능과 기준에 관한 규칙
 LAW = {"lamp": "자동차관리법 시행규칙 [별표 15] 18) 라): 등화장치는 정위치에 견고히 부착되어 작동에 이상이 없고, 손상이 없어야 함",
@@ -110,8 +113,9 @@ def size_of(cm, answer):
     return answer if answer in SIZES else None
 
 
-def damage_level(cls, part, panels, size, lamp_big):
-    """손상 하나 → (판정, 이유, 근거). size ∈ small/medium/large/None, lamp_big ∈ True/False/None."""
+def damage_level(cls, part, panels, size, lamp_big, photo_size=None):
+    """손상 하나 → (판정, 이유, 근거). size ∈ small/medium/large/None (판정용: 카드 cm 또는 운전자 답),
+    photo_size = 사진 속 면적으로 본 크기 (문구에만 씀 — 찍은 거리에 따라 달라서 판정에는 안 씀)."""
     g = GROUP.get(part)
     where = PART_KO.get(part, "")
     w = " (%s)" % where if where else ""     # 11/19: 부위를 모르면 '부위 모름' 을 화면에 쓰지 않음
@@ -138,14 +142,15 @@ def damage_level(cls, part, panels, size, lamp_big):
             return "수리 필요", "휠 · 타이어 찌그러짐", LAW["wheel"]
         # 11/19 v3: 부위를 몰라도 크기로 판정 (램프 위인지는 램프 질문으로 확인)
         if size == "large":
-            return "수리 필요", "매우 큰 찌그러짐" + w, LAW["deform"]
+            return "수리 필요", "매우 큰 크기의 찌그러짐 발견" + w, LAW["deform"]
         if len(panels) >= 2:
             return "점검 권장", "여러 부위(%s)에 걸친 찌그러짐" % " · ".join(PART_KO[p] for p in panels), None
         if size == "medium":
-            return "점검 권장", "큰 찌그러짐" + w, None
+            return "점검 권장", "중간 크기의 찌그러짐 발견" + w, None
         if size == "small":
-            return "운행 가능", "작은 찌그러짐" + w, None
-        return "점검 권장", "찌그러짐 크기를 모름" + w, None
+            return "운행 가능", "작은 크기의 찌그러짐 발견" + w, None
+        # 11/19: '크기를 모름' 대신 사진상 크기로 씀 (판정은 그대로 점검 권장 — 크기 질문 답 · 카드가 있어야 크기로 판정)
+        return "점검 권장", "사진상 %s 크기의 찌그러짐 발견" % SIZE_PHOTO_KO.get(photo_size, "중간") + w, None
     if cls == "scratch":
         # 11/19 v3: 부위를 몰라도 긁힘은 운행 가능 (램프 위인지는 램프 질문으로 확인)
         if size == "large":
@@ -176,7 +181,8 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
         is_lamp = p["cls"] == "lamp broken" or g == "램프"
         if not is_lamp and p["cls"] in ("dent", "crack", "scratch") and size is None and g not in ("미러", "휠"):
             need.add("size")
-        lvl, why, law = damage_level(p["cls"], part, panels, size, None)
+        photo_size = ("small" if dm.mean() < PHOTO_SMALL else "large" if dm.mean() >= PHOTO_LARGE else "medium") if p["cls"] == "dent" else None
+        lvl, why, law = damage_level(p["cls"], part, panels, size, None, photo_size)
         certain = bool(p["conf"] >= TH_REVIEW.get(p["cls"], 0.6))
         confirmed = is_lamp and answers.get("lamp_damage") is True   # 운전자가 직접 확인해 준 경우는 모델 확신과 상관없이 따름
         if lvl == "수리 필요" and not certain and not confirmed:
