@@ -135,7 +135,7 @@ def damage_rule(cls, part, panels, size):
     if g == "미러" and cls in ("crack", "dent"):
         return "사이드미러 깨짐 · 찌그러짐은 수리 필요"
     if cls == "lamp broken" or g == "램프":
-        return "램프는 작은 손상도 수리 필요 (등화장치는 손상이 없어야 함)"
+        return "램프는 작은 손상도 수리 필요"
     if cls == "crack":
         if g == "패널":
             return "철판(패널)이 찢어지면 수리 필요"
@@ -143,7 +143,7 @@ def damage_rule(cls, part, panels, size):
             return "휠 균열은 수리 필요"
         if size == "large":
             return "깨짐 · 금이 %s → 수리 필요" % sz
-        return "깨짐 · 금은 점검 권장 (날카롭거나 튀어나오면 수리 필요)"
+        return "깨짐 · 금은 점검 권장"
     if cls == "dent":
         if g == "휠":
             return "휠 찌그러짐은 수리 필요"
@@ -153,11 +153,11 @@ def damage_rule(cls, part, panels, size):
             return "두 부위 이상에 걸친 찌그러짐 → 점검 권장"
         if size in ("medium", "small"):
             return "찌그러짐 %s → %s" % (sz, "점검 권장" if size == "medium" else "운행 가능")
-        return "크기 답이 없는 찌그러짐 → 점검 권장 (신용카드보다 작으면 운행 가능, 축구공보다 크면 수리 필요)"
+        return "크기 답이 없는 찌그러짐 → 점검 권장"
     if cls == "scratch":
         if size == "large":
             return "긁힘 %s → 점검 권장" % sz
-        return "긁힘은 운행 가능 (축구공보다 넓으면 점검 권장)"
+        return "긁힘은 운행 가능"
     return "종류를 정하지 못한 손상 → 점검 권장"
 
 
