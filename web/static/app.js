@@ -26,7 +26,7 @@ const EMBED_URL = (q) => "https://maps.google.com/maps?q=" + encodeURIComponent(
 const SHOW_N = 5;
 
 let state = blank();
-let showParts = false;   // 부위 인식 영역 표시 (AI 분석 자세히 안에서 켬)
+let showParts = false;   // 부위 인식 영역 표시 (분석 자세히 안에서 켬)
 function blank() { return { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0 }; }
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -38,7 +38,7 @@ function show(view) {
 }
 function setHead(title) {
   document.querySelector(".head").hidden = !title;   // 11/19: 질문 · 분석 단계에서는 왼쪽 큰 제목을 숨김 (오른쪽 카드와 겹침)
-  // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 뺌. 분석 시간도 11/20 'AI 분석 자세히' 에서 뺌
+  // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 뺌. 분석 시간도 11/20 '분석 자세히' 에서 뺌
   $("page-title").textContent = title;
 }
 function fail(msg) { $("error-msg").textContent = msg; show("error"); }
@@ -228,7 +228,7 @@ function renderResult() {
       + `</ul></section>`;
   }
   if (items.length) {
-    L += `<section class="block"><h2>AI 분석 자세히</h2>
+    L += `<section class="block"><h2>분석 자세히</h2>
       <button class="btn btn-line" id="detail-btn">분석 내용 펼치기</button>
       <div id="detail-box" hidden>
         <h3 class="detail-h">판정 과정</h3>

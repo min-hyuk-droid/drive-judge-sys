@@ -125,7 +125,7 @@ SIZE_ANS = {"small": "신용카드보다 작음", "medium": "신용카드 ~ 축�
 
 
 def damage_rule(cls, part, panels, size):
-    """11/20: 'AI 분석 자세히' 의 '적용 기준' 문구 — damage_level 과 같은 분기 순서 (판정에는 안 씀)."""
+    """11/20: '분석 자세히' 의 '적용 기준' 문구 — damage_level 과 같은 분기 순서 (판정에는 안 씀)."""
     g = GROUP.get(part)
     sz = "크기 '%s'" % SIZE_ANS[size] if size in SIZE_ANS else None
     if cls == "glass shatter":
@@ -275,7 +275,7 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
                              "level": lvl, "why": why, "law": law, "rule": rule})
         lv_idx = max(lv_idx, LEVELS.index(lvl))
     reasons = [it["why"] for it in out["items"] if LEVELS.index(it["level"]) == lv_idx]
-    # 11/20: 판정 과정 ('AI 분석 자세히') — 손상별 판정 → 여러 개 · 긴 긁힘 → 운전자 답 순서로 판정이 정해진 길
+    # 11/20: 판정 과정 ('분석 자세히') — 손상별 판정 → 여러 개 · 긴 긁힘 → 운전자 답 순서로 판정이 정해진 길
     steps = [{"t": "손상 %d곳 중 가장 심한 판정" % len(out["items"]), "lv": LEVELS[lv_idx]}]
     # 여러 개: 확신 넘는 찌그러짐 · 긁힘이 MANY 개 이상이면 최소 점검 권장
     n_many = sum(1 for it in out["items"] if it["certain"] and it["type"] in ("dent", "scratch"))
