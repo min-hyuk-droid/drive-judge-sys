@@ -90,15 +90,6 @@ async function loadSamples() {
 }
 
 // ── 사진 위 표시 ─────────────────────────────────────────────────
-function center(polys) {
-  let best = null, area = -1;
-  for (const p of polys) {
-    const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
-    const a = (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys));
-    if (a > area) { area = a; best = [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2]; }
-  }
-  return best;
-}
 function drawOverlay() {
   const svg = $("overlay"), { width: W, height: H, shapes, result } = state;
   if (!shapes) return;
@@ -113,10 +104,19 @@ function drawOverlay() {
       const c = LV[items[i]?.level] || "check";
       for (const poly of polys) html += `<polygon class="dmg ${c}" data-i="${i}" points="${poly.join(" ")}"></polygon>`;
     });
+    // 11/20: 번호는 손상 영역 바로 위에 (가운데에 두면 작은 손상을 가림). 위가 사진 밖이면 아래에, 다른 번호와 겹치면 옆으로 비킴
+    const placed = [], gap = r * 0.5;
     shapes.damages.forEach((polys, i) => {
-      const p = center(polys); if (!p) return;
+      const pts = polys.flat(); if (!pts.length) return;
+      const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+      const top = Math.min(...ys), bottom = Math.max(...ys);
+      let x = (Math.min(...xs) + Math.max(...xs)) / 2;
+      let y = top - gap - r >= r ? top - gap - r : Math.min(bottom + gap + r, H - r);
+      for (let k = 0; k < 8 && placed.some((p) => Math.hypot(p[0] - x, p[1] - y) < r * 2.2); k++) x += r * 2.3;
+      x = Math.min(Math.max(x, r), W - r);
+      placed.push([x, y]);
       const c = LV[items[i]?.level] || "check";
-      html += `<g class="tag"><circle cx="${p[0]}" cy="${p[1]}" r="${r}" style="fill:var(--${c})"></circle><text x="${p[0]}" y="${p[1]}" font-size="${r * 1.05}">${i + 1}</text></g>`;
+      html += `<g class="tag"><circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${c})"></circle><text x="${x}" y="${y}" font-size="${r * 1.05}">${i + 1}</text></g>`;
     });
   }
   svg.innerHTML = html;
