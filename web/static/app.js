@@ -4,8 +4,7 @@ const LV = { "운행 가능": "ok", "점검 권장": "check", "수리 필요": "
 const RANK = { "수리 필요": 0, "점검 권장": 1, "운행 가능": 2 };
 const NEXT = {
   "수리 필요": ["운행을 미루고 정비소에 수리를 맡기세요.",
-                "차를 옮겨야 하면 가입한 보험사의 긴급출동(견인) 서비스를 이용할 수 있어요.",
-                "램프 손상이면 특히 야간 · 우천 운행을 피하세요."],
+                "차를 옮겨야 하면 가입한 보험사의 긴급출동(견인) 서비스를 이용할 수 있어요."],
   "점검 권장": ["당장 운행은 가능해 보이지만, 가까운 시일 안에 정비소에서 확인받으세요.",
                 "손상 부위 사진을 남겨 두면 나중에 비교하기 좋아요."],
   "운행 가능": ["운행에 지장이 없어 보여요.",
@@ -167,6 +166,11 @@ function renderResult() {
   const cnt = { "수리 필요": 0, "점검 권장": 0, "운행 가능": 0 };
   items.forEach((it) => { cnt[it.level] = (cnt[it.level] || 0) + 1; });
   let c = `<p class="card-label">운행 판정</p><p class="verdict ${cls}">${esc(r.level)}</p><p class="sub">${esc(r.summary)}</p>`;
+  // 11/20: 운전자 답 때문에 판정이 올라간 경우 — 그 답을 판정 바로 아래에 보여 줌 (아래 개수 상자는 사진 결과만 셈)
+  if ((r.by_answer || []).length) {
+    c += `<div class="by-ans"><p>이렇게 답하셨어요</p><ul>` +
+      r.by_answer.map((t) => `<li>${esc(t)} <b class="${cls}">→ ${esc(r.level)}</b></li>`).join("") + `</ul></div>`;
+  }
   if (r.warning) c += `<div class="warn">${esc(r.warning)}</div>`;   // 확실한 손상이 없을 때 (11/19)
   if (items.length) {
     c += `<div class="box" style="margin-top:18px">` + ["수리 필요", "점검 권장", "운행 가능"].map((lv) =>
@@ -208,7 +212,11 @@ function renderResult() {
     L += `<section class="block" id="shop-sec" hidden><h2>근처 정비소<small><a class="map-out" href="${MAP_URL("자동차 정비소")}" target="_blank" rel="noopener">카카오맵에서 크게 보기 ↗</a></small></h2>
       <div class="map-box" id="map-box"></div></section>`;
   }
-  L += `<section class="block"><h2>다음에 할 일</h2><div class="graybox"><ul>${(NEXT[r.level] || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>`;
+  // 11/20: 램프 문구는 램프 손상으로 수리 필요가 나온 경우만 (예전엔 수리 필요면 항상 붙었음)
+  const lampHit = r.level === "수리 필요" && (items.some((it) => it.level === "수리 필요" && it.why.startsWith("램프 손상"))
+                  || state.answers.light === true || state.answers.lamp_damage === true);
+  const next = (NEXT[r.level] || []).concat(lampHit ? ["램프가 손상됐으니 특히 야간 · 우천 운행을 피하세요."] : []);
+  L += `<section class="block"><h2>다음에 할 일</h2><div class="graybox"><ul>${next.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>`;
   // 법적 근거 — 판정을 정한 손상의 조문 + 수리 필요일 때 운행 금지 조문 (docs/analysis/법령근거_정리.txt)
   if ((r.laws || []).length || (r.basis || []).length) {
     L += `<section class="block"><h2>법적 근거<small>국가법령정보센터 원문 기준 · 참고용</small></h2><ul class="rows">`

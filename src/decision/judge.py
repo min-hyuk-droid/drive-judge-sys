@@ -77,6 +77,13 @@ ASKS = {"loose": ("범퍼나 부품이 덜렁거리거나 차체와 틈이 벌�
         "size": ("가장 큰 손상의 크기는 어느 정도인가요? (신용카드보다 작음 / 신용카드 ~ 축구공 / 축구공보다 큼)", "크기로 판정"),
         "noise": ("주행 중 덜컹거리거나 바람 소리가 나나요?", "예 → 점검 권장 이상"),
 }
+# 11/20: 운전자 답으로 판정이 올라갔을 때 카드에 보여 줄 짧은 문구
+ANS_SHORT = {"loose": "부품이 덜렁거리거나 차체와 틈이 벌어짐", "light": "라이트 · 방향지시등 · 브레이크등이 켜지지 않음",
+             "lamp_damage": "라이트 덮개에 금 · 깨짐 · 긁힘이 있음", "sharp": "깨진 부분이 날카롭거나 튀어나옴",
+             "plate": "번호판이 떨어졌거나 알아보기 어려움", "tire": "타이어 옆면이 찢어지거나 부풀어 오름",
+             "hood": "본넷이 제대로 닫히지 않거나 들떠 있음", "door": "문이 잘 안 열리거나 안 닫힘",
+             "noise": "주행 중 덜컹거리거나 바람 소리가 남"}
+WARN_BY_ANSWER = "사진에서는 확실한 손상을 찾지 못했지만, 답해 주신 내용 기준으로 판정했어요."
 WARN_UNSURE = ("확실한 손상을 찾지 못했어요. 차량 손상 사진이 아니거나 너무 멀리서 찍은 사진이면 결과가 맞지 않을 수 있어요. "
                "손상 부위를 가까이서 다시 찍어 보세요.")
 LIMIT = ("외관 사진으로만 본 판정입니다. 프레임 · 하체 · 엔진 · 센서 내부는 보지 못하니, 사고 직후라면 정비소 점검을 권합니다. "
@@ -226,13 +233,19 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     # 11/19: 확실한 손상이 하나도 없으면 판정은 그대로 두고 경고만 붙임 (차 사고가 아닌 사진 · 멀쩡한 차 대비).
     #        거절 방식은 진짜 사고 사진을 너무 많이 걸러서 안 씀 — results/experiments/input_gate_eval.json
     #        (예전 v3 의 '가벼운 손상만 · 확신 낮음' 안내도 이 경고로 합침)
-    out["warning"] = WARN_UNSURE if not any_certain else None
-    for k, lvl in (("loose", 2), ("light", 2), ("lamp_damage", 2), ("sharp", 2), ("plate", 2), ("tire", 2), ("hood", 2),
-                   ("door", 2), ("noise", 1)):
+    photo_idx = lv_idx              # 11/20: 사진만으로 낸 판정 (운전자 답 반영 전)
+    ans_lv = (("loose", 2), ("light", 2), ("lamp_damage", 2), ("sharp", 2), ("plate", 2), ("tire", 2), ("hood", 2),
+              ("door", 2), ("noise", 1))
+    for k, lvl in ans_lv:
         if answers.get(k) is True and lvl > lv_idx:
             lv_idx = lvl; reasons = ["운전자 답: " + ASKS[k][0]]
         elif answers.get(k) is True and lvl == lv_idx:
             reasons.append("운전자 답: " + ASKS[k][0])
+    # 11/20: 운전자 답 때문에 판정이 올라갔으면 그 답을 카드에 보여 주고, 요약 · 경고 문구도 답 기준으로 바꿈
+    #        (사진 손상 개수 상자는 사진 결과만 세므로, 이게 없으면 '수리 필요 0곳' 인데 판정은 수리 필요로 보임)
+    by_answer = [ANS_SHORT[k] for k, lvl in ans_lv if answers.get(k) is True and lvl == lv_idx] if lv_idx > photo_idx else []
+    out["by_answer"] = by_answer
+    out["warning"] = (WARN_BY_ANSWER if by_answer else WARN_UNSURE) if not any_certain else None
     out["level"] = LEVELS[lv_idx]
     out["reasons"] = list(dict.fromkeys(reasons))
     laws = {it["law"] for it in out["items"] if it["law"] and LEVELS.index(it["level"]) == lv_idx}
@@ -249,6 +262,9 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     out["summary"] = {"운행 가능": "외관상 운행에 지장이 없어 보여요.",
                       "점검 권장": "당장 위험해 보이진 않지만 정비소에서 확인을 권해요.",
                       "수리 필요": "안전과 관련된 손상이 보여요. 운행 전에 수리를 권해요."}[out["level"]]
+    if by_answer:
+        out["summary"] = {"점검 권장": "답해 주신 내용으로 보면 정비소에서 확인을 권해요.",
+                          "수리 필요": "답해 주신 내용으로 보면 운행 전에 수리를 권해요."}[out["level"]]
     return out
 
 

@@ -165,3 +165,11 @@ table.detail td { padding: 10px 6px; border-bottom: 1px solid var(--line2); colo
 
 /* 확실한 손상이 없을 때 경고 (11/19) */
 .warn { margin-top: 14px; padding: 12px 14px; border: 1px solid #f1c27d; background: var(--check-bg); border-radius: var(--r-sm); font-size: 13px; color: #8a4b00; line-height: 1.55; }
+
+/* 운전자 답으로 판정이 올라갔을 때 (11/20) */
+.by-ans { margin-top: 14px; padding: 12px 14px; background: var(--gray); border-radius: var(--r-sm); }
+.by-ans p { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.by-ans ul { list-style: none; margin: 0; padding: 0; }
+.by-ans li { font-size: 14px; color: var(--ink2); line-height: 1.55; }
+.by-ans li b { font-weight: 600; white-space: nowrap; }
+.by-ans li b.repair { color: var(--repair); } .by-ans li b.check { color: var(--check); }
