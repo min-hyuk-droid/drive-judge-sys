@@ -121,6 +121,46 @@ def size_of(cm, answer):
     return answer if answer in SIZES else None
 
 
+SIZE_ANS = {"small": "신용카드보다 작음", "medium": "신용카드 ~ 축구공", "large": "축구공보다 큼"}
+
+
+def damage_rule(cls, part, panels, size):
+    """11/20: 'AI 분석 자세히' 의 '적용 기준' 문구 — damage_level 과 같은 분기 순서 (판정에는 안 씀)."""
+    g = GROUP.get(part)
+    sz = "크기 '%s'" % SIZE_ANS[size] if size in SIZE_ANS else None
+    if cls == "glass shatter":
+        return "유리 파손은 크기와 상관없이 수리 필요"
+    if cls == "tire flat":
+        return "타이어 손상은 수리 필요"
+    if g == "미러" and cls in ("crack", "dent"):
+        return "사이드미러 깨짐 · 찌그러짐은 수리 필요"
+    if cls == "lamp broken" or g == "램프":
+        return "램프는 작은 손상도 수리 필요 (등화장치는 손상이 없어야 함)"
+    if cls == "crack":
+        if g == "패널":
+            return "철판(패널)이 찢어지면 수리 필요"
+        if g == "휠":
+            return "휠 균열은 수리 필요"
+        if size == "large":
+            return "깨짐 · 금이 %s → 수리 필요" % sz
+        return "깨짐 · 금은 점검 권장 (날카롭거나 튀어나오면 수리 필요)"
+    if cls == "dent":
+        if g == "휠":
+            return "휠 찌그러짐은 수리 필요"
+        if size == "large":
+            return "찌그러짐 %s → 수리 필요" % sz
+        if len(panels) >= 2:
+            return "두 부위 이상에 걸친 찌그러짐 → 점검 권장"
+        if size in ("medium", "small"):
+            return "찌그러짐 %s → %s" % (sz, "점검 권장" if size == "medium" else "운행 가능")
+        return "크기 답이 없는 찌그러짐 → 점검 권장 (신용카드보다 작으면 운행 가능, 축구공보다 크면 수리 필요)"
+    if cls == "scratch":
+        if size == "large":
+            return "긁힘 %s → 점검 권장" % sz
+        return "긁힘은 운행 가능 (축구공보다 넓으면 점검 권장)"
+    return "종류를 정하지 못한 손상 → 점검 권장"
+
+
 def damage_level(cls, part, panels, size, lamp_big, photo_size=None):
     """손상 하나 → (판정, 이유, 근거). size ∈ small/medium/large/None (판정용: 카드 cm 또는 운전자 답),
     photo_size = 사진 속 면적으로 본 크기 (문구에만 씀 — 찍은 거리에 따라 달라서 판정에는 안 씀)."""
@@ -177,6 +217,7 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
         # 11/20: 손상을 못 찾아도 '덜렁거림 · 틈' 답이 예면 수리 필요 (예전엔 답을 보기 전에 판정 불가로 끝나서 답이 무시됐음)
         if answers.get("loose") is True:
             out.update(level="수리 필요", by_answer=[ANS_SHORT["loose"]], reasons=["운전자 답: " + ASKS["loose"][0]],
+                       steps=[{"t": "사진에서 손상을 찾지 못함", "lv": UNDECIDED}, {"t": "운전자 답: " + ANS_SHORT["loose"], "lv": "수리 필요"}],
                        laws=[ANSWER_LAW["loose"]], basis=BASIS, warning=WARN_BY_ANSWER,
                        summary="답해 주신 내용으로 보면 운행 전에 수리를 권해요.")
             return out
@@ -198,11 +239,15 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
             need.add("size")
         photo_size = ("small" if dm.mean() < PHOTO_SMALL else "large" if dm.mean() >= PHOTO_LARGE else "medium") if p["cls"] == "dent" else None
         lvl, why, law = damage_level(p["cls"], part, panels, size, None, photo_size)
+        rule = damage_rule(p["cls"], part, panels, size)
+        if law:
+            rule += " · " + law.split(":")[0]
         certain = bool(p["conf"] >= TH_REVIEW.get(p["cls"], 0.6))
         confirmed = is_lamp and answers.get("lamp_damage") is True   # 운전자가 직접 확인해 준 경우는 모델 확신과 상관없이 따름
         if lvl == "수리 필요" and not certain and not confirmed:
             # 확신 낮은 예측 하나로 '수리 필요' 를 내지 않음 (과잉 경보). '점검 권장' 아래로는 안 내림 → 위험 오류(수리 필요 → 운행 가능) 안 생김.
             lvl, why, law = "점검 권장", why + " 가능성 (확신 낮음, 확인 필요)", None
+            rule += " → 확실하지 않아 점검 권장으로 낮춤"
             if is_lamp and answers.get("lamp_damage") is None:
                 need.add("lamp_damage")     # 운전자 확인으로 수리 필요까지 올라갈 수 있게
         any_certain |= certain
@@ -227,17 +272,21 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
                              "certain": certain, "part": part, "part_ko": PART_KO.get(part, ""), "panels": panels,
                              "length_cm": round(cm, 1) if cm else None, "size": size, "size_ko": SIZE_KO.get(size),
                              "lamp_frac": round(lamp_frac, 2) if lamp_frac is not None else None,
-                             "level": lvl, "why": why, "law": law})
+                             "level": lvl, "why": why, "law": law, "rule": rule})
         lv_idx = max(lv_idx, LEVELS.index(lvl))
     reasons = [it["why"] for it in out["items"] if LEVELS.index(it["level"]) == lv_idx]
+    # 11/20: 판정 과정 ('AI 분석 자세히') — 손상별 판정 → 여러 개 · 긴 긁힘 → 운전자 답 순서로 판정이 정해진 길
+    steps = [{"t": "손상 %d곳 중 가장 심한 판정" % len(out["items"]), "lv": LEVELS[lv_idx]}]
     # 여러 개: 확신 넘는 찌그러짐 · 긁힘이 MANY 개 이상이면 최소 점검 권장
     n_many = sum(1 for it in out["items"] if it["certain"] and it["type"] in ("dent", "scratch"))
     if n_many >= MANY and lv_idx < 1:
         lv_idx = 1; reasons = ["찌그러짐 · 긁힘이 여러 개 (%d개)" % n_many]
+        steps.append({"t": "확실한 찌그러짐 · 긁힘이 %d개 (%d개 이상이면 점검 권장)" % (n_many, MANY), "lv": LEVELS[1]})
     # 긴 긁힘 (축척 있을 때만)
     long_sc = [it for it in out["items"] if it["type"] == "scratch" and it["length_cm"] and it["length_cm"] > SCRATCH_LONG_CM]
     if long_sc and lv_idx < 1:
         lv_idx = 1; reasons = ["긴 긁힘 (%.0fcm, 30cm 넘음)" % max(it["length_cm"] for it in long_sc)]
+        steps.append({"t": "긴 긁힘 %.0fcm (30cm 넘으면 점검 권장)" % max(it["length_cm"] for it in long_sc), "lv": LEVELS[1]})
     # 11/19: 확실한 손상이 하나도 없으면 판정은 그대로 두고 경고만 붙임 (차 사고가 아닌 사진 · 멀쩡한 차 대비).
     #        거절 방식은 진짜 사고 사진을 너무 많이 걸러서 안 씀 — results/experiments/input_gate_eval.json
     #        (예전 v3 의 '가벼운 손상만 · 확신 낮음' 안내도 이 경고로 합침)
@@ -247,6 +296,7 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     for k, lvl in ans_lv:
         if answers.get(k) is True and lvl > lv_idx:
             lv_idx = lvl; reasons = ["운전자 답: " + ASKS[k][0]]
+            steps.append({"t": "운전자 답: " + ANS_SHORT[k], "lv": LEVELS[lvl]})
         elif answers.get(k) is True and lvl == lv_idx:
             reasons.append("운전자 답: " + ASKS[k][0])
     # 11/20: 운전자 답 때문에 판정이 올라갔으면 그 답을 카드에 보여 주고, 요약 · 경고 문구도 답 기준으로 바꿈
@@ -254,6 +304,7 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     by_answer = [ANS_SHORT[k] for k, lvl in ans_lv if answers.get(k) is True and lvl == lv_idx] if lv_idx > photo_idx else []
     out["by_answer"] = by_answer
     out["warning"] = (WARN_BY_ANSWER if by_answer else WARN_UNSURE) if not any_certain else None
+    out["steps"] = steps
     out["level"] = LEVELS[lv_idx]
     out["reasons"] = list(dict.fromkeys(reasons))
     laws = {it["law"] for it in out["items"] if it["law"] and LEVELS.index(it["level"]) == lv_idx}

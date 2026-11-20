@@ -231,9 +231,13 @@ function renderResult() {
     L += `<section class="block"><h2>AI 분석 자세히</h2>
       <button class="btn btn-line" id="detail-btn">분석 내용 펼치기</button>
       <div id="detail-box" hidden>
-        <table class="detail"><tr><th>번호</th><th>손상</th><th>부위</th><th>확신도</th><th>판정</th></tr>
+        <h3 class="detail-h">판정 과정</h3>
+        <ol class="steps">${(r.steps || []).map((s) => `<li><span>${esc(s.t)}</span><b class="${LV[s.lv] || "undecided"}">${esc(s.lv)}</b></li>`).join("")}
+          <li class="final"><span>최종 판정</span><b class="${cls}">${esc(r.level)}</b></li></ol>
+        <h3 class="detail-h">손상별 판정 기준</h3>
+        <table class="detail"><tr><th>번호</th><th>손상</th><th>부위</th><th>확신도</th><th>판정</th><th>적용 기준</th></tr>
         ${items.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.type_ko)}</td><td>${esc(it.part_ko || "-")}</td>
-          <td>${it.conf.toFixed(2)} ${it.certain ? "" : "(낮음)"}</td><td>${esc(it.level)}</td></tr>`).join("")}</table>
+          <td>${it.conf.toFixed(2)} ${it.certain ? "" : "(낮음)"}</td><td class="${LV[it.level]}">${esc(it.level)}</td><td class="rule">${esc(it.rule || "")}</td></tr>`).join("")}</table>
         <button class="btn btn-line" id="part-btn" style="margin-top:14px">${showParts ? "부위 인식 영역 사진에서 숨기기" : "부위 인식 영역 사진에 표시"}</button>
         <p class="detail-note">부위 인식: ${state.shapes.parts.map((p) => esc(p.name_ko) + " " + p.conf.toFixed(2)).join(", ") || "없음"}</p>
         <p class="detail-note">운전자 답: ${answered.map(([k, v]) => esc(ANS_KO[k] || k) + " " + esc(VAL_KO[v] || v)).join(", ") || "없음"}</p>

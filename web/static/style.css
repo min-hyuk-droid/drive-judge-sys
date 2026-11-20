@@ -173,3 +173,19 @@ table.detail td { padding: 10px 6px; border-bottom: 1px solid var(--line2); colo
 .by-ans li { font-size: 14px; color: var(--ink2); line-height: 1.55; }
 .by-ans li b { font-weight: 600; white-space: nowrap; }
 .by-ans li b.repair { color: var(--repair); } .by-ans li b.check { color: var(--check); }
+
+/* AI 분석 자세히 — 판정 과정 · 손상별 판정 기준 (11/20) */
+.detail-h { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 22px; letter-spacing: -0.3px; }
+.steps { list-style: none; margin: 10px 0 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.steps li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 16px; font-size: 14px; color: var(--ink2); }
+.steps li + li { border-top: 1px solid var(--line2); }
+.steps li span::before { content: "↓"; color: var(--muted); margin-right: 8px; }
+.steps li:first-child span::before { content: none; }
+.steps li b { flex: none; font-weight: 600; }
+.steps li.final { background: var(--gray); font-weight: 600; }
+.steps li.final span::before { content: "="; }
+.steps b.ok, table.detail td.ok { color: var(--ok); } .steps b.check, table.detail td.check { color: var(--check); }
+.steps b.repair, table.detail td.repair { color: var(--repair); } .steps b.undecided { color: var(--und); }
+table.detail td.rule { font-size: 13px; color: var(--sub); line-height: 1.5; }
+table.detail th, table.detail td { word-break: keep-all; }
+table.detail th:nth-child(-n+5), table.detail td:nth-child(1), table.detail td:nth-child(4), table.detail td:nth-child(5) { white-space: nowrap; }
