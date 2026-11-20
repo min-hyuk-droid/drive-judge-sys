@@ -38,7 +38,7 @@ function show(view) {
 }
 function setHead(title) {
   document.querySelector(".head").hidden = !title;   // 11/19: 질문 · 분석 단계에서는 왼쪽 큰 제목을 숨김 (오른쪽 카드와 겹침)
-  // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 뺌. 분석 시간은 'AI 분석 자세히' 에만 표시
+  // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 뺌. 분석 시간도 11/20 'AI 분석 자세히' 에서 뺌
   $("page-title").textContent = title;
 }
 function fail(msg) { $("error-msg").textContent = msg; show("error"); }
@@ -236,9 +236,7 @@ function renderResult() {
           <td>${it.conf.toFixed(2)} ${it.certain ? "" : "(낮음)"}</td><td>${esc(it.level)}</td></tr>`).join("")}</table>
         <button class="btn btn-line" id="part-btn" style="margin-top:14px">${showParts ? "부위 인식 영역 사진에서 숨기기" : "부위 인식 영역 사진에 표시"}</button>
         <p class="detail-note">부위 인식: ${state.shapes.parts.map((p) => esc(p.name_ko) + " " + p.conf.toFixed(2)).join(", ") || "없음"}</p>
-        <p class="detail-note">분석 시간: ${state.seconds}초 (CPU)</p>
         <p class="detail-note">운전자 답: ${answered.map(([k, v]) => esc(ANS_KO[k] || k) + " " + esc(VAL_KO[v] || v)).join(", ") || "없음"}</p>
-        <p class="detail-note">손상 찾기: 검출기 2개 앙상블 + 작은 손상 보정 · 부위: 부위 분할 모델 · 판정: 자동차관리법 시행규칙 [별표 15] 기반 규칙 (판정 모듈 v3)</p>
       </div></section>`;
   }
   $("left-result").innerHTML = L;
