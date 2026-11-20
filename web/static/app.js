@@ -186,10 +186,13 @@ function renderResult() {
   }
   const subs = [];
   if (r.level !== "운행 가능") subs.push(`<button id="save">결과 저장</button>`);
-  if (r.asks?.length && r.level !== "판정 불가") subs.push(`<button id="re-ask">${answered.length ? "답 바꾸기" : "질문에 답하기"}</button>`);
+  if (r.asks?.length) subs.push(`<button id="re-ask">${answered.length ? "답 바꾸기" : "질문에 답하기"}</button>`);
   if (r.level !== "판정 불가") subs.push(`<button id="again">다른 사진</button>`);
   if (subs.length) c += `<div class="sub-links">${subs.join("")}</div>`;
-  if (r.asks?.length && !answered.length && r.level !== "판정 불가") c += `<p class="fine">확인 질문에 답하면 판정이 더 정확해져요.</p>`;
+  // 11/20: 판정 불가여도 덜렁거림 · 틈 질문에 답할 수 있게 함 (답이 '예'면 수리 필요)
+  if (r.asks?.length && !answered.length) c += `<p class="fine">${r.level === "판정 불가"
+    ? "사진에 안 보여도 부품이 덜렁거리거나 차체와 틈이 벌어졌다면 '질문에 답하기'를 눌러 주세요."
+    : "확인 질문에 답하면 판정이 더 정확해져요."}</p>`;
   c += `<p class="fine">${esc(r.limit || "")}</p>`;
   $("view-result").innerHTML = c;
 

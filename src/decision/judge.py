@@ -173,9 +173,16 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     scaled = px2mm is not None or bool(mm_per_px)
     out = {"level": None, "items": [], "asks": [], "notes": [], "limit": LIMIT, "retake": False}
     if not dp:
+        # 11/20: 손상을 못 찾아도 '덜렁거림 · 틈' 답이 예면 수리 필요 (예전엔 답을 보기 전에 판정 불가로 끝나서 답이 무시됐음)
+        if answers.get("loose") is True:
+            out.update(level="수리 필요", by_answer=[ANS_SHORT["loose"]], reasons=["운전자 답: " + ASKS["loose"][0]],
+                       laws=[ANSWER_LAW["loose"]], basis=BASIS, warning=WARN_BY_ANSWER,
+                       summary="답해 주신 내용으로 보면 운행 전에 수리를 권해요.")
+            return out
         out.update(level=UNDECIDED, retake=True,
                    summary="손상을 찾지 못했어요. 손상이 없다는 뜻은 아니에요. 손상 부위가 화면 가운데에 크게 보이게 다시 찍어 주세요.")
-        out["asks"] = [{"id": "loose", "q": ASKS["loose"][0], "effect": ASKS["loose"][1]}]
+        if answers.get("loose") is None:
+            out["asks"] = [{"id": "loose", "q": ASKS["loose"][0], "effect": ASKS["loose"][1]}]
         return out
     lv_idx, need = 0, {"loose", "noise"}
     any_certain = False
