@@ -7,14 +7,14 @@
 
 > 비공개 저장소. 코드만 올린다. 데이터(CarDD · AI Hub 사진), 모델 가중치, 논문는 올리지 않고 따로 보관한다.
 
-## 지금 상태 (2026-11-19)
+## 지금 상태 (2026-11-20)
 
 | 구성 | 파일 | 결과 |
 |---|---|---|
-| 손상 탐지 | 검출기 2개 앙상블 + 작은 손상 보정 (`src/decision/run_photo.py`) | CarDD mask AP 55.3 |
-| 부위 인식 | `models/aihubpart_v8s_640_last.pt` | 손상→부위 88.3% · 묶음 90.5% (`docs/analysis/부위모델_사전등록.txt`) |
-| 손상 정도 평가 | `src/decision/judge.py` (v3) | 위험 오류(수리 필요→운행 가능) 200장 1/76 · 새 100장 2/35, 모두 이격 (`docs/analysis/판정정답_200장_절차.txt`) |
-| 웹 | `web/` | 사진 1장 → 질문 → 판정 · 근거 · 다음 행동 (`web/README.txt`) |
+| 손상 탐지 | 검출기 2개 앙상블 (YOLOv8s-seg) + 작은 손상 보정 (`src/decision/run_photo.py`) | CarDD mask AP 55.3 |
+| 부위 인식 | `models/aihubpart_v8s_640_last.pt` (YOLOv8s-seg) | 손상→부위 88.3% · 묶음 90.5% (`docs/analysis/부위모델_사전등록.txt`) |
+| 손상 정도 평가 | `src/decision/judge.py` (v4, 법령 대조 규칙 — 학습 모델 아님) | 새 100장 기준 위험 오류(수리 필요→운행 가능) 사진만 2/35 · 질문 답 반영 0/35, 사진만 위험 오류는 모두 이격 (`docs/analysis/판정정답_200장_절차.txt` 10절) |
+| 웹 | `web/` | 사진 1장 → 확인 질문 → 판정 · 법적 근거 · 다음에 할 일 · 정비소 지도 · 분석 자세히(판정 과정 · 적용 기준) (`web/README.txt`) |
 
 
 ## 웹 실행
