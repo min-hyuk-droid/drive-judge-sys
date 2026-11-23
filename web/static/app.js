@@ -14,11 +14,12 @@ const NEXT = {
 };
 const OPTS = {
   yesno: [["true", "예"], ["false", "아니오"], ["null", "모르겠음"]],
-  size: [["small", "신용카드보다 작음"], ["medium", "신용카드 ~ 축구공"], ["large", "축구공보다 큼"], ["null", "모르겠음"]],
+  // 11/23: 기준을 '가장 긴 길이' cm 로 명확히 (judge.py SMALL_CM 6 · HUGE_CM 22). 신용카드 짧은 변 5.4cm, 축구공 둘레 68~70cm → 지름 약 22cm
+  size: [["small", "6cm 이하<small>신용카드 짧은 변 정도</small>"], ["medium", "6 ~ 22cm"], ["large", "22cm 넘음<small>축구공 지름 정도</small>"], ["null", "모르겠음"]],
 };
 const ANS_KO = { loose: "덜렁거림", light: "라이트 이상", lamp_damage: "램프 손상", sharp: "날카로운 파손", plate: "번호판 손상",
                  tire: "타이어 옆면 손상", hood: "본넷 걸림 이상", door: "문 이상", size: "크기", noise: "소리", paint: "도장 벗겨짐" };
-const VAL_KO = { true: "예", false: "아니오", small: "작음", medium: "중간", large: "매우 큼" };
+const VAL_KO = { true: "예", false: "아니오", small: "6cm 이하", medium: "6 ~ 22cm", large: "22cm 넘음" };
 // 카카오맵 link/search 형식 — 2026-11-19 브라우저로 열어 '자동차 정비소' 검색 결과가 뜨는 것 확인
 const MAP_URL = (q) => "https://map.kakao.com/link/search/" + encodeURIComponent(q);
 // 페이지 안 지도: 구글지도 공유용 주소(output=embed, 키 불필요). 11/19 확인 — 카카오맵은 페이지 안에서 검색 결과가 안 나오고, 네이버지도는 X-Frame-Options: DENY
@@ -36,8 +37,10 @@ function show(view) {
   document.querySelectorAll("#steps span").forEach((s) => s.classList.toggle("on", +s.dataset.step === step));
   $("left-result").hidden = view !== "result";
 }
-function setHead(title) {
+function setHead(title, lead) {
   document.querySelector(".head").hidden = !title;   // 11/19: 질문 · 분석 단계에서는 왼쪽 큰 제목을 숨김 (오른쪽 카드와 겹침)
+  $("page-lead").hidden = typeof lead !== "string";   // 11/23: 첫 화면에만 한계 문구 (외관만 봄)
+  if (typeof lead === "string") $("page-lead").textContent = lead;
   // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 뺌. 분석 시간도 11/20 '분석 자세히' 에서 뺌
   $("page-title").textContent = title;
 }
@@ -274,7 +277,7 @@ function reset() {
   state = blank(); showParts = false;
   $("photo").hidden = true; $("drop-wrap").hidden = false; $("img").removeAttribute("src"); $("overlay").innerHTML = "";
   $("left-result").innerHTML = "";
-  setHead("사진 한 장으로 계속 타도 되는지 알려 드려요", ["손상 찾기", "부위 인식", "자동차 검사 기준 판정"]);
+  setHead("사진 한 장으로 계속 타도 되는지 알려 드려요", "외관 사진만 봐요. 차 안쪽 상태나 실제 주행 안전은 판단할 수 없어요.");
   show("idle");
   window.scrollTo({ top: 0 });
 }

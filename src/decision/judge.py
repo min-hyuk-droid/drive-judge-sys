@@ -74,7 +74,7 @@ ASKS = {"loose": ("범퍼나 부품이 덜렁거리거나 차체와 틈이 벌�
         "tire": ("타이어 옆면이 찢어지거나 부풀어 오른 곳이 있나요?", "예 → 수리 필요 (법 기준: 타이어에 갈라지거나 금이 간 손상이 없어야 함)"),
         "hood": ("본넷(보닛)이 제대로 닫히지 않거나 들떠 있나요?", "예 → 수리 필요 (법 기준: 견고한 후드걸쇠장치)"),
         "door": ("문이 잘 안 열리거나 안 닫히나요?", "예 → 수리 필요"),
-        "size": ("가장 큰 손상의 크기는 어느 정도인가요? (신용카드보다 작음 / 신용카드 ~ 축구공 / 축구공보다 큼)", "크기로 판정"),
+        "size": ("가장 큰 손상의 가장 긴 길이는 어느 정도인가요?", "크기로 판정"),
         "noise": ("주행 중 덜컹거리거나 바람 소리가 나나요?", "예 → 점검 권장 이상"),
 }
 # 11/20: 운전자 답으로 판정이 올라갔을 때 카드에 보여 줄 짧은 문구
@@ -121,7 +121,7 @@ def size_of(cm, answer):
     return answer if answer in SIZES else None
 
 
-SIZE_ANS = {"small": "신용카드보다 작음", "medium": "신용카드 ~ 축구공", "large": "축구공보다 큼"}
+SIZE_ANS = {"small": "6cm 이하", "medium": "6 ~ 22cm", "large": "22cm 넘음"}   # 11/23: 웹 크기 보기와 같은 cm 기준
 
 
 def damage_rule(cls, part, panels, size):
@@ -155,9 +155,7 @@ def damage_rule(cls, part, panels, size):
             return "찌그러짐 %s → %s" % (sz, "점검 권장" if size == "medium" else "운행 가능")
         return "크기 답이 없는 찌그러짐 → 점검 권장"
     if cls == "scratch":
-        if size == "large":
-            return "긁힘 %s → 점검 권장" % sz
-        return "긁힘은 운행 가능"
+        return "긁힘은 크기와 상관없이 운행 가능"
     return "종류를 정하지 못한 손상 → 점검 권장"
 
 
@@ -201,8 +199,8 @@ def damage_level(cls, part, panels, size, lamp_big, photo_size=None):
         return "점검 권장", "사진상 %s 크기의 찌그러짐 발견" % SIZE_PHOTO_KO.get(photo_size, "중간") + w, None
     if cls == "scratch":
         # 11/19 v3: 부위를 몰라도 긁힘은 운행 가능 (램프 위인지는 램프 질문으로 확인)
-        if size == "large":
-            return "점검 권장", "아주 넓은 긁힘" + w, None
+        # 11/23: 크기와 상관없이 운행 가능. 긁힘으로 운행을 막는 조문 없음 (법령근거_정리 2절) + 현업 자문 '하단 스크래치는 타도 됨'.
+        #        예전 '아주 넓은 긁힘 → 점검 권장' 은 찌그러짐용 22cm 기준을 같이 쓴 것이라 근거가 없었음
         return "운행 가능", "긁힘" + w, None
     return "점검 권장", "알 수 없는 손상", None
 
@@ -235,7 +233,7 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
         cm = length_cm(p["mask"], px2mm, mm_per_px) if scaled else None
         size = size_of(cm, answers.get("size"))
         is_lamp = p["cls"] == "lamp broken" or g == "램프"
-        if not is_lamp and p["cls"] in ("dent", "crack", "scratch") and size is None and g not in ("미러", "휠"):
+        if not is_lamp and p["cls"] in ("dent", "crack") and size is None and g not in ("미러", "휠"):   # 11/23: 긁힘은 크기로 판정 안 함 → 크기 질문 안 함
             need.add("size")
         photo_size = ("small" if dm.mean() < PHOTO_SMALL else "large" if dm.mean() >= PHOTO_LARGE else "medium") if p["cls"] == "dent" else None
         lvl, why, law = damage_level(p["cls"], part, panels, size, None, photo_size)
@@ -277,13 +275,22 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     reasons = [it["why"] for it in out["items"] if LEVELS.index(it["level"]) == lv_idx]
     # 11/20: 판정 과정 ('분석 자세히') — 손상별 판정 → 여러 개 · 긴 긁힘 → 운전자 답 순서로 판정이 정해진 길
     steps = [{"t": "손상 %d곳 중 가장 심한 판정" % len(out["items"]), "lv": LEVELS[lv_idx]}]
+    # 11/23: 크기 답 때문에 손상 판정이 올라갔으면 그것도 '운전자 답' 으로 보여 줌 (예전엔 카드에 이유가 안 보였음)
+    size_raise = None
+    if answers.get("size") in SIZES and not scaled:
+        base = judge(dp, parts, width, height, answers={k: v for k, v in answers.items() if k != "size"})
+        b0 = base["steps"][0]["lv"]
+        if lv_idx > LEVELS.index(b0):
+            size_raise = ("가장 긴 길이 " + SIZE_ANS[answers["size"]], lv_idx)
+            steps = [{"t": steps[0]["t"], "lv": b0}, {"t": "운전자 답: " + size_raise[0], "lv": LEVELS[lv_idx]}]
     # 여러 개: 확신 넘는 찌그러짐 · 긁힘이 MANY 개 이상이면 최소 점검 권장
     n_many = sum(1 for it in out["items"] if it["certain"] and it["type"] in ("dent", "scratch"))
     if n_many >= MANY and lv_idx < 1:
         lv_idx = 1; reasons = ["찌그러짐 · 긁힘이 여러 개 (%d개)" % n_many]
         steps.append({"t": "확실한 찌그러짐 · 긁힘이 %d개 (%d개 이상이면 점검 권장)" % (n_many, MANY), "lv": LEVELS[1]})
     # 긴 긁힘 (축척 있을 때만)
-    long_sc = [it for it in out["items"] if it["type"] == "scratch" and it["length_cm"] and it["length_cm"] > SCRATCH_LONG_CM]
+    # 11/23: 긁힘은 크기와 상관없이 운행 가능으로 바꾸면서 끔 (웹은 카드 축척을 안 써서 원래도 안 쓰이던 규칙)
+    long_sc = []
     if long_sc and lv_idx < 1:
         lv_idx = 1; reasons = ["긴 긁힘 (%.0fcm, 30cm 넘음)" % max(it["length_cm"] for it in long_sc)]
         steps.append({"t": "긴 긁힘 %.0fcm (30cm 넘으면 점검 권장)" % max(it["length_cm"] for it in long_sc), "lv": LEVELS[1]})
@@ -302,6 +309,8 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     # 11/20: 운전자 답 때문에 판정이 올라갔으면 그 답을 카드에 보여 주고, 요약 · 경고 문구도 답 기준으로 바꿈
     #        (사진 손상 개수 상자는 사진 결과만 세므로, 이게 없으면 '수리 필요 0곳' 인데 판정은 수리 필요로 보임)
     by_answer = [ANS_SHORT[k] for k, lvl in ans_lv if answers.get(k) is True and lvl == lv_idx] if lv_idx > photo_idx else []
+    if size_raise and size_raise[1] == lv_idx:
+        by_answer = [size_raise[0]] + by_answer
     out["by_answer"] = by_answer
     out["warning"] = (WARN_BY_ANSWER if by_answer else WARN_UNSURE) if not any_certain else None
     out["steps"] = steps
