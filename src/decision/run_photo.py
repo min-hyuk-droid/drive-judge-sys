@@ -130,6 +130,27 @@ def to_decide_preds(img, preds):   # 유형별 표시 문턱값(decide.TH_OUT) �
     return out
 
 
+def dedup_dp(dp, frac=0.5):
+    """11/23 같은 손상 중복 제거: 같은 유형 마스크끼리 작은 쪽의 frac 이상이 겹치면 확신 높은 것 하나만 남김.
+    앙상블은 상자 IoU 0.55 로만 묶어서, 한쪽 마스크가 다른 쪽을 거의 덮는데도 상자 모양이 달라 두 개로 남는 경우가 있었음.
+    정답 300장에서 검출 1,115개 중 306개가 이 중복 · 판정은 사진만 · 운전자 답 두 조건 모두 0장 바뀜 (화면 표시 · 개수만 바뀜).
+    frac 0.5 는 미리 정한 값 (바꿔 보지 않음)."""
+    order = sorted(range(len(dp)), key=lambda i: -dp[i]["conf"])
+    keep, masks = [], {}
+    for i in order:
+        mi = mu.decode(dp[i]["mask"]).astype(bool); ai = int(mi.sum())
+        dup = False
+        for k in keep:
+            if dp[k]["cls"] != dp[i]["cls"]:
+                continue
+            inter = int((mi & masks[k]).sum())
+            if ai and inter / min(ai, int(masks[k].sum())) >= frac:
+                dup = True; break
+        if not dup:
+            keep.append(i); masks[i] = mi
+    return [dp[i] for i in sorted(keep)]
+
+
 def find_card(img):
     """카드 모서리 → (px2mm 호모그래피, 카드 폭 / 사진 폭, 모서리). 못 찾으면 (None, None, None)."""
     from ultralytics import YOLO

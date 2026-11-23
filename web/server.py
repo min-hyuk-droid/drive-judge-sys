@@ -48,6 +48,7 @@ def analyze(img):
         if rp.REFINE:
             preds = rp.refine_small(img, preds)
         dp = rp.to_decide_preds(img, preds)
+        dp = rp.dedup_dp(dp)               # 11/23 같은 손상이 두 번 잡힌 것 하나로 (판정 영향 없음, run_photo.dedup_dp)
         parts = J.part_preds(img)
     H, W = img.shape[:2]
     sid = uuid.uuid4().hex[:12]

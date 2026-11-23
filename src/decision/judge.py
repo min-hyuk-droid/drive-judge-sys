@@ -39,7 +39,7 @@ PART_CONF, LAMP_CONF, LAMP_FRAC = 0.25, 0.10, 0.10
 SMALL_CM, HUGE_CM = 6.0, 22.0       # 작음 ≤ 6cm (decide.SIZE_LIMIT_CM dent) · 매우 큼 > 22cm (축구공)
 SCRATCH_LONG_CM = 30.0              # 긴 긁힘 (decide.SIZE_LIMIT_CM scratch, 실무 기준선)
 LAMP_BIG_FRAC = 0.25                # (11/19 이후 판정에 안 씀 — 램프는 크기 무관 수리 필요. 출력 lamp_frac 참고용)
-MANY = 3                            # 확신 넘는 찌그러짐 · 긁힘이 3개 이상이면 '여러 개' → 점검 권장 (정하고 씀)
+MANY = 3                            # 확신 넘는 찌그러짐 · 긁힘이 3개 이상이면 '여러 개' → 점검 권장 (정하고 씀). 11/23 v6: 찌그러짐이 1개 이상일 때만
 MULTI_FRAC = 0.20                   # 한 찌그러짐이 패널 2개 이상을 각각 20% 넘게 덮으면 최소 점검 권장
 SIZES = ["small", "medium", "large"]
 SIZE_KO = {"small": "작음", "medium": "중간", "large": "매우 큼"}
@@ -284,8 +284,10 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
             size_raise = ("가장 긴 길이 " + SIZE_ANS[answers["size"]], lv_idx)
             steps = [{"t": steps[0]["t"], "lv": b0}, {"t": "운전자 답: " + size_raise[0], "lv": LEVELS[lv_idx]}]
     # 여러 개: 확신 넘는 찌그러짐 · 긁힘이 MANY 개 이상이면 최소 점검 권장
+    # 11/23 v6: 긁힘만 여러 개면 운행 가능 그대로 (긁힘은 크기 · 개수와 상관없이 운행 가능). 확실한 찌그러짐이 하나라도 있을 때만 적용
     n_many = sum(1 for it in out["items"] if it["certain"] and it["type"] in ("dent", "scratch"))
-    if n_many >= MANY and lv_idx < 1:
+    n_dent = sum(1 for it in out["items"] if it["certain"] and it["type"] == "dent")
+    if n_many >= MANY and n_dent >= 1 and lv_idx < 1:
         lv_idx = 1; reasons = ["찌그러짐 · 긁힘이 여러 개 (%d개)" % n_many]
         steps.append({"t": "확실한 찌그러짐 · 긁힘이 %d개 (%d개 이상이면 점검 권장)" % (n_many, MANY), "lv": LEVELS[1]})
     # 긴 긁힘 (축척 있을 때만)
