@@ -2,6 +2,10 @@
 """운행 판정 모듈 — 사진 한 장 (+ 운전자 답) → 운행 가능 / 점검 권장 / 수리 필요 / 판정 불가
 
 기준 문서  docs/analysis/판정규칙_정의서_초안.txt (11/19 결정 반영). 숫자는 정답 200장을 보기 전에 정함.
+변경      v8 (11/27): 6cm · 22cm 는 근거 없이 정한 값이라 모두 삭제. 크기 질문 없음, 찌그러짐 '접힘 · 패임 없음' 답이면 운행 가능,
+          '22cm 넘음 → 수리 필요' (찌그러짐 · 깨짐) 없앰. v7 = judge_백업_1127_v7.py
+변경      v7 (11/27, 결정 · 근거 docs/analysis/법령근거_정리.txt 5절): 찌그러짐 6cm 기준 → '접힘 · 깊은 패임' 질문 (금감원 2019 경미손상 유형 ③),
+          깨짐에 '구멍 · 찢어짐' 질문 추가 (예 → 수리 필요, 금감원 2016), 긁힘에 '철판 드러나면 빨리 도색' 안내 (기아 사용자 매뉴얼). v6 = judge_백업_1127_v6.py
 변경      v4 (11/19, 법령 대조): 휠 찌그러짐 → 수리 필요 (자동차규칙 제12조②). 법령 근거 질문 추가 — 날카로움(제19조⑥) · 번호판(자동차관리법 제10조) ·
           타이어 옆면(제12조②) · 본넷 걸쇠(제21조). '소리' 질문은 운행 가능일 때만. v3 = judge_백업_1119_v3.py
 변경      v3 (11/19, 정답 200장 평가 후): 부위 모르는 긁힘 · 찌그러짐도 크기로 판정 + 램프 질문, 확신 낮은 가벼운 손상만이면 운행 가능 + 안내.
@@ -10,13 +14,14 @@
           안전 쪽: '운행 가능' 은 모든 손상이 경미하고 · 부위를 알고 · 확신 문턱값(decide.TH_REVIEW)을 넘는 손상이 있을 때만.
           '수리 필요' 는 확신 문턱값을 넘는 손상으로만. 확신 낮은 심한 손상은 '점검 권장 + 확인 필요' (운행 가능으로는 안 내림).
           여러 손상이면 가장 심한 판정. 손상을 못 찾으면 판정 불가(다시 찍기).
-크기      3단계: 작음 ≤ 6cm (실무 기준선, 카드 크기) / 중간 / 매우 큼 > 22cm (축구공 지름 약 22cm — 사용자 기준 '축구공만 한')
+크기      11/27 v7: 찌그러짐은 '접힘 · 깊은 패임' 답 + '22cm 넘음' 여부로 판정 (6cm 기준은 안 씀). 매우 큼 > 22cm (축구공 지름 약 22cm)
+          (v6 까지: 작음 ≤ 6cm / 중간 / 매우 큼 3단계)
           카드 축척이 있으면 최대 길이 cm (decide.length_cm, ±50%). 없으면 운전자 답 size = small / medium / large.
           램프는 크기와 상관없이 손상이 있으면 수리 필요 (11/19, 법 기준).
 부위      부위 모델 + 램프 보완 규칙 + 묶음 대체 (부위모델_사전등록.txt).
 입력      judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=None, answers=None)
           dp = [{"cls", "conf", "mask"(RLE)}], parts = [(부위, 신뢰도, HxW bool)]
-          answers: loose · light · lamp_damage · sharp · plate · tire · hood · door · noise = True/False/None (paint 는 11/19 뺌), size = "small"/"medium"/"large"/None
+          answers: loose · light · lamp_damage · sharp · hole · plate · tire · hood · door · fold · noise = True/False/None (paint 는 11/19 뺌), size = "small"/"medium"/"large"/None
 출력      dict (웹에 그대로 보냄)
 """
 import os, sys
@@ -41,7 +46,7 @@ SCRATCH_LONG_CM = 30.0              # 긴 긁힘 (decide.SIZE_LIMIT_CM scratch, 
 LAMP_BIG_FRAC = 0.25                # (11/19 이후 판정에 안 씀 — 램프는 크기 무관 수리 필요. 출력 lamp_frac 참고용)
 MANY = 3                            # 확신 넘는 찌그러짐 · 긁힘이 3개 이상이면 '여러 개' → 점검 권장 (정하고 씀). 11/23 v6: 찌그러짐이 1개 이상일 때만
 MULTI_FRAC = 0.20                   # 한 찌그러짐이 패널 2개 이상을 각각 20% 넘게 덮으면 최소 점검 권장
-SIZES = ["small", "medium", "large"]
+SIZES = ["small", "medium", "large"]   # 11/27 v7: 찌그러짐 판정에는 'large(22cm 넘음)' 인지만 씀. small · medium 은 둘 다 '22cm 이하' (웹 보기도 2개)
 SIZE_KO = {"small": "작음", "medium": "중간", "large": "매우 큼"}
 # 사진상 크기 (문구 전용): 찌그러짐 면적이 사진의 3% 미만 작은 · 12% 이상 큰. 정답 300장의 사용자 크기 체크와 54% 일치 (11/19) → 판정에는 안 씀
 PHOTO_SMALL, PHOTO_LARGE = 0.03, 0.12
@@ -64,8 +69,16 @@ LAW.update({
     "plate": "자동차관리법 제10조 ③④⑤: 등록번호판이 떨어지거나 알아보기 어렵게 된 경우 다시 부착해야 하며, 그런 자동차는 운행하지 못함",
     "hood": "자동차규칙 제21조: 자동차의 후드에는 견고한 후드걸쇠장치를 설치해야 함",
     "door": "자동차규칙 제29조 ④: 승강구 잠금장치는 잠긴 상태에서 바깥쪽 문걸쇠로 열리지 않아야 함"})
+# 11/27 v7 — 법령 조문이 아닌 근거 (2026-11-27 원문 확인, docs/analysis/법령근거_정리.txt 5절). 화면 '기준' 줄에 보이되,
+#            이것만으로 수리 필요가 되면 운행 금지 법 조문(BASIS)은 보여 주지 않음 (법 위반이라고 말할 근거가 없으므로)
+REF = {"hole": "금융감독원 경미손상 수리기준 (2016): 범퍼에 구멍이 나거나 찢어진 경우는 기능상 · 안전상 문제가 있는 손상으로 봄 (법령 조문 아님)"}
+# 11/27: 결과 카드 안내 문구에는 출처를 쓰지 않고, 출처는 note_refs 로 따로 내서 '분석 자세히' 에만 보여 줌
+NOTE_FOLD_OK = "접힘이나 깊은 패임이 없는 가벼운 찍힘은 차량안전에 지장이 없는 손상으로 봐요."
+NOTE_SCRATCH = "긁힌 곳에 철판(금속)이 드러나 보이면 녹이 빨리 번질 수 있어요. 운행은 괜찮지만 빨리 도색하는 게 좋아요."
+NOTE_REF = {NOTE_FOLD_OK: "가벼운 찍힘 안내: 금융감독원 보도자료 (2019.1.21) 경미손상 유형 ③ '긁힘, 찍힘 등으로 소재의 일부 손상(꺽임, 패임 없음)', 차량안전에 지장이 없는 외장부품 손상",
+            NOTE_SCRATCH: "도색 안내: 기아 사용자 매뉴얼 '외장 손질', 노출된 금속 표면은 빨리 녹슬어 차의 표면이 크게 손상될 수 있음"}
 ANSWER_LAW = {"loose": LAW["loose"], "light": LAW["lamp"], "lamp_damage": LAW["lamp"], "sharp": LAW["sharp"],
-              "plate": LAW["plate"], "tire": LAW["tire"], "hood": LAW["hood"], "door": LAW["door"]}
+              "plate": LAW["plate"], "tire": LAW["tire"], "hood": LAW["hood"], "door": LAW["door"], "hole": REF["hole"]}
 ASKS = {"loose": ("범퍼나 부품이 덜렁거리거나 차체와 틈이 벌어졌나요?", "예 → 수리 필요"),
         "light": ("라이트 · 방향지시등 · 브레이크등이 켜지지 않나요?", "예 → 수리 필요"),
         "lamp_damage": ("라이트 덮개에 금 · 깨짐 · 긁힘이 있나요? (작아도 해당)", "예 → 수리 필요 (법 기준: 등화장치는 손상이 없어야 함)"),
@@ -74,7 +87,10 @@ ASKS = {"loose": ("범퍼나 부품이 덜렁거리거나 차체와 틈이 벌�
         "tire": ("타이어 옆면이 찢어지거나 부풀어 오른 곳이 있나요?", "예 → 수리 필요 (법 기준: 타이어에 갈라지거나 금이 간 손상이 없어야 함)"),
         "hood": ("본넷(보닛)이 제대로 닫히지 않거나 들떠 있나요?", "예 → 수리 필요 (법 기준: 견고한 후드걸쇠장치)"),
         "door": ("문이 잘 안 열리거나 안 닫히나요?", "예 → 수리 필요"),
-        "size": ("가장 큰 손상의 가장 긴 길이는 어느 정도인가요?", "크기로 판정"),
+        # 11/27 v7: 금감원 2016 '구멍이 나거나 찢어진 경우 기능상 · 안전상 문제' / 2019 유형 ③ '꺽임, 패임 없음' 이 경미손상
+        "hole": ("깨진 곳에 구멍이 뚫리거나 찢어진 데가 있나요?", "예 → 수리 필요 (구멍 · 찢어짐은 충격 흡수 기능에 문제가 있는 손상)"),
+        "fold": ("찌그러진 곳이 접혀 꺾였거나 깊게 패였나요?", "예 → 점검 권장 / 아니오 → 운행 가능"),
+        "size": ("가장 큰 찌그러짐이나 깨짐이 축구공(지름 약 22cm)보다 큰가요?", "22cm 넘으면 수리 필요"),
         "noise": ("주행 중 덜컹거리거나 바람 소리가 나나요?", "예 → 점검 권장 이상"),
 }
 # 11/20: 운전자 답으로 판정이 올라갔을 때 카드에 보여 줄 짧은 문구
@@ -82,7 +98,7 @@ ANS_SHORT = {"loose": "부품이 덜렁거리거나 차체와 틈이 벌어짐",
              "lamp_damage": "라이트 덮개에 금 · 깨짐 · 긁힘이 있음", "sharp": "깨진 부분이 날카롭거나 튀어나옴",
              "plate": "번호판이 떨어졌거나 알아보기 어려움", "tire": "타이어 옆면이 찢어지거나 부풀어 오름",
              "hood": "본넷이 제대로 닫히지 않거나 들떠 있음", "door": "문이 잘 안 열리거나 안 닫힘",
-             "noise": "주행 중 덜컹거리거나 바람 소리가 남"}
+             "hole": "깨진 곳에 구멍이 뚫리거나 찢어짐", "noise": "주행 중 덜컹거리거나 바람 소리가 남"}
 WARN_BY_ANSWER = "사진에서는 확실한 손상을 찾지 못했지만, 답해 주신 내용 기준으로 판정했어요."
 # 11/20: 위치를 맞게 찾았는데 확신만 낮은 사고 사진(310장 중 71장)에서도 틀린 말이 안 되게 바꿈 (사용자 선택 4번)
 WARN_UNSURE = ("표시된 곳이 실제 손상이 맞는지 확인해 주세요. "
@@ -121,10 +137,11 @@ def size_of(cm, answer):
     return answer if answer in SIZES else None
 
 
-SIZE_ANS = {"small": "6cm 이하", "medium": "6 ~ 22cm", "large": "22cm 넘음"}   # 11/23: 웹 크기 보기와 같은 cm 기준
+SIZE_ANS = {"small": "22cm 이하", "medium": "22cm 이하", "large": "22cm 넘음"}   # 11/27 v7: 웹 크기 보기 2개 (22cm 이하 / 넘음)
+FOLD_ANS = {True: "접힘 · 깊은 패임 있음", False: "접힘 · 깊은 패임 없음"}
 
 
-def damage_rule(cls, part, panels, size):
+def damage_rule(cls, part, panels, size, fold=None):
     """11/20: '분석 자세히' 의 '적용 기준' 문구 — damage_level 과 같은 분기 순서 (판정에는 안 씀)."""
     g = GROUP.get(part)
     sz = "크기 '%s'" % SIZE_ANS[size] if size in SIZE_ANS else None
@@ -141,27 +158,26 @@ def damage_rule(cls, part, panels, size):
             return "철판(패널)이 찢어지면 수리 필요"
         if g == "휠":
             return "휠 균열은 수리 필요"
-        if size == "large":
-            return "깨짐 · 금이 %s → 수리 필요" % sz
-        return "깨짐 · 금은 점검 권장"
+        return "깨짐 · 금은 점검 권장 (구멍 · 찢어짐 · 날카로움 답이 예면 수리 필요)"
     if cls == "dent":
         if g == "휠":
             return "휠 찌그러짐은 수리 필요"
-        if size == "large":
-            return "찌그러짐 %s → 수리 필요" % sz
         if len(panels) >= 2:
             return "두 부위 이상에 걸친 찌그러짐 → 점검 권장"
-        if size in ("medium", "small"):
-            return "찌그러짐 %s → %s" % (sz, "점검 권장" if size == "medium" else "운행 가능")
-        return "크기 답이 없는 찌그러짐 → 점검 권장"
+        if fold is True:       # 11/27 v7: 6cm 크기 대신 접힘 · 깊은 패임 (금감원 2019 경미손상 유형 ③)
+            return "찌그러짐 %s → 점검 권장" % FOLD_ANS[True]
+        if fold is False:
+            return "찌그러짐 %s → 운행 가능 (경미손상)" % FOLD_ANS[False]
+        return "접힘 · 패임 답이 없는 찌그러짐 → 점검 권장"
     if cls == "scratch":
         return "긁힘은 크기와 상관없이 운행 가능"
     return "종류를 정하지 못한 손상 → 점검 권장"
 
 
-def damage_level(cls, part, panels, size, lamp_big, photo_size=None):
+def damage_level(cls, part, panels, size, lamp_big, photo_size=None, fold=None):
     """손상 하나 → (판정, 이유, 근거). size ∈ small/medium/large/None (판정용: 카드 cm 또는 운전자 답),
-    photo_size = 사진 속 면적으로 본 크기 (문구에만 씀 — 찍은 거리에 따라 달라서 판정에는 안 씀)."""
+    photo_size = 사진 속 면적으로 본 크기 (문구에만 씀 — 찍은 거리에 따라 달라서 판정에는 안 씀),
+    fold = 운전자 답 '접혀 꺾였거나 깊게 패였나요?' True/False/None (11/27 v7, 찌그러짐만)."""
     g = GROUP.get(part)
     where = PART_KO.get(part, "")
     w = " (%s)" % where if where else ""     # 11/19: 부위를 모르면 '부위 모름' 을 화면에 쓰지 않음
@@ -179,23 +195,23 @@ def damage_level(cls, part, panels, size, lamp_big, photo_size=None):
             return "수리 필요", "철판이 찢어짐 (날카로운 부분 가능)", LAW["sharp"]
         if g == "휠":
             return "수리 필요", "휠 균열 (공기 빠짐 위험)", LAW["wheel"]
-        if size == "large":
-            return "수리 필요", "범퍼 크게 깨짐" if g == "범퍼" else "크게 깨짐", LAW["sharp"]
+        # 11/27 v8: '22cm 넘으면 수리 필요' 삭제 — 22cm 는 근거 없이 우리가 정한 값. 심한 깨짐은 구멍 · 찢어짐 · 날카로움 질문으로 올림
         return "점검 권장", "범퍼 깨짐 · 금" if g == "범퍼" else "깨짐 · 금", None
     if cls == "dent":
         if g == "휠":
             # 11/19 v4: 자동차규칙 제12조 ② (주행장치 각부 손상 금지) — 점검 권장 → 수리 필요
             return "수리 필요", "휠 · 타이어 찌그러짐", LAW["wheel"]
-        # 11/19 v3: 부위를 몰라도 크기로 판정 (램프 위인지는 램프 질문으로 확인)
-        if size == "large":
-            return "수리 필요", "매우 큰 크기의 찌그러짐 발견" + w, LAW["deform"]
+        # 11/27 v8: '22cm 넘으면 수리 필요' 삭제 — 22cm 는 근거 없이 우리가 정한 값 (6cm 는 v7 에서 삭제)
         if len(panels) >= 2:
             return "점검 권장", "여러 부위(%s)에 걸친 찌그러짐" % " · ".join(PART_KO[p] for p in panels), None
-        if size == "medium":
-            return "점검 권장", "중간 크기의 찌그러짐 발견" + w, None
-        if size == "small":
-            return "운행 가능", "작은 크기의 찌그러짐 발견" + w, None
-        # 11/19: '크기를 모름' 대신 사진상 크기로 씀 (판정은 그대로 점검 권장 — 크기 질문 답 · 카드가 있어야 크기로 판정)
+        # 11/27 v7: 6cm 크기 기준 대신 접힘 · 깊은 패임으로 나눔.
+        #   근거 금감원 2019.1.21 보도자료 — 경미손상 유형 ③ '긁힘, 찍힘 등으로 도어 소재의 일부 손상(꺽임, 패임 없음)' = 차량안전에 지장이 없는 손상
+        #   v8: 크기 질문을 없앴으므로 '아니오' 답만으로 운행 가능
+        if fold is True:
+            return "점검 권장", "접히거나 깊게 패인 찌그러짐" + w, None
+        if fold is False:
+            return "운행 가능", "가벼운 찍힘 (접힘 · 깊은 패임 없음)" + w, None
+        # 11/19: '크기를 모름' 대신 사진상 크기로 씀 (판정은 그대로 점검 권장 — 11/27 v7: 접힘 · 패임 답이 있어야 운행 가능으로 내림)
         return "점검 권장", "사진상 %s 크기의 찌그러짐 발견" % SIZE_PHOTO_KO.get(photo_size, "중간") + w, None
     if cls == "scratch":
         # 11/19 v3: 부위를 몰라도 긁힘은 운행 가능 (램프 위인지는 램프 질문으로 확인)
@@ -231,13 +247,14 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
         part, panels, lamp_frac = part_of(dm, parts)
         g = GROUP.get(part)
         cm = length_cm(p["mask"], px2mm, mm_per_px) if scaled else None
-        size = size_of(cm, answers.get("size"))
+        size = None                      # 11/27 v8: 6cm · 22cm 크기 기준 모두 삭제 → 크기로 판정하지 않고 크기 질문도 안 함 (cm 는 출력 참고용)
         is_lamp = p["cls"] == "lamp broken" or g == "램프"
-        if not is_lamp and p["cls"] in ("dent", "crack") and size is None and g not in ("미러", "휠"):   # 11/23: 긁힘은 크기로 판정 안 함 → 크기 질문 안 함
-            need.add("size")
         photo_size = ("small" if dm.mean() < PHOTO_SMALL else "large" if dm.mean() >= PHOTO_LARGE else "medium") if p["cls"] == "dent" else None
-        lvl, why, law = damage_level(p["cls"], part, panels, size, None, photo_size)
-        rule = damage_rule(p["cls"], part, panels, size)
+        fold = answers.get("fold") if p["cls"] == "dent" else None
+        if not is_lamp and p["cls"] == "dent" and fold is None and g not in ("미러", "휠"):
+            need.add("fold")                # 11/27 v7: 찌그러짐은 접힘 · 깊은 패임으로 운행 가능 / 점검 권장을 나눔
+        lvl, why, law = damage_level(p["cls"], part, panels, size, None, photo_size, fold)
+        rule = damage_rule(p["cls"], part, panels, size, fold)
         if law:
             rule += " · " + law.split(":")[0]
         certain = bool(p["conf"] >= TH_REVIEW.get(p["cls"], 0.6))
@@ -256,6 +273,11 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
         # 11/19 v4 — 법령 근거가 있는 질문 (사진으로 못 보는 것)
         if p["cls"] == "crack" and lvl != "수리 필요":
             need.add("sharp")               # 자동차규칙 제19조 ⑥
+            need.add("hole")                # 11/27 v7: 금감원 2016 (구멍 · 찢어짐 = 기능상 · 안전상 문제)
+        if p["cls"] == "scratch" and NOTE_SCRATCH not in out["notes"]:
+            out["notes"].append(NOTE_SCRATCH)   # 11/27 v7: 기아 사용자 매뉴얼 '노출된 금속 표면은 빨리 녹슬어'
+        if p["cls"] == "dent" and fold is False and lvl == "운행 가능" and NOTE_FOLD_OK not in out["notes"]:
+            out["notes"].append(NOTE_FOLD_OK)
         if g == "범퍼":
             need.add("plate")               # 자동차관리법 제10조
         if g == "휠" or p["cls"] == "tire flat":
@@ -276,8 +298,8 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     # 11/20: 판정 과정 ('분석 자세히') — 손상별 판정 → 여러 개 · 긴 긁힘 → 운전자 답 순서로 판정이 정해진 길
     steps = [{"t": "손상 %d곳 중 가장 심한 판정" % len(out["items"]), "lv": LEVELS[lv_idx]}]
     # 11/23: 크기 답 때문에 손상 판정이 올라갔으면 그것도 '운전자 답' 으로 보여 줌 (예전엔 카드에 이유가 안 보였음)
-    size_raise = None
-    if answers.get("size") in SIZES and not scaled:
+    size_raise = None                # 11/27 v8: 크기 질문 없음 → 아래는 안 쓰임
+    if False and answers.get("size") in SIZES and not scaled:
         base = judge(dp, parts, width, height, answers={k: v for k, v in answers.items() if k != "size"})
         b0 = base["steps"][0]["lv"]
         if lv_idx > LEVELS.index(b0):
@@ -300,7 +322,7 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     #        거절 방식은 진짜 사고 사진을 너무 많이 걸러서 안 씀 — results/experiments/input_gate_eval.json
     #        (예전 v3 의 '가벼운 손상만 · 확신 낮음' 안내도 이 경고로 합침)
     photo_idx = lv_idx              # 11/20: 사진만으로 낸 판정 (운전자 답 반영 전)
-    ans_lv = (("loose", 2), ("light", 2), ("lamp_damage", 2), ("sharp", 2), ("plate", 2), ("tire", 2), ("hood", 2),
+    ans_lv = (("loose", 2), ("light", 2), ("lamp_damage", 2), ("sharp", 2), ("hole", 2), ("plate", 2), ("tire", 2), ("hood", 2),
               ("door", 2), ("noise", 1))
     for k, lvl in ans_lv:
         if answers.get(k) is True and lvl > lv_idx:
@@ -316,14 +338,16 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     out["by_answer"] = by_answer
     out["warning"] = (WARN_BY_ANSWER if by_answer else WARN_UNSURE) if not any_certain else None
     out["steps"] = steps
+    out["note_refs"] = [NOTE_REF[n] for n in out["notes"] if n in NOTE_REF]
     out["level"] = LEVELS[lv_idx]
     out["reasons"] = list(dict.fromkeys(reasons))
     laws = {it["law"] for it in out["items"] if it["law"] and LEVELS.index(it["level"]) == lv_idx}
     if lv_idx == 2:
         laws |= {ANSWER_LAW[k] for k in ANSWER_LAW if answers.get(k) is True}
     out["laws"] = sorted(laws)
-    out["basis"] = BASIS if lv_idx == 2 else []
-    order = ["loose", "light", "lamp_damage", "sharp", "plate", "tire", "hood", "door", "size", "noise"]
+    # 11/27 v7: 운행 금지 법 조문은 법령 근거가 있는 수리 필요일 때만 (구멍 · 찢어짐 답만으로 수리 필요면 금감원 기준만 보여 줌)
+    out["basis"] = BASIS if lv_idx == 2 and (laws - set(REF.values())) else []
+    order = ["loose", "light", "lamp_damage", "sharp", "hole", "plate", "tire", "hood", "door", "fold", "noise"]   # v8: size 뺌
     # 수리 필요면 크기 · 소리 · 도장 질문은 판정을 못 바꾸므로 뺌. 11/19 v4: '소리' 는 법령 근거가 없고 점검 권장까지만 올리므로 운행 가능일 때만 물음
     # 11/19 v4: 이미 수리 필요면 어떤 답도 판정을 바꾸지 못하므로 질문 없이 바로 결과
     skip = set(ASKS) if lv_idx == 2 else ({"noise"} if lv_idx >= 1 else set())

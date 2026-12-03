@@ -14,12 +14,12 @@ const NEXT = {
 };
 const OPTS = {
   yesno: [["true", "예"], ["false", "아니오"], ["null", "모르겠음"]],
-  // 11/23: 기준을 '가장 긴 길이' cm 로 명확히 (judge.py SMALL_CM 6 · HUGE_CM 22). 신용카드 짧은 변 5.4cm, 축구공 둘레 68~70cm → 지름 약 22cm
-  size: [["small", "6cm 이하<small>신용카드 짧은 변 정도</small>"], ["medium", "6 ~ 22cm"], ["large", "22cm 넘음<small>축구공 지름 정도</small>"], ["null", "모르겠음"]],
+  // 11/27 v7: 6cm 기준을 빼고 '22cm 넘음' 여부만 물음 (찌그러짐 작고 큼은 접힘 · 패임 질문으로). 축구공 둘레 68~70cm → 지름 약 22cm
+  size: [["medium", "22cm 이하"], ["large", "22cm 넘음<small>축구공 지름보다 큼</small>"], ["null", "모르겠음"]],
 };
-const ANS_KO = { loose: "덜렁거림", light: "라이트 이상", lamp_damage: "램프 손상", sharp: "날카로운 파손", plate: "번호판 손상",
-                 tire: "타이어 옆면 손상", hood: "본넷 걸림 이상", door: "문 이상", size: "크기", noise: "소리", paint: "도장 벗겨짐" };
-const VAL_KO = { true: "예", false: "아니오", small: "6cm 이하", medium: "6 ~ 22cm", large: "22cm 넘음" };
+const ANS_KO = { loose: "덜렁거림", light: "라이트 이상", lamp_damage: "램프 손상", sharp: "날카로운 파손", hole: "구멍 · 찢어짐", plate: "번호판 손상",
+                 tire: "타이어 옆면 손상", hood: "본넷 걸림 이상", door: "문 이상", fold: "접힘 · 깊은 패임", size: "크기", noise: "소리", paint: "도장 벗겨짐" };
+const VAL_KO = { true: "예", false: "아니오", small: "22cm 이하", medium: "22cm 이하", large: "22cm 넘음" };
 // 카카오맵 link/search 형식 — 2026-11-19 브라우저로 열어 '자동차 정비소' 검색 결과가 뜨는 것 확인
 const MAP_URL = (q) => "https://map.kakao.com/link/search/" + encodeURIComponent(q);
 // 페이지 안 지도: 구글지도 공유용 주소(output=embed, 키 불필요). 11/19 확인 — 카카오맵은 페이지 안에서 검색 결과가 안 나오고, 네이버지도는 X-Frame-Options: DENY
@@ -225,7 +225,9 @@ function renderResult() {
   L += `<section class="block"><h2>다음에 할 일</h2><div class="graybox"><ul>${next.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>`;
   // 법적 근거 — 판정을 정한 손상의 조문 + 수리 필요일 때 운행 금지 조문 (docs/analysis/법령근거_정리.txt)
   if ((r.laws || []).length || (r.basis || []).length) {
-    L += `<section class="block"><h2>법적 근거<small>국가법령정보센터 원문 기준 · 참고용</small></h2><ul class="rows">`
+    // 11/27 v7: 금감원 기준(구멍 · 찢어짐)만 있을 때는 '법적 근거' 대신 '판정 근거' (법령 조문이 아니므로)
+    const lawOnly = !(r.laws || []).some((t) => t.startsWith("금융감독원")) || (r.basis || []).length;
+    L += `<section class="block"><h2>${lawOnly ? "법적 근거" : "판정 근거"}<small>${lawOnly ? "국가법령정보센터 원문 기준 · 참고용" : "공식 기준 원문 · 참고용"}</small></h2><ul class="rows">`
       + (r.laws || []).map((t) => `<li class="law-row"><span class="law-tag">기준</span><p>${esc(t)}</p></li>`).join("")
       + (r.basis || []).map((t) => `<li class="law-row"><span class="law-tag strong">운행</span><p>${esc(t)}</p></li>`).join("")
       + `</ul></section>`;
@@ -245,6 +247,7 @@ function renderResult() {
         <button class="btn btn-line" id="part-btn" style="margin-top:14px">${showParts ? "부위 인식 영역 사진에서 숨기기" : "부위 인식 영역 사진에 표시"}</button>
         <p class="detail-note">부위 인식: ${[...new Set(state.shapes.parts.map((p) => p.name_ko))].map(esc).join(", ") || "없음"}</p>
         <p class="detail-note">운전자 답: ${answered.map(([k, v]) => esc(ANS_KO[k] || k) + " " + esc(VAL_KO[v] || v)).join(", ") || "없음"}</p>
+        ${(r.note_refs || []).map((t) => `<p class="detail-note">${esc(t)}</p>`).join("")}
       </div></section>`;
   }
   $("left-result").innerHTML = L;
