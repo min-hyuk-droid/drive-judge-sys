@@ -197,3 +197,44 @@ table.detail th:nth-child(-n+5), table.detail td:nth-child(1), table.detail td:n
 .tips ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); line-height: 1.7; }
 .opts label { flex-direction: column; }
 .opts label small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+
+
+/* SAM 사용자 보정 편집기 (Colab 프로토타입을 웹으로 연결) */
+.photo-box #sam-canvas,
+.photo-box #sam-preview-overlay { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.photo-box #sam-canvas { cursor: crosshair; touch-action: none; z-index: 4; }
+.photo-box #sam-preview-overlay { z-index: 3; pointer-events: none; }
+#sam-preview-overlay polygon { fill: #ff9800; fill-opacity: .30; stroke: #ef7a00; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.dmg.manual { stroke-dasharray: 7 4; stroke-width: 3; }
+.sam-open { height: 38px; padding: 0 12px; font-size: 13px; border-color: var(--brand); color: var(--brand); }
+.sam-notice { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--brand-bg); color: var(--brand-ink); font-size: 13px; }
+.sam-modes { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.sam-mode { flex: 1 1 90px; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink2); cursor: pointer; font-size: 13px; }
+.sam-mode.active { border-color: var(--brand); color: var(--brand-ink); background: var(--brand-bg); font-weight: 700; }
+.sam-mode[data-sam-mode="pos"] { color: #078142; }
+.sam-mode[data-sam-mode="neg"] { color: #bb3030; }
+.sam-label { display: block; margin-top: 14px; font-size: 13px; font-weight: 600; }
+.sam-select { display: block; width: 100%; padding: 10px; border: 1px solid #d5d5d5; border-radius: 8px; background: #fff; color: var(--ink); margin-top: 5px; }
+.sam-actions { display: flex; gap: 8px; margin-top: 14px; }
+.sam-actions .btn { flex: 1; min-width: 0; padding: 4px; font-size: 13px; height: 40px; }
+.sam-hint { margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--gray); font-size: 13px; color: var(--ink2); }
+#sam-commit-btn:disabled, #sam-preview-btn:disabled { opacity: .5; cursor: not-allowed; }
+.sam-source { display: inline-block; padding: 1px 6px; margin-left: 4px; border-radius: 4px; color: var(--brand-ink); background: var(--brand-bg); font-size: 11px; vertical-align: 1px; }
+@media (max-width: 640px) {
+  .photo-bar { flex-wrap: wrap; gap: 10px; }
+  .sam-open { order: 1; width: 100%; }
+}
+@media print { #sam-canvas, #sam-preview-overlay, #sam-open, #sam-notice { display: none !important; } }
+
+.photo-box #sam-canvas[hidden], .photo-box #sam-preview-overlay[hidden] { display: none !important; }
+
+.photo-box #overlay[hidden] { display: none !important; }
+
+/* 결과 사진 하단: 사용자가 SAM을 열기 전 읽는 짧은 기능 안내 */
+.sam-intro { margin-top: 11px; padding: 12px 14px; border: 1px solid #d8e5ee;
+             background: #f7fafd; border-radius: 9px; line-height: 1.55; color: #43566a; }
+.sam-intro strong { font-size: 13px; color: #17466a; }
+.sam-intro p { margin: 5px 0 0; font-size: 12px; }
+.sam-intro b { color: #283d52; }
+.sam-intro[hidden] { display: none !important; }
+@media print { #sam-intro { display: none !important; } }
