@@ -1,4 +1,4 @@
-// 두올낫(Do or Not) — 화면 동작 (서버 API: /api/analyze, /api/judge, /api/samples)
+// 두올낫(Do or Not) — 화면 동작 (서버 API: /api/analyze, /api/judge, /api/exclude)
 const $ = (id) => document.getElementById(id);
 const LV = { "운행 가능": "ok", "점검 권장": "check", "수리 필요": "repair", "판정 불가": "undecided" };
 const RANK = { "수리 필요": 0, "점검 권장": 1, "운행 가능": 2 };
@@ -28,7 +28,61 @@ const SHOW_N = 5;
 
 let state = blank();
 let showParts = false;   // 부위 인식 영역 표시 (분석 자세히 안에서 켬)
-function blank() { return { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0, samAdded: 0 }; }
+function blank() { return { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0, samAdded: 0, pick: null, busy: false }; }
+
+// ── 12/03 기능 A: 잘못 잡은 손상 빼기 ─────────────────────────────
+// 서버는 뺀 손상을 dp 에서 지우지 않고 번호(idx)만 기억함 → 판정 항목 it.idx 로 사진의 다각형(data-i)과 짝을 맞춤.
+// 화면 번호는 남은 손상만 1, 2, 3… 으로 다시 매기고, 뺀 손상은 번호 없이 회색 점선으로 보여 줌.
+function exSet() { return new Set(state.result?.excluded || []); }
+function itemOf() { const m = {}; (state.result?.items || []).forEach((it, k) => { m[it.idx ?? k] = it; }); return m; }
+function dispNo() {
+  const ex = exSet(), no = {}; let n = 0;
+  (state.shapes?.damages || []).forEach((_, i) => { if (!ex.has(i)) no[i] = ++n; });
+  return no;
+}
+function pick(i) {
+  if (!state.id || state.busy || i === null || Number.isNaN(i)) return;
+  state.pick = state.pick === i ? null : i;
+  drawOverlay(); renderPick();
+}
+function renderPick(msg) {
+  const bar = $("pick-bar"), onAskOrResult = !$("view-ask").hidden || !$("view-result").hidden;
+  bar.hidden = !state.id || !onAskOrResult || !state.shapes?.damages.length;
+  if (bar.hidden) return;
+  const i = state.pick, ex = exSet(), it = itemOf()[i], no = dispNo();
+  bar.classList.toggle("hint", i === null && !msg);
+  if (msg) { bar.innerHTML = `<span class="pick-t err">${esc(msg)}</span><button class="link" id="pick-close">닫기</button>`; }
+  else if (i === null) { bar.innerHTML = `<span class="pick-t">사진의 손상 표시나 번호를 누르면, AI가 잘못 잡은 손상을 빼고 다시 판정할 수 있어요.</span>`; }
+  else if (ex.has(i)) {
+    bar.innerHTML = `<span class="pick-t"><b class="num off">–</b> ${esc(state.shapes.types_ko?.[i] || "손상")} · 손상 아님으로 뺀 곳</span>
+      <button class="btn btn-line" id="pick-in">다시 넣기</button><button class="link" id="pick-close">닫기</button>`;
+  } else if (it) {
+    const k = LV[it.level] || "check";
+    bar.innerHTML = `<span class="pick-t"><b class="num ${k}">${no[i]}</b> ${it.part_ko ? esc(it.part_ko) + " " : ""}${esc(it.type_ko)} · <span class="val ${k}">${esc(it.level)}</span></span>
+      <button class="btn btn-line" id="pick-out">손상 아님으로 빼기</button><button class="link" id="pick-close">닫기</button>`;
+  }
+  $("pick-out")?.addEventListener("click", () => excludeDamage(i, true));
+  $("pick-in")?.addEventListener("click", () => excludeDamage(i, false));
+  $("pick-close")?.addEventListener("click", () => { state.pick = null; drawOverlay(); renderPick(); });
+}
+async function excludeDamage(i, out, reset = false) {
+  if (state.busy) return;
+  const it = itemOf()[i];
+  // 권장안 1: 확실한 수리 필요 손상은 한 번 더 확인
+  if (out && it && it.level === "수리 필요" && it.certain &&
+      !confirm("이 손상은 '수리 필요'로 판정된 확실한 손상이에요.\n정말 손상이 아닌가요? 빼면 판정이 낮아질 수 있어요.")) return;
+  const onAsk = !$("view-ask").hidden;
+  if (onAsk) state.answers = collect();   // 질문 화면에서 고른 답을 잃지 않게
+  state.busy = true;
+  try {
+    const body = reset ? { id: state.id, reset: true, answers: state.answers } : { id: state.id, idx: i, excluded: out, answers: state.answers };
+    const j = await post("/api/exclude", body);
+    state.result = j.result; state.shapes = j.shapes; state.pick = null;
+    drawOverlay();
+    if (onAsk && j.result.asks.length && j.result.level !== "판정 불가") renderAsk(); else renderResult();
+  } catch (e) { renderPick(e.message); }
+  finally { state.busy = false; }
+}
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function show(view) {
@@ -36,6 +90,7 @@ function show(view) {
   const step = { idle: 1, loading: state.id ? 2 : 1, ask: 2, sam: 2, result: 3, error: 1 }[view];
   document.querySelectorAll("#steps span").forEach((s) => s.classList.toggle("on", +s.dataset.step === step));
   $("left-result").hidden = view !== "result";
+  renderPick();   // 기능 A: 질문 · 결과 화면에서만 선택 막대를 보여 줌 (SAM 편집 중에는 숨김)
 }
 function setHead(title, lead) {
   document.querySelector(".head").hidden = !title;   // 11/19: 질문 · 분석 단계에서는 왼쪽 큰 제목을 숨김 (오른쪽 카드와 겹침)
@@ -66,7 +121,7 @@ async function startWith(dataUrl) {
   show("loading");
   try {
     const j = await post("/api/analyze", { image: dataUrl });
-    state = { id: j.id, width: j.width, height: j.height, shapes: j.shapes, result: j.result, answers: {}, seconds: j.seconds, samAdded: 0 };
+    state = { id: j.id, width: j.width, height: j.height, shapes: j.shapes, result: j.result, answers: {}, seconds: j.seconds, samAdded: 0, pick: null, busy: false };
     $("sam-open").hidden = false;
     $("sam-intro").hidden = false;
     drawOverlay();
@@ -82,38 +137,28 @@ drop.addEventListener("drop", async (e) => {
   const f = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/"));
   if (f) startWith(await readFile(f));
 });
-async function loadSamples() {
-  try {
-    const list = await (await fetch("/api/samples")).json();
-    if (!list.length) return;
-    $("samples").innerHTML = list.map((s) => `<button class="sample" data-id="${esc(s.id)}"><img src="/samples/${esc(s.id)}" alt=""><span>${esc(s.label)}</span></button>`).join("");
-    $("samples-wrap").hidden = false;
-    $("samples").addEventListener("click", async (e) => {
-      const b = e.target.closest(".sample"); if (!b) return;
-      const blob = await (await fetch("/samples/" + b.dataset.id)).blob();
-      startWith(await readFile(blob));
-    });
-  } catch (e) { /* 예시가 없어도 동작 */ }
-}
+// 12/03: 시작 화면의 '예시 사진으로 해 보기'는 뺌 (서버 /api/samples 는 그대로 둠)
 
 // ── 사진 위 표시 ─────────────────────────────────────────────────
 function drawOverlay() {
   const svg = $("overlay"), { width: W, height: H, shapes, result } = state;
   if (!shapes) return;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const items = result.items || [], r = Math.max(W, H) / 48;
+  const items = itemOf(), ex = exSet(), no = dispNo(), r = Math.max(W, H) / 48;   // 기능 A: 판정은 idx 로 찾음 (뺀 손상은 판정 항목에 없음)
   let html = "";
   if (showParts) {
     for (const p of shapes.parts) for (const poly of p.polys) html += `<polygon class="part" points="${poly.join(" ")}"><title>${esc(p.name_ko)}</title></polygon>`;
   }
   if ($("show-dmg").checked) {
     shapes.damages.forEach((polys, i) => {
-      const c = LV[items[i]?.level] || "check";
-      for (const poly of polys) html += `<polygon class="dmg ${c}${shapes.sources?.[i] === "sam" ? " manual" : ""}" data-i="${i}" points="${poly.join(" ")}"></polygon>`;
+      const c = ex.has(i) ? "off" : (LV[items[i]?.level] || "check");
+      const extra = (shapes.sources?.[i] === "sam" ? " manual" : "") + (state.pick === i ? " sel" : "");
+      for (const poly of polys) html += `<polygon class="dmg ${c}${extra}" data-i="${i}" points="${poly.join(" ")}"></polygon>`;
     });
     // 11/20: 번호는 손상 영역 바로 위에 (가운데에 두면 작은 손상을 가림). 위가 사진 밖이면 아래에, 다른 번호와 겹치면 옆으로 비킴
     const placed = [], gap = r * 0.5;
     shapes.damages.forEach((polys, i) => {
+      if (ex.has(i)) return;   // 기능 A: 뺀 손상은 번호 없음
       const pts = polys.flat(); if (!pts.length) return;
       const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
       const top = Math.min(...ys), bottom = Math.max(...ys);
@@ -123,13 +168,15 @@ function drawOverlay() {
       x = Math.min(Math.max(x, r), W - r);
       placed.push([x, y]);
       const c = LV[items[i]?.level] || "check";
-      html += `<g class="tag"><circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${c})"></circle><text x="${x}" y="${y}" font-size="${r * 1.05}">${i + 1}</text></g>`;
+      html += `<g class="tag" data-i="${i}"><circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${c})"></circle><text x="${x}" y="${y}" font-size="${r * 1.05}">${no[i]}</text></g>`;
     });
   }
   svg.innerHTML = html;
 }
 function highlight(i, on) { document.querySelectorAll(`#overlay .dmg[data-i="${i}"]`).forEach((p) => p.classList.toggle("hl", on)); }
 $("show-dmg").addEventListener("change", drawOverlay);
+// 기능 A: 사진 위 손상 테두리나 번호를 누르면 선택 (같은 걸 다시 누르면 선택 해제)
+$("overlay").addEventListener("click", (e) => { const el = e.target.closest("[data-i]"); if (el) pick(+el.dataset.i); });
 
 // ── 2. 확인 질문 ─────────────────────────────────────────────────
 function renderAsk() {
@@ -165,8 +212,9 @@ $("ask-skip").addEventListener("click", (e) => { e.preventDefault(); renderResul
 // ── 3. 결과 ──────────────────────────────────────────────────────
 function renderResult() {
   const r = state.result, cls = LV[r.level] || "undecided", items = r.items || [];
+  const ex = [...exSet()], no = dispNo();   // 기능 A
   const answered = Object.entries(state.answers).filter(([, v]) => v !== null && v !== undefined);
-  setHead(r.level === "판정 불가" ? "손상을 찾지 못했어요" : "판정 결과",
+  setHead(r.all_excluded ? "판정할 손상이 없어요" : r.level === "판정 불가" ? "손상을 찾지 못했어요" : "판정 결과",
           ["사진 1장", `손상 ${items.length}곳 찾음`, answered.length ? `질문 ${answered.length}개 답함` : "사진만으로 판정", `분석 ${state.seconds}초`]);
 
   // 오른쪽 카드
@@ -183,6 +231,8 @@ function renderResult() {
     c += `<div class="box" style="margin-top:18px">` + ["수리 필요", "점검 권장", "운행 가능"].map((lv) =>
       `<div class="count-row"><span>${lv}</span><b class="${cnt[lv] ? LV[lv] : "zero"}">${cnt[lv]}곳</b></div>`).join("") + `</div>`;
   }
+  // 기능 A: 사용자가 뺀 손상이 있으면 항상 표시 (결과 저장 · 인쇄에도 남음)
+  if (ex.length) c += `<div class="note ex-note">사용자가 손상 아님으로 뺀 곳 ${ex.length}곳 (판정에서 제외)</div>`;
   for (const n of r.notes || []) c += `<div class="note">${esc(n)}</div>`;
   if (r.level === "수리 필요" || r.level === "점검 권장") {
     c += `<button class="btn btn-primary btn-block" id="shop-btn">근처 정비소 찾기</button>`;
@@ -209,7 +259,7 @@ function renderResult() {
     const order = items.map((_, i) => i).sort((a, b) => (RANK[items[a].level] - RANK[items[b].level]) || (items[b].conf - items[a].conf));
     const row = (i) => {
       const it = items[i], k = LV[it.level];
-      return `<li class="row" data-i="${i}"><span class="num ${k}">${i + 1}</span>
+      return `<li class="row" data-i="${it.idx ?? i}"><span class="num ${k}">${no[it.idx ?? i] ?? i + 1}</span>
         <div><p class="name">${it.part_ko ? esc(it.part_ko) + " " : ""}${esc(it.type_ko)}${it.source === "sam" ? '<span class="sam-source">사용자 추가</span>' : ""}</p><p class="why">${esc(it.why)}</p>${it.law ? `<p class="law">${esc(it.law)}</p>` : ""}</div>
         <span class="val ${k}">${esc(it.level)}</span></li>`;
     };
@@ -217,6 +267,14 @@ function renderResult() {
     if (order.length > SHOW_N) L += `<ul class="rows" id="more-rows" hidden>${order.slice(SHOW_N).map(row).join("")}</ul>
       <button class="btn btn-line more-btn" id="more-btn">나머지 ${order.length - SHOW_N}곳 더 보기</button>`;
     L += `</section>`;
+  }
+  // 기능 A: 뺀 손상 목록 — 하나씩 다시 넣기, 또는 처음 결과로
+  if (ex.length) {
+    L += `<section class="block"><h2>손상 아님으로 뺀 곳<small>판정에서 제외했어요 · 잘못 뺐다면 다시 넣을 수 있어요</small></h2><ul class="rows">`
+      + ex.map((i) => `<li class="row off" data-i="${i}"><span class="num off">–</span>
+          <div><p class="name">${esc(state.shapes.types_ko?.[i] || "손상")}${state.shapes.sources?.[i] === "sam" ? '<span class="sam-source">사용자 추가</span>' : ""}</p><p class="why">손상 아님으로 뺌</p></div>
+          <button class="btn btn-line ex-in" data-in="${i}">다시 넣기</button></li>`).join("")
+      + `</ul><button class="btn btn-line" id="ex-reset" style="margin-top:12px">처음 결과로</button></section>`;
   }
   if (r.level === "수리 필요" || r.level === "점검 권장") {
     L += `<section class="block" id="shop-sec" hidden><h2>근처 정비소<small><a class="map-out" href="${MAP_URL("자동차 정비소")}" target="_blank" rel="noopener">카카오맵에서 크게 보기 ↗</a></small></h2>
@@ -246,7 +304,7 @@ function renderResult() {
         <h3 class="detail-h">손상별 판정</h3>
         <!-- 확신도 · 적용 기준 열은 11/23 화면에서 뺌 (값은 /api 결과 it.conf · it.rule 에 그대로 있음) -->
         <table class="detail"><tr><th>번호</th><th>손상</th><th>부위</th><th>판정</th></tr>
-        ${items.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.type_ko)}</td><td>${esc(it.part_ko || "-")}</td>
+        ${items.map((it, i) => `<tr><td>${no[it.idx ?? i] ?? i + 1}</td><td>${esc(it.type_ko)}</td><td>${esc(it.part_ko || "-")}</td>
           <td class="${LV[it.level]}">${esc(it.level)}</td></tr>`).join("")}</table>
         <button class="btn btn-line" id="part-btn" style="margin-top:14px">${showParts ? "부위 인식 영역 사진에서 숨기기" : "부위 인식 영역 사진에 표시"}</button>
         <p class="detail-note">부위 인식: ${[...new Set(state.shapes.parts.map((p) => p.name_ko))].map(esc).join(", ") || "없음"}</p>
@@ -277,7 +335,11 @@ function renderResult() {
   document.querySelectorAll("#left-result .row").forEach((el) => {
     el.addEventListener("mouseenter", () => highlight(el.dataset.i, true));
     el.addEventListener("mouseleave", () => highlight(el.dataset.i, false));
+    // 기능 A: 목록 줄을 눌러도 사진에서 선택한 것과 같게 (다시 넣기 버튼은 제외)
+    el.addEventListener("click", (e) => { if (!e.target.closest(".ex-in")) { pick(+el.dataset.i); $("photo").scrollIntoView({ behavior: "smooth", block: "start" }); } });
   });
+  document.querySelectorAll("#left-result .ex-in").forEach((b) => b.addEventListener("click", () => excludeDamage(+b.dataset.in, false)));
+  $("ex-reset")?.addEventListener("click", () => excludeDamage(null, false, true));
 }
 
 // ── 처음으로 ─────────────────────────────────────────────────────
@@ -294,4 +356,3 @@ function reset() {
 $("reset").addEventListener("click", reset);
 $("error-reset").addEventListener("click", reset);
 $("sam-open").addEventListener("click", () => samManual.enter());
-loadSamples();

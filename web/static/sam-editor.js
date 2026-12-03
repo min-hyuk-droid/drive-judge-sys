@@ -195,7 +195,7 @@ const samManual = (() => {
       } else {
         const noPoints = document.createElement("p");
         noPoints.className = "sam-point-empty";
-        noPoints.textContent = "Point 없음 · Box만으로 SAM 실행 가능";
+        noPoints.textContent = "Point 없음 · Box만으로 미리보기 가능";
         card.appendChild(noPoints);
       }
       promptItems.appendChild(card);
@@ -351,7 +351,7 @@ const samManual = (() => {
     }
     const currentVersion = version;
     invalidate();
-    status("SAM이 선택한 영역을 분할하고 있어요...");
+    status("선택한 영역의 윤곽을 찾고 있어요...");
     setBusy(true);
     try {
       const j = await post("/api/sam/preview", { id: state.id, boxes });
@@ -378,7 +378,7 @@ const samManual = (() => {
       state.result = j.result; state.shapes = j.shapes;
       state.samAdded += j.added;
       exit();
-      $("sam-notice").textContent = `SAM으로 직접 지정한 손상 ${state.samAdded}곳을 판정에 반영했어요. 점선 테두리는 사용자가 추가한 영역이에요.`;
+      $("sam-notice").textContent = `직접 추가한 손상 ${state.samAdded}곳을 판정에 반영했어요. 점선 테두리는 사용자가 추가한 영역이에요.`;
       $("sam-notice").hidden = false;
       drawOverlay();
       if (j.result.asks?.length) renderAsk(); else renderResult();
@@ -395,13 +395,13 @@ const samManual = (() => {
     if (previousView === "ask") state.answers = collect();
     boxes = []; active = -1; drag = null; invalidate();
     canvas.width = state.width; canvas.height = state.height; canvas.hidden = false;
-    previewSvg.setAttribute("hidden", ""); $("overlay").setAttribute("hidden", "");
+    previewSvg.setAttribute("hidden", "");   // 12/03: 이미 찾은 손상(overlay)은 숨기지 않고 그대로 보여 줌
     // SAM 편집 모드에서도 사진 아래 안내문은 계속 표시합니다.
-    updatePicker(); selectMode("box"); frame(); setHead("SAM 손상 추가"); show("sam");
+    updatePicker(); selectMode("box"); frame(); setHead("직접 손상 추가"); show("sam");
     try {
       const r = await fetch("/api/sam/status");
       const s = await r.json();
-      if (!s.ready && !canvas.hidden) status("SAM 가중치가 아직 없어요. models/sam2.1_t.pt 파일을 준비해 주세요.", true);
+      if (!s.ready && !canvas.hidden) status("직접 손상 추가에 필요한 모델 파일이 아직 없어요. models/sam2.1_t.pt 파일을 준비해 주세요.", true);
     } catch (e) { /* 미리보기 요청 때 다시 안내함 */ }
   }
   function exit() {

@@ -26,12 +26,12 @@ def load_sam():
         return _model
     if not os.path.isfile(SAM_WEIGHTS):
         raise SamNotReady(
-            "SAM 가중치가 없어요. models/sam2.1_t.pt 를 넣거나 SAM_WEIGHTS 환경변수를 지정해 주세요."
+            "직접 손상 추가에 필요한 모델 파일이 없어요. models/sam2.1_t.pt 를 넣거나 SAM_WEIGHTS 환경변수를 지정해 주세요."
         )
     try:
         from ultralytics import SAM
     except ImportError as exc:
-        raise SamNotReady("SAM 실행을 위해 ultralytics 패키지가 필요해요.") from exc
+        raise SamNotReady("직접 손상 추가를 쓰려면 ultralytics 패키지가 필요해요.") from exc
     _model = SAM(SAM_WEIGHTS)
     return _model
 
@@ -107,7 +107,7 @@ def predict_masks(img, prompts):
             kwargs["labels"] = [item["labels"]]
         r = model.predict(img, **kwargs)[0]
         if r.masks is None or r.masks.data.numel() == 0:
-            raise ValueError("SAM이 일부 Box에서 영역을 찾지 못했어요. Box·Point를 조정해 주세요.")
+            raise ValueError("일부 Box에서 영역을 찾지 못했어요. Box·Point를 조정해 주세요.")
         m = r.masks.data[0].cpu().numpy()
         if m.shape != (height, width):
             m = cv2.resize(m.astype(np.float32), (width, height), interpolation=cv2.INTER_NEAREST)
@@ -118,6 +118,6 @@ def predict_masks(img, prompts):
         outside[y1:y2 + 1, x1:x2 + 1] = 1
         mk *= outside
         if int(mk.sum()) < 8:
-            raise ValueError("SAM 마스크가 너무 작아요. Box 또는 Positive 점 위치를 바꿔 주세요.")
+            raise ValueError("찾은 영역이 너무 작아요. Box 또는 포함 점(+) 위치를 바꿔 주세요.")
         masks.append(mk)
     return masks

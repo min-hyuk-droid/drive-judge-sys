@@ -6,6 +6,8 @@ API   POST /api/analyze  {"image": dataURL}             → 검출 + 부위 인�
       POST /api/sam/preview  {"id", "boxes"}           → 수동 SAM 마스크 미리보기 (판정 변경 없음)
       POST /api/sam/commit   {"id", "preview_id"}      → 마스크 추가 및 재판정
       POST /api/judge    {"id": ..., "answers": {...}}  → 같은 사진을 운전자 답으로 다시 판정 (빠름, 모델 다시 안 돌림)
+      POST /api/exclude  {"id", "idx", "excluded", "answers"} 또는 {"id", "reset": true, "answers"}
+                                                        → 잘못 잡은 손상을 '손상 아님'으로 빼거나 다시 넣고 재판정 (12/03 기능 A)
       GET  /api/samples                                 → 시연용 예시 사진 목록
 판정  src/decision/judge.py (v3) 를 그대로 부름. 카드 축척은 안 씀 (11/19 결정 — 크기는 운전자 질문).
 개인정보  올린 사진은 SAM 재추론용 JPEG 바이트로 메모리에만 보관. 최근 20장 후 자동 제거; 디스크에는 저장하지 않음.
@@ -51,6 +53,7 @@ def session_shapes(s):
     return {
         "damages": [polys_of(mu.decode(p["mask"]).astype(bool)) for p in s["dp"]],
         "sources": ["sam" if p.get("manual") else "yolo" for p in s["dp"]],
+        "types_ko": [J.TYPE_KO.get(p["cls"], p["cls"]) for p in s["dp"]],   # 뺀 손상은 판정 항목에 없어서 이름을 여기서 줌
         "parts": [{"name": n, "name_ko": J.PART_KO.get(n, n),
                    "conf": round(cf, 3), "polys": polys_of(m)}
                   for n, cf, m in s["parts"]],
@@ -74,7 +77,8 @@ def analyze(img):
         if not ok:
             raise ValueError("이미지를 보관할 수 없어요.")
         SESS[sid] = {"dp": dp, "parts": parts, "W": W, "H": H,
-                     "photo_jpg": enc.tobytes(), "pending": None}
+                     "photo_jpg": enc.tobytes(), "pending": None,
+                     "excluded": set()}   # 사용자가 '손상 아님'으로 뺀 dp 번호 (dp 에서 지우지 않아 번호가 안 바뀜)
         while len(SESS) > MAX_SESS:
             SESS.popitem(last=False)
         shapes = session_shapes(SESS[sid])
@@ -118,17 +122,18 @@ def commit_sam(sid, preview_id, answers):
             raise KeyError("분석 결과가 만료됐어요. 사진을 다시 올려 주세요.")
         pending = s.get("pending")
         if pending is None or not preview_id or pending["id"] != preview_id:
-            raise ValueError("미리보기 결과가 만료됐어요. SAM 미리보기를 다시 실행해 주세요.")
+            raise ValueError("미리보기 결과가 만료됐어요. 마스크 미리보기를 다시 눌러 주세요.")
         to_add = []
         # 같은 종류·거의 동일한 영역이 기존 YOLO나 이전 SAM에서 이미 검출되었으면
         # 손상 개수와 판정이 중복 반영되는 것을 방지.
         existing = list(s["dp"])
+        excluded = s.get("excluded", set())
         for item in pending["masks"]:
             mk = mu.decode(item["mask"]).astype(bool)
             a = int(mk.sum())
             duplicated = False
-            for old in existing:
-                if old["cls"] != item["cls"]:
+            for j, old in enumerate(existing):
+                if old["cls"] != item["cls"] or j in excluded:   # 사용자가 뺀 손상과는 중복으로 보지 않음 (빼고 다시 그리기 허용)
                     continue
                 om = mu.decode(old["mask"]).astype(bool)
                 b = int(om.sum())
@@ -166,7 +171,42 @@ def run_judge(sid, answers):
             clean[k] = v if v in J.SIZES else None
         elif k in J.ASKS:
             clean[k] = True if v is True else False if v is False else None
-    return J.judge(s["dp"], s["parts"], s["W"], s["H"], answers=clean)
+    # 12/03 기능 A: 사용자가 뺀 손상은 판정에 넣지 않음. 결과 항목에는 원래 dp 번호(idx)를 붙여
+    # 화면의 i번째 다각형과 판정 항목이 어긋나지 않게 함 (judge 는 받은 순서대로 items 를 만듦)
+    excluded = s.get("excluded", set())
+    active = [(i, p) for i, p in enumerate(s["dp"]) if i not in excluded]
+    res = J.judge([p for _, p in active], s["parts"], s["W"], s["H"], answers=clean)
+    for it, (i, _) in zip(res["items"], active):
+        it["idx"] = i
+    res["excluded"] = sorted(excluded)
+    res["all_excluded"] = bool(s["dp"]) and not active
+    if res["all_excluded"] and res["level"] == J.UNDECIDED:
+        # 손상을 못 찾은 게 아니라 사용자가 모두 뺀 경우: '다시 찍어 주세요' 대신 상황에 맞는 안내 (운행 가능으로 내리지는 않음)
+        res["retake"] = False
+        res["summary"] = "찾은 손상을 모두 손상 아님으로 뺐어요. 다른 손상이 있으면 직접 손상 추가로 넣거나 다시 찍어 주세요."
+    return res
+
+
+def set_excluded(sid, idx=None, excluded=True, answers=None, reset=False):
+    """12/03 기능 A: 잘못 잡은 손상을 빼거나(excluded=True) 다시 넣고(False) 재판정. reset=True 면 뺀 것을 모두 되돌림.
+    모델은 다시 돌리지 않고 저장된 검출(dp)로 판정 규칙만 다시 계산."""
+    with LOCK:
+        s = SESS.get(sid)
+        if s is None:
+            raise KeyError("분석 결과가 만료됐어요. 사진을 다시 올려 주세요.")
+        ex = s.setdefault("excluded", set())
+        if reset:
+            ex.clear()
+        else:
+            if type(idx) is not int or not 0 <= idx < len(s["dp"]):
+                raise ValueError("손상 번호가 올바르지 않아요. 화면을 새로 고친 뒤 다시 시도해 주세요.")
+            if excluded is True:
+                ex.add(idx)
+            elif excluded is False:
+                ex.discard(idx)
+            else:
+                raise ValueError("빼기 / 다시 넣기 값이 올바르지 않아요.")
+        return {"id": sid, "result": run_judge(sid, answers), "shapes": session_shapes(s)}
 
 
 def decode_image(data_url):
@@ -253,6 +293,12 @@ class H(BaseHTTPRequestHandler):
                 if sid not in SESS:
                     return self.send_json({"error": "분석 결과가 만료됐어요. 사진을 다시 올려 주세요."}, 410)
                 return self.send_json({"id": sid, "result": run_judge(sid, body.get("answers"))})
+            if p == "/api/exclude":
+                sid = body.get("id")
+                if sid not in SESS:
+                    return self.send_json({"error": "분석 결과가 만료됐어요. 사진을 다시 올려 주세요."}, 410)
+                return self.send_json(set_excluded(sid, body.get("idx"), body.get("excluded", True),
+                                                   body.get("answers"), reset=body.get("reset") is True))
             self.send_error(404)
         except SM.SamNotReady as e:
             self.send_json({"error": str(e)}, 503)
