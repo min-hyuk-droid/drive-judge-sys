@@ -28,12 +28,12 @@ const SHOW_N = 5;
 
 let state = blank();
 let showParts = false;   // 부위 인식 영역 표시 (분석 자세히 안에서 켬)
-function blank() { return { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0 }; }
+function blank() { return { id: null, width: 0, height: 0, shapes: null, result: null, answers: {}, seconds: 0, samAdded: 0 }; }
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function show(view) {
-  for (const v of ["idle", "loading", "ask", "result", "error"]) $("view-" + v).hidden = v !== view;
-  const step = { idle: 1, loading: state.id ? 2 : 1, ask: 2, result: 3, error: 1 }[view];
+  for (const v of ["idle", "loading", "ask", "result", "sam", "error"]) $("view-" + v).hidden = v !== view;
+  const step = { idle: 1, loading: state.id ? 2 : 1, ask: 2, sam: 2, result: 3, error: 1 }[view];
   document.querySelectorAll("#steps span").forEach((s) => s.classList.toggle("on", +s.dataset.step === step));
   $("left-result").hidden = view !== "result";
 }
@@ -58,13 +58,17 @@ function readFile(file) {
   return new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(file); });
 }
 async function startWith(dataUrl) {
+  if (typeof samManual !== "undefined") samManual.exit();
+  $("sam-open").hidden = true; $("sam-notice").hidden = true; $("sam-intro").hidden = true;
   $("img").src = dataUrl;
   $("drop-wrap").hidden = true; $("photo").hidden = false; $("overlay").innerHTML = "";
   setHead(null);
   show("loading");
   try {
     const j = await post("/api/analyze", { image: dataUrl });
-    state = { id: j.id, width: j.width, height: j.height, shapes: j.shapes, result: j.result, answers: {}, seconds: j.seconds };
+    state = { id: j.id, width: j.width, height: j.height, shapes: j.shapes, result: j.result, answers: {}, seconds: j.seconds, samAdded: 0 };
+    $("sam-open").hidden = false;
+    $("sam-intro").hidden = false;
     drawOverlay();
     if (j.result.level === "판정 불가" || !j.result.asks.length) renderResult(); else renderAsk();
   } catch (e) { fail(e.message); }
@@ -105,7 +109,7 @@ function drawOverlay() {
   if ($("show-dmg").checked) {
     shapes.damages.forEach((polys, i) => {
       const c = LV[items[i]?.level] || "check";
-      for (const poly of polys) html += `<polygon class="dmg ${c}" data-i="${i}" points="${poly.join(" ")}"></polygon>`;
+      for (const poly of polys) html += `<polygon class="dmg ${c}${shapes.sources?.[i] === "sam" ? " manual" : ""}" data-i="${i}" points="${poly.join(" ")}"></polygon>`;
     });
     // 11/20: 번호는 손상 영역 바로 위에 (가운데에 두면 작은 손상을 가림). 위가 사진 밖이면 아래에, 다른 번호와 겹치면 옆으로 비킴
     const placed = [], gap = r * 0.5;
@@ -206,7 +210,7 @@ function renderResult() {
     const row = (i) => {
       const it = items[i], k = LV[it.level];
       return `<li class="row" data-i="${i}"><span class="num ${k}">${i + 1}</span>
-        <div><p class="name">${it.part_ko ? esc(it.part_ko) + " " : ""}${esc(it.type_ko)}</p><p class="why">${esc(it.why)}</p>${it.law ? `<p class="law">${esc(it.law)}</p>` : ""}</div>
+        <div><p class="name">${it.part_ko ? esc(it.part_ko) + " " : ""}${esc(it.type_ko)}${it.source === "sam" ? '<span class="sam-source">사용자 추가</span>' : ""}</p><p class="why">${esc(it.why)}</p>${it.law ? `<p class="law">${esc(it.law)}</p>` : ""}</div>
         <span class="val ${k}">${esc(it.level)}</span></li>`;
     };
     L += `<section class="block"><h2>손상 상태<small>심한 순 · 번호는 사진 표시와 같아요</small></h2><ul class="rows">${order.slice(0, SHOW_N).map(row).join("")}</ul>`;
@@ -278,6 +282,8 @@ function renderResult() {
 
 // ── 처음으로 ─────────────────────────────────────────────────────
 function reset() {
+  if (typeof samManual !== "undefined") samManual.exit();
+  $("sam-open").hidden = true; $("sam-notice").hidden = true; $("sam-intro").hidden = true;
   state = blank(); showParts = false;
   $("photo").hidden = true; $("drop-wrap").hidden = false; $("img").removeAttribute("src"); $("overlay").innerHTML = "";
   $("left-result").innerHTML = "";
@@ -287,4 +293,5 @@ function reset() {
 }
 $("reset").addEventListener("click", reset);
 $("error-reset").addEventListener("click", reset);
+$("sam-open").addEventListener("click", () => samManual.enter());
 loadSamples();

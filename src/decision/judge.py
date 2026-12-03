@@ -244,7 +244,15 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
     any_certain = False
     for p in dp:
         dm = _dec(p["mask"], height, width)
-        part, panels, lamp_frac = part_of(dm, parts)
+        unknown_manual_part = bool(p.get("manual") and p.get("part_override") == "unknown")
+        if p.get("manual"):
+            # SAM 수동 손상은 자동 차량 부위 모델을 호출하거나 참조하지 않는다.
+            part = p.get("part_override") if p.get("part_override") in PART_KO else None
+            panels = [part] if GROUP.get(part) in ("패널", "범퍼") else []
+            lamp_frac = None
+        else:
+            # 기존 YOLO 손상은 기존 차량 부위 모델의 자동 인식을 그대로 유지한다.
+            part, panels, lamp_frac = part_of(dm, parts)
         g = GROUP.get(part)
         cm = length_cm(p["mask"], px2mm, mm_per_px) if scaled else None
         size = None                      # 11/27 v8: 6cm · 22cm 크기 기준 모두 삭제 → 크기로 판정하지 않고 크기 질문도 안 함 (cm 는 출력 참고용)
@@ -255,9 +263,19 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
             need.add("fold")                # 11/27 v7: 찌그러짐은 접힘 · 깊은 패임으로 운행 가능 / 점검 권장을 나눔
         lvl, why, law = damage_level(p["cls"], part, panels, size, None, photo_size, fold)
         rule = damage_rule(p["cls"], part, panels, size, fold)
+        # 사용자 본인이 차 부위를 모른다고 한 경우, 잘못된 자동 부위를 끼워 넣거나
+        # 확인 없이 '운행 가능'으로 내리지 않는다. 원래 더 높은 등급은 유지한다.
+        if unknown_manual_part:
+            if lvl == "운행 가능":
+                lvl, why, law = "점검 권장", "차량 부위를 확인하지 못한 손상 — 점검 권장", None
+            else:
+                why += " (차량 부위 미확인)"
+            rule += " · 차량 부위 미확인: 점검 권장 이상"
         if law:
             rule += " · " + law.split(":")[0]
-        certain = bool(p["conf"] >= TH_REVIEW.get(p["cls"], 0.6))
+        # SAM 수동 추가는 손상 클래스에 대한 AI 신뢰도가 없다.
+        # 사람이 종류를 직접 확인한 입력임을 별도 표시하고 판정에서는 확인된 손상으로 취급한다.
+        certain = bool(p.get("manual")) or bool(p["conf"] >= TH_REVIEW.get(p["cls"], 0.6))
         confirmed = is_lamp and answers.get("lamp_damage") is True   # 운전자가 직접 확인해 준 경우는 모델 확신과 상관없이 따름
         if lvl == "수리 필요" and not certain and not confirmed:
             # 확신 낮은 예측 하나로 '수리 필요' 를 내지 않음 (과잉 경보). '점검 권장' 아래로는 안 내림 → 위험 오류(수리 필요 → 운행 가능) 안 생김.
@@ -289,7 +307,8 @@ def judge(dp, parts, width, height, px2mm=None, mm_per_px=None, card_width_frac=
             if part is None and answers.get("lamp_damage") is None:
                 need.add("lamp_damage")     # 부위를 모르면 램프 위 손상인지 운전자에게 확인
         out["items"].append({"type": p["cls"], "type_ko": TYPE_KO.get(p["cls"], p["cls"]), "conf": round(float(p["conf"]), 3),
-                             "certain": certain, "part": part, "part_ko": PART_KO.get(part, ""), "panels": panels,
+                             "certain": certain, "source": "sam" if p.get("manual") else "yolo", "part": part,
+                             "part_ko": "부위 미확인" if unknown_manual_part else PART_KO.get(part, ""), "panels": panels,
                              "length_cm": round(cm, 1) if cm else None, "size": size, "size_ko": SIZE_KO.get(size),
                              "lamp_frac": round(lamp_frac, 2) if lamp_frac is not None else None,
                              "level": lvl, "why": why, "law": law, "rule": rule})
