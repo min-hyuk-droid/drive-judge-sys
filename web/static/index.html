@@ -43,10 +43,6 @@
           <li>어두운 곳보다 밝은 곳에서 찍어 주세요.</li>
         </ul>
       </div>
-      <div class="block" id="samples-wrap" hidden>
-        <h2>예시 사진으로 해 보기</h2>
-        <div class="sample-grid" id="samples"></div>
-      </div>
     </section>
 
     <section id="photo" hidden>
@@ -54,17 +50,19 @@
         <img id="img" alt="올린 사진">
         <svg id="overlay" preserveAspectRatio="none"></svg>
         <canvas id="sam-canvas" hidden aria-label="손상 Box 및 Point 편집 화면"></canvas>
-        <svg id="sam-preview-overlay" preserveAspectRatio="none" hidden aria-label="SAM 마스크 미리보기"></svg>
+        <svg id="sam-preview-overlay" preserveAspectRatio="none" hidden aria-label="마스크 미리보기"></svg>
       </div>
       <div class="photo-bar">
         <label class="check"><input type="checkbox" id="show-dmg" checked> 손상 위치 표시</label>
-        <button class="btn btn-line sam-open" id="sam-open" hidden>+ SAM으로 손상 추가</button>
+        <button class="btn btn-line sam-open" id="sam-open" hidden>+ 직접 손상 추가</button>
         <button class="link" id="reset">다른 사진 판정하기</button>
       </div>
-      <section id="sam-intro" class="sam-intro" aria-label="SAM 손상 추가 기능 안내" hidden>
-        <strong>YOLO가 놓친 손상이 있나요? SAM으로 직접 추가해 보세요.</strong>
-        <p>SAM은 사용자가 Box·Point로 지정한 영역의 윤곽을 분할하는 기능이에요.
-           <b>손상 여부·종류·차량 부위를 스스로 판단하지는 않아요.</b>
+      <!-- 12/03 기능 A: 사진에서 고른 손상을 '손상 아님'으로 빼거나 다시 넣는 막대 (app.js renderPick) -->
+      <div id="pick-bar" class="pick-bar" hidden></div>
+      <section id="sam-intro" class="sam-intro" aria-label="직접 손상 추가 기능 안내" hidden>
+        <strong>놓친 손상이 있나요? 직접 손상을 추가해 보세요.</strong>
+        <p><span class="sam-open-chip">+ 직접 손상 추가</span>는 사용자가 Box·Point로 지정한 영역의 윤곽을 분할하는 기능이에요.
+           그렇지만 <b>손상 여부·종류·차량 부위를 스스로 판단하지는 않아요.</b>
            색상 차이, 빛 반사, 그림자, 먼지까지 선택될 수 있으니
            <b>실제 손상된 부분만 지정</b>하고 마스크 미리보기를 꼭 확인해 주세요.</p>
       </section>
@@ -101,7 +99,7 @@
       </div>
 
       <div id="view-sam" class="view" hidden>
-        <p class="card-label">선택 보정 · SAM 2.1 Tiny</p>
+        <p class="card-label">선택 보정 · 직접 손상 추가</p>
         <p class="card-title">놓친 손상을 직접 지정해 주세요</p>
         <p class="sub">Box를 드래그하고 손상에는 초록 점(+), 제외할 곳에는 빨간 점(−)을 찍으세요.</p>
         <div class="sam-modes">
@@ -125,8 +123,8 @@
           <button class="btn btn-line" id="sam-delete">선택 Box 삭제</button>
         </div>
         <p class="sam-hint" id="sam-status">① 사진에서 새 손상 위치를 드래그해 주세요.</p>
-        <p class="fine">SAM은 손상 종류를 판단하지 않습니다. 선택한 종류가 기존 판정에 반영되므로 실제 손상인지 확인해 주세요. 이미 찾은 손상을 다시 추가하면 중복 처리됩니다.</p>
-        <button class="btn btn-primary btn-block" id="sam-preview-btn">SAM 마스크 미리보기</button>
+        <p class="fine">지금 과정에서는 손상 종류를 판단하지 않습니다. 선택한 종류가 기존 판정에 반영되므로 실제 손상인지 확인해 주세요. 이미 찾은 손상을 다시 추가하면 중복 처리됩니다.</p>
+        <button class="btn btn-primary btn-block" id="sam-preview-btn">마스크 미리보기</button>
         <button class="btn btn-primary btn-block" id="sam-commit-btn" disabled>확인한 손상 판정에 추가</button>
         <button class="link center" id="sam-cancel">추가하지 않고 돌아가기</button>
       </div>
