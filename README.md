@@ -83,8 +83,8 @@ pip install -r requirements.txt   # 처음 한 번 (Python 3.13, CPU에서 확�
 python -I web/server.py           # "준비 완료"가 뜨면 크롬에서 http://localhost:8000
 ```
 
-가중치 5개를 `models/`에 넣어야 한다 (가중치는 공개하지 않음): `cardd_s4_last.pt`, `cardd_s4b_last.pt` (손상 검출), `refine_m1b.pt` (작은 손상 보정), `aihubpart_v8s_640_last.pt` (부위 인식), `sam2.1_t.pt` (놓친 손상 추가).
-예시 사진을 쓰려면 `data/judge_gt2/images/`도 드라이브에서 받아 둔다. 올린 사진은 디스크에 저장하지 않고, 서버를 끄면 분석 결과도 사라진다.
+가중치 5개를 `models/`에 넣어야 한다 (데이터 이용 조건과 용량 때문에 저장소에는 없음): `cardd_s4_last.pt`, `cardd_s4b_last.pt` (손상 검출), `refine_m1b.pt` (작은 손상 보정), `aihubpart_v8s_640_last.pt` (부위 인식), `sam2.1_t.pt` (놓친 손상 추가).
+시연용 예시 사진은 `data/judge_gt2/images/`에 둔다 (저장소에는 없음). 올린 사진은 디스크에 저장하지 않고, 서버를 끄면 분석 결과도 사라진다.
 
 | API | 하는 일 |
 |---|---|
@@ -110,24 +110,6 @@ results/         분석 결과 (json, txt)
 
 저장소에 올리지 않는 것 (.gitignore): data/, models/, 논문
 ```
-
-## 실행 방법
-
-1. 저장소 받기 (처음 한 번)
-   ```
-   git clone https://github.com/min-hyuk-droid/drive-judge-sys.git
-   ```
-3. 작업할 때마다 **main에 바로 올리지 않는다**
-   ```
-   git checkout main && git pull                 # 최신본 받기
-   git checkout -b 내이름/할일                     # 예: sangheon/question-text
-   (수정)
-   git add 고친파일 && git commit -m "무엇을 왜 고쳤는지"
-   git push -u origin 내이름/할일
-   ```
-4. GitHub에서 **Pull Request**를 만들면 확인 후 main에 합친다.
-5. 사진, 가중치는 커밋하지 않는다 (`.gitignore`가 막지만, `git add -A` 대신 고친 파일만 add 할 것).
-
 
 ---
 
