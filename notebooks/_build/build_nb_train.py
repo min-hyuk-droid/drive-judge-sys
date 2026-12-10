@@ -237,7 +237,7 @@ C.append(md(u"""## 4. 학습
 
 | 공통 설정 | 값 | 이유 |
 |---|---|---|
-| 출발 가중치 | `yolov8s-seg.pt` (COCO) | 초기 분석의 YOLOv8 과 같은 계열. 논문도 COCO 사전학습에서 출발 |
+| 출발 가중치 | `yolov8s-seg.pt` (COCO) | 논문도 COCO 사전학습에서 출발 |
 | epochs | 100 | 조기 종료(patience 20)에 맡긴다 |
 | batch | -1 | GPU 메모리에 맞춰 자동 |
 | save_period | -1 | 중간 체크포인트(epoch10.pt…)는 안 남김 — 드라이브 용량 때문. last.pt 는 매 에폭 저장되므로 이어서 학습은 그대로 됨 |

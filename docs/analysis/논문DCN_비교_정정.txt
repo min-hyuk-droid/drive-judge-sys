@@ -4,6 +4,7 @@
   논문(CarDD) 의 APS/APM/APL 은 COCO 구간(32²·96²)이 아니라 논문 III-C 절 정의:
     small < 128² · medium 128²~256² · large > 256²   (논문 IV-B 절 "consistent with the definition in Section III-C")
   그동안 paper_compare.py 는 COCO 구간으로 재서 DCN+ 의 APS 34.6 과 우리 '32² 미만' 값(E2 10.4)을 비교했음 → 다른 구간끼리 비교.
+  영향: docs/analysis/마스크정제모듈_사전등록.txt 8행.
 
 논문 구간으로 다시 잰 test mask AP (374장, 신뢰도 필터 없음, 원본 해상도 pycocotools)
                  AP     AP50   AP75   APS<128²  APM    APL    dent   scratch crack  glass  lamp   tire

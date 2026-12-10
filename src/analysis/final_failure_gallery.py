@@ -11,7 +11,7 @@ AI Hub 검사 9,935장 (이미 한 번 잰 예측 캐시를 그대로 씀, 새 �
 칸: 정답(초록) · R0-a(빨강) · S4(파랑), 그 유형만 그림.
 '고침' 은 사진 단위 기준이라 위치가 틀려도 들어감 → S4 마스크가 정답과 IoU 0.1 이상 겹치는지(위치 맞음)도 세어 함께 적음.
 출력 results/figures/final_failure/<유형>_<경우>.png · shares.json
-※ AI Hub 사진이 들어감 → 저장소에 올리지 않음. 출처 표기: 한국지능정보사회진흥원.
+※ AI Hub 사진이 들어감 → 결과 그림은 저장소에 올리지 않음. 출처 표기: 한국지능정보사회진흥원.
 사용 python -I src/analysis/final_failure_gallery.py
 """
 import json, os, sys
