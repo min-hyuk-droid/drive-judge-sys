@@ -190,7 +190,7 @@ table.detail td.rule { font-size: 13px; color: var(--sub); line-height: 1.5; }
 table.detail th, table.detail td { word-break: keep-all; }
 table.detail th:nth-child(-n+5), table.detail td:nth-child(1), table.detail td:nth-child(4), table.detail td:nth-child(5) { white-space: nowrap; }
 
-/* 11/23: 첫 화면 한계 문구 · 촬영 안내 (피드백) */
+/* 11/23: 첫 화면 한계 문구 · 촬영 안내 */
 .head .lead { margin-top: 8px; font-size: 15px; color: var(--muted); line-height: 1.5; }
 .tips { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 18px; }
 .tips-t { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }

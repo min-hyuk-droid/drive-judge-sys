@@ -26,15 +26,9 @@ runs/
 
 # ── 11/19 추가 ──
 *.docx
-docs/notion_backup/
 results/*cache*.json
 node_modules/
 *.jpg
 *.jpeg
 *.png
 *.webp
-
-# 로컬 전용 파일
-
-web/README.txt
-docs/analysis/판정규칙_정의서_초안_1118백업.txt

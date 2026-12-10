@@ -23,7 +23,7 @@ CANDS = [("해상도 1024", "cache_val_1024_cardd_v8s_1024_s42"),
          ("M2", "cache_val_640_cardd_v8s_640_s42_m2"),
          ("M2-CL", "cache_val_640_cardd_v8s_640_s42_m2cl"),
          ("M2-AC", "cache_val_640_cardd_v8s_640_s42_m2ac"),
-         ("R9 (공동 연구자)", "cache_val_640_cardd_v8s_640_s42_r9"),
+         ("R9 (Crop 학습)", "cache_val_640_cardd_v8s_640_s42_r9"),
          ("R9+M1-b", "cache_val_640_cardd_v8s_640_s42_r9_m1b")]
 R9_JS = "judge_size_%s__cache_val_640_cardd_v8s_640_s42_r9__cache_val_640_cardd_v8s_640_s42_r9_m1b__cache_val_ens_E2_m1b.json" % BASE
 
