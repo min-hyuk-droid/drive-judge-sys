@@ -242,11 +242,5 @@ python src/experiments/exp_test.py                          # 테스트셋 1회 
 
 **5. 학습** — GPU 가 필요하다. `notebooks/CarDD_03_파인튜닝.ipynb` 를 Colab 에서 실행한다.
 
-공식 zip 은 받는 사람이 몰리면 Google Drive 할당량 초과(Quota exceeded)로 막힌다.
-그때는 검증을 마친 로컬 데이터를 묶어 본인 드라이브 `캡디/` 에 올리면 노트북이 그걸 쓴다.
-
-```
-python src/data/pack_for_colab.py    # → data/drive_upload/CarDD_data.zip (3.1GB, 파일별 CRC32 목록 포함)
-```
 
 </details>
