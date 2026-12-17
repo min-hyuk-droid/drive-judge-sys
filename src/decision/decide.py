@@ -39,7 +39,7 @@ TAU_OUT, TAU_AREA, TAU_REVIEW = 0.25, 0.35, 0.6   # E2+M1-b 시절 값. 예전 �
 #   표시 = AI Hub 에서 오경보를 R0-a(0.25) 와 같게 맞춘 값 (검사 절반에서 확인). 길이 = 표시와 같게 (검증 안 된 선택).
 #   확실 = E2 의 CarDD val 0.6 과 같은 사진 단위 정밀도 (AI Hub val3k 에서 고르고 val3kB 에서 확인). 타이어는 AI Hub 에 없어 예전 값.
 #   scratch 확실은 0.181 → 0.394 (11/8, 근접사진_오경보_사전등록.txt E1: 0.181 은 표시 문턱값과 같아 거르지 못했음)
-# S4 단독 값 (11/7~11/8 오전): TH_OUT scratch 0.180 · dent 0.073 · 깨짐 0.05 / TH_REVIEW scratch 0.394 · dent 0.423 · 깨짐 0.656 (decide_백업_1108_S4.py)
+# S4 단독 값 (11/7~11/8 오전): TH_OUT scratch 0.180 · dent 0.073 · 깨짐 0.05 / TH_REVIEW scratch 0.394 · dent 0.423 · 깨짐 0.656
 # 11/8 오후 검출기를 S4+s4b 앙상블로 바꾸며 같은 세 규칙으로 다시 맞춤 (S4앙상블_사전등록.txt, results/experiments/retune_ens.json).
 #   타이어는 AI Hub 에 없어 예전 값 그대로 (앙상블에서 다시 확인 안 함).
 TH_OUT = {"scratch": 0.203, "dent": 0.073, "crack": 0.05, "glass shatter": 0.05, "lamp broken": 0.05, "tire flat": 0.25}

@@ -96,7 +96,7 @@ function setHead(title, lead) {
   document.querySelector(".head").hidden = !title;   // 11/19: 질문 · 분석 단계에서는 왼쪽 큰 제목을 숨김 (오른쪽 카드와 겹침)
   $("page-lead").hidden = typeof lead !== "string";   // 11/23: 첫 화면에만 한계 문구 (외관만 봄)
   if (typeof lead === "string") $("page-lead").textContent = lead;
-  // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 뺌. 분석 시간도 11/20 '분석 자세히' 에서 뺌
+  // 제목 아래 메타 줄(사진 1장 · 손상 n곳 · 분석 n초)은 11/19 에 뺌. 분석 시간도 11/20 '분석 자세히' 에서 뺌
   $("page-title").textContent = title;
 }
 function fail(msg) { $("error-msg").textContent = msg; show("error"); }
@@ -302,7 +302,7 @@ function renderResult() {
         <ol class="steps">${(r.steps || []).map((s) => `<li><span>${esc(s.t)}</span><b class="${LV[s.lv] || "undecided"}">${esc(s.lv)}</b></li>`).join("")}
           <li class="final"><span>최종 판정</span><b class="${cls}">${esc(r.level)}</b></li></ol>
         <h3 class="detail-h">손상별 판정</h3>
-        <!-- 확신도 · 적용 기준 열은 11/23 화면에서 뺌 (값은 /api 결과 it.conf · it.rule 에 그대로 있음) -->
+        <!-- 확신도 · 적용 기준 열은 11/23 에 화면에서 뺌 (값은 /api 결과 it.conf · it.rule 에 그대로 있음) -->
         <table class="detail"><tr><th>번호</th><th>손상</th><th>부위</th><th>판정</th></tr>
         ${items.map((it, i) => `<tr><td>${no[it.idx ?? i] ?? i + 1}</td><td>${esc(it.type_ko)}</td><td>${esc(it.part_ko || "-")}</td>
           <td class="${LV[it.level]}">${esc(it.level)}</td></tr>`).join("")}</table>

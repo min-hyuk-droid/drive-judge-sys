@@ -2,7 +2,7 @@
 """새 사진 한 장 → 최종 검출기 → decide() 판정. 웹과 실사진 확인이 같이 쓴다.
 
 최종 검출기 (2026-11-07 교체) = S4 단일 모델 (CarDD + AI Hub 157,547장, YOLOv8s 640). 검사 절반 판정 합격.
-  예전 E2 앙상블 + M1-b 는 run_photo_백업_1107_E2.py. M1-b(작은 마스크 다시 그리기)는 R0-a 마스크로 학습한 것이라
+  M1-b(작은 마스크 다시 그리기)는 R0-a 마스크로 학습한 것이라
   11/8 S4 위에서 다시 확인 (CarDD val 작은 마스크 IoU XS +7.2 · S +1.3, 2σ 넘음) → 켬. 문턱값은 decide.py 의 S4 값.
 --- 아래는 예전 설명 (E2 시절) ---
 
@@ -26,7 +26,7 @@ from paths import *  # noqa: F401,F403,E402
 from decide import decide, length_px, TH_OUT  # noqa: E402
 from card_scale import card_corners, card_homography, card_width_frac  # noqa: E402
 
-MEMBERS = [("cardd_s4_last", 640), ("cardd_s4b_last", 640)]   # 11/8 S4+s4b 앙상블 (S4앙상블_사전등록.txt). S4 단독은 run_photo_백업_1108_S4.py
+MEMBERS = [("cardd_s4_last", 640), ("cardd_s4b_last", 640)]   # 11/8 S4+s4b 앙상블 (S4앙상블_사전등록.txt).
 REFINE = True      # 11/8 S4 위에서 다시 확인해 켬 (docs/analysis/M1b_S4_재확인_사전등록.txt)
 CARD_MODEL = "card_v8n_seg"
 IOU = 0.55

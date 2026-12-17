@@ -8,7 +8,7 @@
   "MULTI_FRAC": 0.2,
   "PART_WEIGHTS": "aihubpart_v8s_640_last",
   "조건": "사진만 (카드 · 운전자 답 없음)",
-  "모듈": "judge_백업_1119_v2",
+  "모듈": "judge v2",
   "세트": "judge_gt2"
  },
  "전체": {

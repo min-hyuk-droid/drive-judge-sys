@@ -5,7 +5,7 @@
   python -I src/analysis/judge_eval.py agree                두 평가자 일치도 (data/judge_gt/judge_gt_*.csv 두 개)
   python -I src/analysis/judge_eval.py run                  판정 모듈을 200장에 돌려 저장 (사진만, 운전자 답 · 카드 없음)
   python -I src/analysis/judge_eval.py score <정답 csv>      정답(합의본)과 비교 — 기준 확정 후 한 번만
-  옵션 --set judge_gt2 (새 100장) · --module judge_백업_1119_v2 (예전 규칙). run · score 에 같은 옵션을 줌
+  옵션 --set judge_gt2 (새 100장). run · score 에 같은 옵션을 줌
 출력  results/experiments/judge_agree.json · data/cache/judge_pred_200.json · results/experiments/judge_eval.json
 """
 import csv, glob, json, os, sys, collections
@@ -18,7 +18,7 @@ from paths import DATA, CACHE, RESULTS_EXP  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 _arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 SET = _arg("--set", "judge_gt")                 # judge_gt (200장) · judge_gt2 (새 100장)
-MOD = _arg("--module", "judge")                 # judge (지금 v3) · judge_백업_1119_v2
+MOD = _arg("--module", "judge")                 # 판정 모듈 이름
 G = os.path.join(DATA, SET)
 TAG = "200" if SET == "judge_gt" and MOD == "judge" else "%s_%s" % (SET, MOD)
 PRED = os.path.join(CACHE, "judge_pred_%s.json" % TAG)

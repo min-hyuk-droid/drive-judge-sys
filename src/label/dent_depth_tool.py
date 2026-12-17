@@ -7,12 +7,12 @@
 순서 1) 공통 200개 → 2) val · test 나머지 (분류기 평가용) → 3) train (분류기 학습용)
      중간에 멈춰도 앞쪽부터 쓸모가 있도록 이 순서로 나온다.
 노이즈 혼자일 때: 하루 이상 지난 뒤 --retest 로 공통 200개를 다른 순서로 다시 라벨 (이전 라벨은 안 보임)
-     → python src/label/agreement.py 성민혁 성민혁_재검  (같은 사람이 시간을 두고 얼마나 똑같이 고르는가)
-     두 사람일 때: 공통 200개를 각자 라벨 → agreement.py 성민혁 강상헌
+     → python src/label/agreement.py <이름> <이름>_재검  (같은 사람이 시간을 두고 얼마나 똑같이 고르는가)
+     두 사람일 때: 공통 200개를 각자 라벨 → agreement.py <이름1> <이름2>
 
-사용  python src/label/dent_depth_tool.py --name 성민혁                (혼자, 전체 2,543개)
-      python src/label/dent_depth_tool.py --name 성민혁 --retest       (재검 200개)
-      python src/label/dent_depth_tool.py --name 성민혁 --part A       (둘이 나눌 때)
+사용  python src/label/dent_depth_tool.py --name <이름>                (혼자, 전체 2,543개)
+      python src/label/dent_depth_tool.py --name <이름> --retest       (재검 200개)
+      python src/label/dent_depth_tool.py --name <이름> --part A       (둘이 나눌 때)
       → 브라우저에서 http://127.0.0.1:8765 (자동으로 열림)
 키    3 찢어짐·구멍·벌어짐(Q1) · 2 다른 층 드러남(Q2) · 1 둘 다 아니오 · 0 답할 수 없음 · ← / Backspace 이전 · → 건너뛰기 · H 윤곽선 숨기기
 저장  data/labels/dent_depth_<이름>.json (라벨할 때마다 바로 저장, 다시 켜면 이어서). CarDD 사진은 이 컴퓨터 밖으로 나가지 않는다.
@@ -68,7 +68,7 @@ def build_items():
 
 
 ITEMS = json.load(open(ITEMS_P, encoding="utf-8")) if os.path.exists(ITEMS_P) else build_items()
-if args.recheck:    # 10/29: 사용자가 질문형 기준 대신 '찌그러진 정도' 로 라벨함 → 기준대로 50개만 다시
+if args.recheck:    # 10/29: 처음에 질문형 기준 대신 '찌그러진 정도' 로 라벨함 → 기준대로 50개만 다시
     QUEUE = [i for i, it in enumerate(ITEMS) if it["who"] == "공통" and i not in SHOWN]
     random.Random(7).shuffle(QUEUE); QUEUE = QUEUE[:50]
 elif args.retest:   # 공통 200개를 처음과 다른 순서로 (순서 기억으로 맞히지 않도록)
